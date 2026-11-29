@@ -22,7 +22,8 @@ def role_schema(role, data=None):
     if role=="reviewer" and isinstance(data,dict) and any(
             isinstance(row,dict) and "chorus_repeat_candidates" in row
             for row in data.get("diagnostics", [])):
-        return creative_reviewer.ScopedChorus.SCHEMA
+        from .creative_reviewer import ScopedChorus
+        return ScopedChorus.SCHEMA
     if role=="cover_art":
         from .cover_art import SCHEMA
         return SCHEMA
