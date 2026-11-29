@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — historical retrieval diagnostic
+
+- Add offline pinned 17-case top-three retrieval diagnostic with lexical/identity regressions, thematic and negative probes, and unscored Composer technique queries. No retrieval policy changes or inference; CI pending.
+
 ## Unreleased — historical English corpus expansion
 
 - Bundle five 1794 Haydn/Anne Hunter canzonets with fifteen exact pinned OpenScore CC0 assets; inventory 12 works, seven English, 36 assets. Full external import expected 31, not measured. Existing index and consent contract unchanged. Build and retrieval regression tests updated; CI pending.
