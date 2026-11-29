@@ -22,10 +22,10 @@ VOCABULARY = {
     "concealment": ("secret", "secrecy", "concealed", "concealment", "unspoken", "hidden", "hide", "never told", "silence"),
     "sorrow": ("grief", "sorrow", "sad", "sadness", "anguish", "woes", "despair", "misery", "distress", "heartache"),
     "commitment": ("fidelity", "loyalty", "faithful", "steadfast", "devotion", "dedication", "vow", "heart is fix d", "heart is fixed"),
-    "hardship": ("adversity", "hardship", "trouble", "tempests", "storms", "fortune", "fate", "doom", "struggle", "trial"),
+    "hardship": ("adversity", "hardship", "trouble", "tempest", "tempests", "storm", "storms", "fortune", "fate", "doom", "struggle", "trial"),
     "home": ("home", "house", "cottage", "shelter", "dwelling", "hearth", "abode"),
     "longing": ("nostalgia", "longing", "yearning", "homesick", "homesickness", "exile", "miss", "pine", "return", "reunion"),
-    "memory": ("memory", "recollection", "reminiscence", "remember", "remembrance", "nostalgia", "memories", "recall", "recalls"),
+    "memory": ("memory", "recollection", "reminiscence", "remember", "remembrance", "memories", "recall", "recalls"),
     "past_time": ("past", "vanished", "bygone", "days gone", "time", "former", "yesterday", "childhood"),
     "sea": ("sea", "ocean", "oceanic", "underwater", "submerged", "waves", "coral", "tides", "maritime", "marine"),
     "treasure": ("treasure", "treasures", "jewels", "riches", "wealth", "pearls", "pearly", "gold"),
@@ -37,7 +37,7 @@ VOCABULARY = {
     "clothing": ("apparel", "clothing", "clothes", "dress", "sleeves", "ribands", "ribbons", "lace", "garment"),
     "absence": ("absence", "absent", "separation", "apart", "away", "parting", "farewell"),
     "nature": ("nature", "birds", "tree", "trees", "flowers", "forest", "garden", "woodland"),
-    "weather": ("weather", "wind", "winds", "rain", "snow", "storm", "storms", "tempest", "tempests"),
+    "weather": ("weather", "wind", "winds", "rain", "snow"),
     "light": ("light", "sunshine", "sunbeams", "bright", "radiance", "gleam", "glow"),
     "night": ("night", "dark", "darkness", "evening", "twilight", "midnight", "eve"),
     "peace": ("peace", "calm", "rest", "tranquility", "tranquillity", "quiet", "serenity", "comfort"),
@@ -51,6 +51,8 @@ def tokens(text):
 
 TERMS = {group: tuple(tokens(term) for term in words) for group, words in VOCABULARY.items()}
 MAX_TERM = max(len(term) for words in TERMS.values() for term in words)
+# A single exact term must never satisfy two concept neighborhoods.
+assert len({term for words in TERMS.values() for term in words}) == sum(map(len, TERMS.values()))
 
 
 def concepts(text):

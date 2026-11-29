@@ -15,6 +15,9 @@ class ConceptRetrievalTests(unittest.TestCase):
         self.assertNotIn("sea", cr.concepts("season"))
         self.assertNotIn("affection", cr.concepts("loveless"))
         self.assertEqual(cr.concepts("blockchain encryption"),set())
+        self.assertEqual(cr.concepts("nostalgia"),{"longing"})
+        self.assertEqual(cr.concepts("tempests storms"),{"hardship"})
+        self.assertEqual(cr.concepts("affection affection"),{"affection"})
 
     def test_real_comparison_no_writes_or_production_policy_change(self):
         with tempfile.TemporaryDirectory() as tmp:
