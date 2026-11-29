@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — historical reference profile pilot
+
+- Add offline knowledge --reference-profile, source-verified per-work and per-genre descriptive distributions, coverage and explicit cross-dialect limits; no database rebuild, production policy or dependencies. Record C1 exact-head results. CI pending.
+
 ## Unreleased — composer intent diagnostic benchmark
 
 - Add 24 frozen synthetic diagnostic cases and offline composer-benchmark command, confusion/abstention and numeric error reporting; twelve historical MXL scores explicitly excluded until compatible mapping. No runtime dependency, production gate or artistic claim. CI pending.
