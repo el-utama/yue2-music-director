@@ -206,17 +206,21 @@ def main():
     group.add_argument("--build", action="store_true")
     group.add_argument("--search")
     group.add_argument("--benchmark", action="store_true", help="Measure the pinned twelve-work retrieval diagnostic")
+    group.add_argument("--reference-profile", action="store_true", help="Describe checksum-verified bundled historical reference metrics")
     parser.add_argument("--role", choices=("lyricist", "composer"), default="lyricist")
     parser.add_argument("--concept", action="store_true", help="Experimental local English lyric concept fallback or benchmark comparison")
     parser.add_argument("--source-dir", type=Path, help="Offline extracted pinned OpenScore checkout for full Winterreise")
     args = parser.parse_args()
     if args.source_dir is not None and not args.build:
         parser.error("--source-dir requires --build")
-    if args.concept and args.build:
+    if args.concept and (args.build or args.reference_profile):
         parser.error("--concept requires --search or --benchmark")
     db = args.repo / "local" / "knowledge-bank.sqlite"
     try:
-        if args.benchmark:
+        if args.reference_profile:
+            from .reference_profile import profile
+            result = profile(args.repo / "data" / "knowledge_bank")
+        elif args.benchmark:
             from .knowledge_benchmark import evaluate, compare
             fixture = args.repo / "data/knowledge_bank/retrieval-benchmark-v1.json"
             result = (compare(db, fixture, args.repo / "data/knowledge_bank/retrieval-probes-v1.json")

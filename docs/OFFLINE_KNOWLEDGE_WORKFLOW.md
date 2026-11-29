@@ -131,3 +131,5 @@ The historical index now uses v3 descriptive craft metrics; rebuild before a new
 The bundled historical index can be evaluated using the [retrieval diagnostic](KNOWLEDGE_BANK.md#retrieval-diagnostic-v1); this measures retrieval, not songwriting quality. It requires the exact twelve-work benchmark corpus.
 
 For an explicit local experiment, add `--concept` to historical search or benchmark. See [concept fallback](KNOWLEDGE_BANK.md#experimental-english-concept-fallback-v1). It is not used by creative production.
+
+For a read-only corpus description without a database build, see [historical reference profile](REFERENCE_PROFILE.md): `music.cmd --knowledge --reference-profile`.

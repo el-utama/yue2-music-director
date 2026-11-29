@@ -139,6 +139,10 @@ PR #176 merged at e47ec2c; [exact-head Windows/Linux CI](https://github.com/el-u
 
 PR #177 merged at 49250ea after [both OS CI](https://github.com/el-utama/yue2-music-director/actions/runs/46257454786). C1 candidate [benchmark](docs/COMPOSER_BENCHMARK.md): 24 original frozen synthetic cases; developer labels hand-derived before benchmark execution, not independent expert/held-out data. Exact statuses, numeric values, selected overall states; per-category confusion, false positives/negatives, abstention and unsupported assertions reported. All 12 pinned historical score identities explicitly excluded (MXL, no verified native section mapping). Real-score count zero; C1 gate not fully closed, no calibration or live quality claim. CI pending; no production policy change, inference, upload or extra calls. Next: inspect actual results and obtain compatible reference representation before C2 calibration. All R01–R14 remain tracked.
 
+## C1 measured / C2 reference profile candidate — 2026-11-29
+
+PR #178 merged at ca82353 after [exact-head CI](https://github.com/el-utama/yue2-music-director/actions/runs/46265470517). 497 tests each OS; both synthetic benchmark runs 24/24 matched (10 met, 7 not_met, 7 unknown), zero false classifications, unsupported assertions, unexpected abstentions or numeric/report-state errors. Real scores and independent expert labels remain open. C2 candidate [historical reference profile](docs/REFERENCE_PROFILE.md) reuses checksum-validated bundled MXL and automatic RomanText descriptors, reports per-work evidence and genre min/median/max with missing values and sample counts. No DB build, Libretto code/data import, native conversion, percentile targets, modern genre calibration or production changes. Six Canzonets, five Lieder, one Parlour song are confounded small source categories. Exact-head CI pending. Next improve compatible reference rhythm/tie/phrase evidence and review Libretto code/license independently; no inference or uploads. All R01–R14 retained.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
