@@ -8,12 +8,17 @@ Local-first Python toolkit for **YuE2-Studio timoncool v5.0.0**, developing a ge
 
 ## Start here
 
-- [Fresh Windows PC / first-run guide](docs/FRESH_INSTALL.md): install from zero, connect Studio, choose export-only or autonomous production, configure provider and recover safely.
+### Use Music Director
 
+- [Operator guide](docs/OPERATOR_GUIDE.md): choose a workflow, preview, export, and recover a saved job.
+- [Fresh Windows PC / first-run guide](docs/FRESH_INSTALL.md): install from zero, connect Studio, choose export-only or autonomous production, configure provider and recover safely.
 - [Song form and duration](docs/OPERATOR_GUIDE.md#song-form-and-duration) for the 3-minute target, 10-second ending allowance and flexible structure.
-- [Operator guide](docs/OPERATOR_GUIDE.md): new/existing checkout, readiness, short commands, safe recovery, private bridge and release workflow.
 - [Offline knowledge workflow](docs/OFFLINE_KNOWLEDGE_WORKFLOW.md): local databases, styles and current inventory.
+
+### Develop Music Director
+
 - [Development and validation](DEVELOPMENT.md): agent onboarding, tests and evidence requirements.
+- [Readiness audit and revision priorities](docs/READINESS_AUDIT_2026-11-29.md): findings backed by tests and acceptance checks for follow-up changes.
 
 ## Project memory and acceptance register
 

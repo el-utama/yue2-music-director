@@ -11,6 +11,14 @@ already complete; do not repeat it merely to check installation.
 
 For a machine where Studio has just been installed and Music Director has never run, use the step-by-step [fresh Windows PC guide](FRESH_INSTALL.md). Existing-host evidence and private paths are not prerequisites.
 
+## What you can use today
+
+| Goal | Start here |
+| --- | --- |
+| Preview a song or browse styles | Use a [song preview](#3-produce-a-new-original-song-only-when-requested) or browse the [offline indexes](OFFLINE_KNOWLEDGE_WORKFLOW.md). Both can run before Studio or the text provider is configured. |
+| Export songs already in Studio | Use draft export for a song or collection. Windows samples passed for Single, EP, Album, and Playlist. After editing timings in Studio, use a new snapshot such as `--snapshot v2` to export the updated timing. Check subtitles in the intended player. [Draft export](RELEASE_EXPORT.md) |
+| Create a new song | Run `music.cmd --ready` on the Windows host, then preview the brief. Treat the rendered song as a draft and review the wording, repeated chorus, and ending by ear. Use the saved job ID if production is interrupted. [Production and recovery](#4-failures-and-safe-recovery) |
+
 ## 1. Install or adopt an existing checkout
 
 Requirements: Python 3.10+ (CI 3.11/3.13), Git, FFmpeg/ffprobe for audio
@@ -30,22 +38,25 @@ py -3 -m pip install -e .
 
 For an existing checkout, inspect first:
 ```cmd
+git branch --show-current
 git status --short
 git rev-parse HEAD
 py -3 --version
 music.cmd --help
 ```
 
-Do not clone over an existing directory or replace local settings. If the
-working tree is clean and an update is wanted, `git pull --ff-only` updates
-the existing checked-out branch (verify it is main first). If there are local
-changes, a non-main branch, divergence, or an interrupted update, stop and
-review; never reset, clean, force-pull or delete local data. Keep private
-backups of `local/` and `results/`; preserve all journals and selected audio.
-The launcher sets PYTHONPATH to the checkout; the editable install is useful
-for direct Python module commands and tests. For development only,
-`py -3 -m unittest discover -s tests -v` runs the local test suite (audio
-fixtures require FFmpeg). No live generation is required.
+### After pulling an update
+
+On a clean `main` checkout, run `git pull --ff-only` and
+`music.cmd --help`. The launcher loads the code from that checkout
+and uses its existing local configuration and saved jobs. Keep private
+backups of `local/` and `results/`. If the branch differs, the working
+tree has edits, or Git reports divergence, inspect the checkout before updating.
+
+For offline preview or draft export, use the workflow table above. For
+a new song, run `music.cmd --ready` on the configured Windows Studio
+host, then preview the brief. For a prior job, use its saved ID and
+follow [safe recovery](#4-failures-and-safe-recovery).
 
 ## Song form and duration
 
