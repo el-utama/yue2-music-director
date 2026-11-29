@@ -202,7 +202,7 @@ def native_plan(brief,intent,root,url,*,max_polls=120,sleep=time.sleep):
     return abc,journal["configuration"]
 
 
-def run(brief,intent,root,url,*,explicit_abc=None):
+def run(brief,intent,root,url,*,explicit_abc=None,approve_audio_sha=None):
     validate_intent(intent)
     route=route_for(intent)
     if (route=="explicit_score")!=(explicit_abc is not None):
@@ -233,7 +233,8 @@ def run(brief,intent,root,url,*,explicit_abc=None):
             print("Review:",decision_path,flush=True)
             return {"status":"artistic_plan_stopped","decision":decision,
                     "automatic_acceptance":False}
-    return nd.execute(brief,root/"draft",url,abc=abc,artist=intent,expected_configuration=config)
+    recovery = {"approve_audio_sha": approve_audio_sha} if approve_audio_sha is not None else {}
+    return nd.execute(brief,root/"draft",url,abc=abc,artist=intent,expected_configuration=config,**recovery)
 
 
 def recover_oom(brief,intent,root,url):

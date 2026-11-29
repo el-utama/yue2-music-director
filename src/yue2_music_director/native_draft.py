@@ -12,7 +12,7 @@ from .experiments import _canonical, _sha as digest, _write as atomic_write, ref
 from .job_receipt import extract_song_job_id
 from .mcp import Client, configured_endpoint, unpack, MCPError
 from .multilingual_fidelity import SUPPORTED, assess
-from .native_recognition import _sha, _recognition, capture, recognition_preflight
+from .native_recognition import _sha, _recognition, capture, recognition_preflight, recover_receipt
 from .prosody import parse_lyrics
 from .stock_selection import select_stock
 from .studio_idle import wait_for_idle, assert_idle
@@ -469,6 +469,8 @@ def execute(brief,root,url,*,max_waits=20,restore_stock=False,abc=None,artist=No
         wait_for_idle(client,"local lyric recognition")
         print("Running one authorized local lyric recognition...",flush=True)
         capture(audio,recognition,url,confirm=True,language=brief["language"])
+    if not (recognition/"receipt.json").is_file():
+        recover_receipt(audio,recognition,brief["language"])
     receipt=read(recognition/"receipt.json")
     submission=read(recognition/"submission.json")
     if (receipt.get("state")!="RESPONSE_RECEIVED" or receipt.get("audio_sha256")!=audio_sha

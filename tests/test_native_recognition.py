@@ -102,6 +102,63 @@ class NativeRecognitionTests(unittest.TestCase):
             self.assertEqual(json.loads((out/"recognition.json").read_text()),raw)
             self.assertTrue((out/"receipt.json").exists())
 
+    def test_validated_response_recovers_without_new_call(self):
+        from yue2_music_director import native_recognition as nr, experiments
+        with TemporaryDirectory() as d:
+            audio = Path(d)/"a.flac"
+            audio.write_bytes(b"fixture")
+            out = Path(d)/"result"
+            c = MagicMock()
+            c.tools.return_value = [{"name":x} for x in
+                ("karaoke_settings_get","studio_status","lyrics_recognise")]
+            settings = {"provider":"whisper","enabled":True,"ready":True,"download":None,
+                        "models":[{"id":"crisperwhisper-turbo","installed":True}]}
+            c.call.side_effect = [{"structuredContent":settings},
+                                  {"structuredContent":{k:None for k in BUSY_KEYS}},
+                                  {"structuredContent":response("one two")}]
+            write = experiments._write
+            def interrupt(path, data):
+                if path.name == "receipt.json":
+                    raise OSError("injected interruption")
+                return write(path, data)
+            with patch.object(nr, "Client") as factory, patch.object(experiments, "_write", side_effect=interrupt):
+                factory.return_value.connect.return_value = c
+                with self.assertRaisesRegex(OSError, "injected"):
+                    nr.capture(audio,out,"http://localhost:1234/mcp",confirm=True,language="en")
+            self.assertTrue((out/"validated-response.json").exists())
+            self.assertFalse((out/"receipt.json").exists())
+            count = c.call.call_count
+            with patch.object(nr, "Client") as factory:
+                with self.assertRaises(ValueError):
+                    nr.recover_receipt(audio,out,"id")
+                raw = (out/"recognition.json").read_bytes()
+                (out/"recognition.json").write_text('{"provider":"whisper","text":"different"}', encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    nr.recover_receipt(audio,out,"en")
+                (out/"recognition.json").write_bytes(raw)
+                original = audio.read_bytes()
+                audio.write_bytes(b"changed")
+                with self.assertRaises(ValueError):
+                    nr.recover_receipt(audio,out,"en")
+                audio.write_bytes(original)
+                nr.recover_receipt(audio,out,"en")
+                nr.recover_receipt(audio,out,"en")
+                factory.assert_not_called()
+            self.assertEqual(c.call.call_count,count)
+            self.assertEqual(json.loads((out/"receipt.json").read_text())["audio_sha256"],nr._sha(audio))
+
+    def test_raw_response_alone_is_not_recoverable(self):
+        from yue2_music_director import native_recognition as nr
+        with TemporaryDirectory() as d:
+            audio = Path(d)/"a.wav"
+            audio.write_bytes(b"fixture")
+            out = Path(d)/"result"
+            out.mkdir()
+            nr._write(out/"recognition.json",response("one two"))
+            with self.assertRaisesRegex(ValueError,"unverified"):
+                nr.recover_receipt(audio,out,"en")
+            self.assertFalse((out/"receipt.json").exists())
+
     def test_only_matching_finished_preview_exempted(self):
         run={"id":"r","song_id":"s","done":True,"preview_ready":True,"error":None}
         status={**{k:None for k in BUSY_KEYS},"processing":run}
