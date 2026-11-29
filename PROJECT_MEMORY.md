@@ -117,6 +117,12 @@ PR #172 merged at 4eee22a after [Windows/Linux CI](https://github.com/el-utama/y
 
 Candidate R02/R03 creative policy v7 adds bounded line-indexed observations to existing Reviewer input: normalized repetition, previous verse vocabulary/line overlap, chorus recurrence, English-only rough syllables, pronoun tokens and spelling tails. Editorial guidance requires human-like contextual review, not automatic quality scoring. No phonetic rhyme, stress, semantic narrative or actual alignment claim. Prior v6 chorus approval and frozen contracts preserved; typed and standalone text-only workflows unchanged. No additional provider/Studio calls; live artistic evidence remains open. Exact-head CI pending. Next: independent editorial cases and source-backed Composer technique evidence, then bounded revision loop. R02/R03/R13/R14 remain open.
 
+## Composer craft evidence pilot — 2026-11-29
+
+PR #173 initially failed both OS on retained source policy allowlist; corrected v7 admission without replay. [Exact-head CI](https://github.com/el-utama/yue2-music-director/actions/runs/46254589648) passed 486 tests each OS (one Linux skip) and merged at c63f08d. Four craft tests and intro continuation regression passed. No live or artistic validation.
+
+Candidate R01/R03: opt-in offline `score-review --craft` preserves the base review and adds versioned notation-only evidence: exact relative bar and four-attack window recurrence, adjacent section overlap and density/range/mean/sounding contrasts, tie-aware attacks and gaps, explicit chord spellings. No inferred cadence, acoustic arrangement, breath, aesthetic or causal claim. No production gate or receipt mutation; no extra calls. Synthetic tests and CI pending. Existing native audit limits remain. Next: evaluate retained and independently labeled synthetic/reference scores without re-rendering, then design bounded creative revision against evidence. R01–R14 remain tracked; no new data or live approval.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
