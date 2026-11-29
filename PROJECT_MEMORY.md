@@ -131,6 +131,10 @@ PR #174 merged at 3548f16 after [exact-head CI](https://github.com/el-utama/yue2
 
 PR #175 merged at 2b9f061 after [exact-head CI](https://github.com/el-utama/yue2-music-director/actions/runs/46256102240). Candidate R01/R02/R03: caller-authored rubric via offline score-review --rubric, with must/prefer, planned decision, bounded supported section/adjacent checks and deferred domains. Fresh score/lyric/canonical rubric fingerprints and exact evidence paths; met/not_met/unknown per item. Existing hard violations and soft flags retained; unresolved must items not averaged away. No automatic intent extraction, thresholds calibrated by genre, audio evaluation, revisions or production policy change. Synthetic tests pending exact-head CI. No inference or external transfer. Next independent labeled score evaluation, pronunciation/stress and verified phrase-fitting before bounded revision proposal. R01–R14 remain open according to register.
 
+## Active creative-quality execution handoff — 2026-11-29
+
+PR #176 merged at e47ec2c; [exact-head Windows/Linux CI](https://github.com/el-utama/yue2-music-director/actions/runs/46256496917) passed 494 tests per OS, one Linux skip. The [active creative-quality execution sequence](docs/AUTONOMOUS_MUSIC_DIRECTOR_ROADMAP.md#active-creative-quality-execution-sequence--2026-11-29) consolidates C1–C7, evidence gates and scope. Next C1: frozen offline composer/intent diagnostic benchmark before tuning or production integration; distinguish developer labels from independent human relevance and report abstentions/failures. Follow with rights-compatible technique corpus calibration, pronunciation, fitting, bounded revisions, retained critic calibration and separately authorized A/B. No new inference or production changes. All requirements retained, no artistic acceptance.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
