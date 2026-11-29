@@ -1,0 +1,820 @@
+{
+  "schema": "composer-intent-benchmark-v1",
+  "provenance": {
+    "author": "project development",
+    "kind": "original synthetic notation",
+    "label_method": "Hand-derived pitch, durations, and intent labels specified before benchmark execution; authored after implementation inspection, not independent expert or held-out labels.",
+    "rights": "Original short synthetic sequences; no external recordings or imported scores."
+  },
+  "unavailable_reference_scores": [
+    {
+      "work_id": "bishop-home-sweet-home",
+      "score_blob_sha": "9cfe0f1a57fea5ea3978512e6febf6979a004047",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    },
+    {
+      "work_id": "haydn-hob-xxvia34",
+      "score_blob_sha": "99f462e66340a4f03325a147cee2aa633cbc9c9a",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    },
+    {
+      "work_id": "schubert-d911-01",
+      "score_blob_sha": "2368e4c4ef0b1a67d9317ae05c20c22752a8fc45",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    },
+    {
+      "work_id": "schubert-d911-02",
+      "score_blob_sha": "92673071856460d4f1b00a4d78069f2c0ec9a950",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    },
+    {
+      "work_id": "schubert-d911-03",
+      "score_blob_sha": "c65cdc2131842f9c54eb0af98a69c373a4827d20",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    },
+    {
+      "work_id": "schubert-d911-04",
+      "score_blob_sha": "52d6cc12f42a00a444f4bfb1a2ec2b552d7ae1e7",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    },
+    {
+      "work_id": "schubert-d911-05",
+      "score_blob_sha": "703316810bcd5924fef30e78346c22e1c14110db",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    },
+    {
+      "work_id": "haydn-hob-xxvia28",
+      "score_blob_sha": "77116db11a5c71eb1f043c5cd8b9519574984622",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    },
+    {
+      "work_id": "haydn-hob-xxvia30",
+      "score_blob_sha": "d39388035d9b387e65ad361fc8554d38cf0eabab",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    },
+    {
+      "work_id": "haydn-hob-xxvia27",
+      "score_blob_sha": "465c3033e9c07772b77a00f5c12a1073328562a6",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    },
+    {
+      "work_id": "haydn-hob-xxvia25",
+      "score_blob_sha": "bbc1829e7a1b05cce6eca0632fae01c0896d44d9",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    },
+    {
+      "work_id": "haydn-hob-xxvia26",
+      "score_blob_sha": "160be465ae400f0a0ca6034b454b47f53a0d6ec0",
+      "format": "MusicXML/MXL",
+      "reason": "No audited section-preserving native ABC mapping; excluded, not scored."
+    }
+  ],
+  "cases": [
+    {
+      "id": "exact-copy",
+      "category": "recurrence",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "exact-copy",
+            "priority": "must",
+            "intent": "Two identical four-note windows have identical relative offsets, durations and pitches.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "verse#1",
+              "second": "chorus#1",
+              "voice": "Vocal",
+              "field": "relative_window_multiset_jaccard",
+              "op": "eq",
+              "target": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "met",
+        "observed": 1
+      },
+      "rationale": "Two identical four-note windows have identical relative offsets, durations and pitches."
+    },
+    {
+      "id": "transposed-fifth",
+      "category": "recurrence",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nG4B4A4d4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "transposed-fifth",
+            "priority": "must",
+            "intent": "All four pitches move seven semitones with timing unchanged.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "verse#1",
+              "second": "chorus#1",
+              "voice": "Vocal",
+              "field": "relative_window_multiset_jaccard",
+              "op": "eq",
+              "target": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "met",
+        "observed": 1
+      },
+      "rationale": "All four pitches move seven semitones with timing unchanged."
+    },
+    {
+      "id": "changed-rhythm",
+      "category": "variation",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC8E2D2G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "changed-rhythm",
+            "priority": "must",
+            "intent": "Same pitch sequence but different onset and duration of the first three notes.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "verse#1",
+              "second": "chorus#1",
+              "voice": "Vocal",
+              "field": "relative_window_multiset_jaccard",
+              "op": "eq",
+              "target": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "not_met",
+        "observed": 0
+      },
+      "rationale": "Same pitch sequence but different onset and duration of the first three notes."
+    },
+    {
+      "id": "changed-contour",
+      "category": "variation",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nG4F4D4C4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "changed-contour",
+            "priority": "must",
+            "intent": "Ascending/descending interval sequence differs.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "verse#1",
+              "second": "chorus#1",
+              "voice": "Vocal",
+              "field": "relative_window_multiset_jaccard",
+              "op": "eq",
+              "target": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "not_met",
+        "observed": 0
+      },
+      "rationale": "Ascending/descending interval sequence differs."
+    },
+    {
+      "id": "bridge-contrast",
+      "category": "variation",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% bridge\nV: Vocal\nG4F4D4C4|\nV: Ins\nZ|\n",
+      "lyrics": "[Chorus]\nOpen the door\n[Bridge]\nTurn the key",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "bridge-contrast",
+            "priority": "must",
+            "intent": "One complete four-attack window in each section; no exact relative overlap.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "chorus#1",
+              "second": "bridge#1",
+              "voice": "Vocal",
+              "field": "relative_window_multiset_jaccard",
+              "op": "le",
+              "target": 0.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "met",
+        "observed": 0
+      },
+      "rationale": "One complete four-attack window in each section; no exact relative overlap."
+    },
+    {
+      "id": "intentional-hook",
+      "category": "intent",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Chorus]\nOpen the door\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "intentional-hook",
+            "priority": "must",
+            "intent": "The specified goal is exact recurrence, not novelty; the base chorus review flag remains.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "chorus#1",
+              "second": "chorus#2",
+              "voice": "Vocal",
+              "field": "relative_window_multiset_jaccard",
+              "op": "eq",
+              "target": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "met",
+        "observed": 1,
+        "report_status": "review_needed"
+      },
+      "rationale": "The specified goal is exact recurrence, not novelty; the base chorus review flag remains."
+    },
+    {
+      "id": "unwanted-copy",
+      "category": "intent",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "unwanted-copy",
+            "priority": "must",
+            "intent": "Identical pattern is contrary to this explicitly chosen contrast goal.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "verse#1",
+              "second": "chorus#1",
+              "voice": "Vocal",
+              "field": "relative_window_multiset_jaccard",
+              "op": "le",
+              "target": 0.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "not_met",
+        "observed": 1,
+        "report_status": "blocked_or_unassessed"
+      },
+      "rationale": "Identical pattern is contrary to this explicitly chosen contrast goal."
+    },
+    {
+      "id": "register-rise",
+      "category": "contrast",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nG4B4A4d4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "register-rise",
+            "priority": "must",
+            "intent": "Each chorus pitch is seven semitones above its verse counterpart.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "verse#1",
+              "second": "chorus#1",
+              "voice": "Vocal",
+              "field": "complete_attack_pitch_mean_delta_semitones",
+              "op": "ge",
+              "target": 5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "met",
+        "observed": 7
+      },
+      "rationale": "Each chorus pitch is seven semitones above its verse counterpart."
+    },
+    {
+      "id": "register-fall",
+      "category": "contrast",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nG4B4A4d4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "register-fall",
+            "priority": "must",
+            "intent": "Each chorus pitch is seven semitones below its verse counterpart.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "verse#1",
+              "second": "chorus#1",
+              "voice": "Vocal",
+              "field": "complete_attack_pitch_mean_delta_semitones",
+              "op": "ge",
+              "target": 5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "not_met",
+        "observed": -7
+      },
+      "rationale": "Each chorus pitch is seven semitones below its verse counterpart."
+    },
+    {
+      "id": "density-rise",
+      "category": "contrast",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC8D8|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "density-rise",
+            "priority": "must",
+            "intent": "Two versus four attacks in two-second bars: one additional attack per second.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "verse#1",
+              "second": "chorus#1",
+              "voice": "Vocal",
+              "field": "attack_density_delta_per_second",
+              "op": "ge",
+              "target": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "met",
+        "observed": 1
+      },
+      "rationale": "Two versus four attacks in two-second bars: one additional attack per second."
+    },
+    {
+      "id": "tie-count",
+      "category": "ties",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC8-C8|D16|\nV: Ins\nZ2|\n",
+      "lyrics": "[Verse]\nTurn the page",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "tie-count",
+            "priority": "must",
+            "intent": "Tied C is one attack; D is the second.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "section",
+              "section": "verse#1",
+              "voice": "Vocal",
+              "field": "attack_count",
+              "op": "eq",
+              "target": 2
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "met",
+        "observed": 2
+      },
+      "rationale": "Tied C is one attack; D is the second."
+    },
+    {
+      "id": "untied-repeat",
+      "category": "ties",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC8C8|D16|\nV: Ins\nZ2|\n",
+      "lyrics": "[Verse]\nTurn the page",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "untied-repeat",
+            "priority": "must",
+            "intent": "Two separate C attacks and one D attack.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "section",
+              "section": "verse#1",
+              "voice": "Vocal",
+              "field": "attack_count",
+              "op": "eq",
+              "target": 2
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "not_met",
+        "observed": 3
+      },
+      "rationale": "Two separate C attacks and one D attack."
+    },
+    {
+      "id": "internal-gap",
+      "category": "silence",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4z4D8|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "internal-gap",
+            "priority": "must",
+            "intent": "Four native note units at sixty quarter notes/minute equal half a second.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "section",
+              "section": "verse#1",
+              "voice": "Vocal",
+              "field": "longest_internal_silent_gap_seconds",
+              "op": "ge",
+              "target": 0.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "met",
+        "observed": 0.5
+      },
+      "rationale": "Four native note units at sixty quarter notes/minute equal half a second."
+    },
+    {
+      "id": "edge-gap",
+      "category": "silence",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nz4C4D8|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "edge-gap",
+            "priority": "must",
+            "intent": "Leading rest is not an internal inter-note gap.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "section",
+              "section": "verse#1",
+              "voice": "Vocal",
+              "field": "internal_silent_gap_count",
+              "op": "eq",
+              "target": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "not_met",
+        "observed": 0
+      },
+      "rationale": "Leading rest is not an internal inter-note gap."
+    },
+    {
+      "id": "wordless-voice",
+      "category": "silence",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\nZ|\nV: Ins\nC16|\n% verse\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Intro]\n[Verse]\nTurn the page",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "wordless-voice",
+            "priority": "must",
+            "intent": "A wordless intro has no notated vocal attacks.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "section",
+              "section": "intro#1",
+              "voice": "Vocal",
+              "field": "attack_count",
+              "op": "eq",
+              "target": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "met",
+        "observed": 0
+      },
+      "rationale": "A wordless intro has no notated vocal attacks."
+    },
+    {
+      "id": "silent-motif",
+      "category": "missing",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nZ|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "silent-motif",
+            "priority": "must",
+            "intent": "No vocal windows exist; zero recurrence is not evidence of variety.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "section",
+              "section": "verse#1",
+              "voice": "Vocal",
+              "field": "repeated_four_attack_windows",
+              "op": "eq",
+              "target": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "unknown",
+        "observed": null
+      },
+      "rationale": "No vocal windows exist; zero recurrence is not evidence of variety."
+    },
+    {
+      "id": "short-motif",
+      "category": "missing",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC8D8|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "short-motif",
+            "priority": "must",
+            "intent": "Only two attacks in verse; motif overlap cannot be assessed.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "verse#1",
+              "second": "chorus#1",
+              "voice": "Vocal",
+              "field": "relative_window_multiset_jaccard",
+              "op": "le",
+              "target": 0.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "unknown",
+        "observed": null
+      },
+      "rationale": "Only two attacks in verse; motif overlap cannot be assessed."
+    },
+    {
+      "id": "missing-bridge",
+      "category": "missing",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nG4B4A4d4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "missing-bridge",
+            "priority": "must",
+            "intent": "Bridge does not exist.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "chorus#1",
+              "second": "bridge#1",
+              "voice": "Vocal",
+              "field": "relative_window_multiset_jaccard",
+              "op": "le",
+              "target": 0.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "unknown",
+        "observed": null
+      },
+      "rationale": "Bridge does not exist."
+    },
+    {
+      "id": "silent-range",
+      "category": "missing",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nZ|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "silent-range",
+            "priority": "must",
+            "intent": "Pitch range is undefined without sounding notes.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "section",
+              "section": "verse#1",
+              "voice": "Vocal",
+              "field": "pitch_range_semitones",
+              "op": "le",
+              "target": 12
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "unknown",
+        "observed": null
+      },
+      "rationale": "Pitch range is undefined without sounding notes."
+    },
+    {
+      "id": "acoustic-delivery",
+      "category": "deferred",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nG4B4A4d4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "acoustic-delivery",
+            "priority": "must",
+            "intent": "Notated pitches cannot establish actual sung words.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "deferred",
+              "reason": "vocal_delivery"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "unknown",
+        "observed": null
+      },
+      "rationale": "Notated pitches cannot establish actual sung words."
+    },
+    {
+      "id": "unsupported-grace",
+      "category": "unsupported",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4{a}E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "unsupported-grace",
+            "priority": "must",
+            "intent": "Grace-note syntax outside the conservative local native subset.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "section",
+              "section": "verse#1",
+              "voice": "Vocal",
+              "field": "attack_count",
+              "op": "eq",
+              "target": 4
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "unknown",
+        "observed": null
+      },
+      "rationale": "Grace-note syntax outside the conservative local native subset."
+    },
+    {
+      "id": "invalid-duration",
+      "category": "unsupported",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4E4D4G2|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "invalid-duration",
+            "priority": "must",
+            "intent": "Incomplete bar is invalid in the supported dialect.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "section",
+              "section": "verse#1",
+              "voice": "Vocal",
+              "field": "attack_count",
+              "op": "eq",
+              "target": 4
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "unknown",
+        "observed": null
+      },
+      "rationale": "Incomplete bar is invalid in the supported dialect."
+    },
+    {
+      "id": "cap-protected",
+      "category": "intent",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nG4B4A4d4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "cap-protected",
+            "priority": "must",
+            "intent": "Pattern intent met, but four-second total exceeds the declared three-second score cap.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "verse#1",
+              "second": "chorus#1",
+              "voice": "Vocal",
+              "field": "relative_window_multiset_jaccard",
+              "op": "eq",
+              "target": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "met",
+        "observed": 1,
+        "report_status": "blocked_or_unassessed"
+      },
+      "rationale": "Pattern intent met, but four-second total exceeds the declared three-second score cap.",
+      "max_seconds": 3
+    },
+    {
+      "id": "prefer-not-must",
+      "category": "intent",
+      "abc": "X:1\nT:\nM:2/4\nL:1/32\nQ:1/4=60\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n% chorus\nV: Vocal\nC4E4D4G4|\nV: Ins\nZ|\n",
+      "lyrics": "[Verse]\nTurn the page\n[Chorus]\nOpen the door",
+      "rubric": {
+        "schema": "score-intent-rubric-v1",
+        "items": [
+          {
+            "id": "prefer-not-must",
+            "priority": "prefer",
+            "intent": "Contrast is a preference, not a mandatory gate.",
+            "planned_decision": "Test the stated observable notation property; do not infer artistic quality.",
+            "check": {
+              "kind": "adjacent",
+              "first": "verse#1",
+              "second": "chorus#1",
+              "voice": "Vocal",
+              "field": "relative_window_multiset_jaccard",
+              "op": "le",
+              "target": 0.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "not_met",
+        "observed": 1,
+        "report_status": "review_needed"
+      },
+      "rationale": "Contrast is a preference, not a mandatory gate."
+    }
+  ]
+}

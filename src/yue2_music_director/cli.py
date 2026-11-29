@@ -63,6 +63,9 @@ def main(argv=None) -> int:
     review.add_argument('--craft',action='store_true',help='Add experimental descriptive composer craft evidence')
     review.add_argument('--rubric',type=Path,help='Evaluate explicit local score intent checks; includes craft evidence')
     review.add_argument('--out',required=True,type=Path)
+    benchmark=sub.add_parser('composer-benchmark',help='Run frozen offline composer intent diagnostics')
+    benchmark.add_argument('--fixture',required=True,type=Path)
+    benchmark.add_argument('--out',required=True,type=Path)
     variation=sub.add_parser('humanize',help='Produce a new ABC with chord-aware phrase variation')
     variation.add_argument('abc',type=Path)
     variation.add_argument('--lyrics',type=Path,required=True)
@@ -295,6 +298,13 @@ def main(argv=None) -> int:
                 result['warnings']+=alignment(score,groups)
                 if not any(w.startswith('SECTION MISMATCH') for w in result['warnings']):
                     result['phrases']=phrase_diagnostics(score,groups)
+        elif args.command=='composer-benchmark':
+            from .composer_benchmark import run
+            result=run(args.fixture)
+            args.out.parent.mkdir(parents=True,exist_ok=True)
+            with args.out.open('x',encoding='utf-8') as target:
+                json.dump(result,target,indent=2,ensure_ascii=False,allow_nan=False)
+                target.write('\n')
         elif args.command=='score-review':
             from .musical_review import review_score
             for source,limit in ((args.abc,800_000),(args.lyrics,100_000),(args.constraints,100_000),(args.rubric,100_000)):
