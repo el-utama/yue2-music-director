@@ -27,7 +27,7 @@ class RootRecoveryTests(unittest.TestCase):
             # Native approval itself is tested in test_native_draft.py.
             (draft/"artist-policy.json").write_text("{}",encoding="utf-8")
             nd.atomic_write(draft/"acoustic.json",{"sha256":"a"*64})
-            sha = "b"*64"
+            sha = "b"*64
             url = "http://127.0.0.1:8791/mcp"
             provider = MusicProvider("one")
             with patch.object(au.TextProvider,"for_repo",return_value=provider), \
