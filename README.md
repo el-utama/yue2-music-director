@@ -64,7 +64,7 @@ Start with the [offline knowledge workflow](docs/OFFLINE_KNOWLEDGE_WORKFLOW.md)
 for setup, browsing, selected-style production, recovery and current counts.
 The repository contains 1,000 original recipes, 853 candidate reference IDs
 and 12 historical lyric/score works (five German, seven English). These are distinct units, not a combined unique-song count.
-All three indexes use local SQLite/FTS5, without GPU or network. For the exact bundled historical index, use `music.cmd --knowledge --benchmark` after building; see [retrieval diagnostic](docs/KNOWLEDGE_BANK.md#retrieval-diagnostic-v1).
+All three indexes use local SQLite/FTS5, without GPU or network. For the exact bundled historical index, use `music.cmd --knowledge --benchmark` after building; see [retrieval diagnostic](docs/KNOWLEDGE_BANK.md#retrieval-diagnostic-v1). The experimental local-only `--concept` option compares an authored English concept fallback; it is not used by production.
 Build only the indexes you need:
 
 ```cmd
