@@ -127,6 +127,10 @@ Candidate R01/R03: opt-in offline `score-review --craft` preserves the base revi
 
 PR #174 merged at 3548f16 after [exact-head CI](https://github.com/el-utama/yue2-music-director/actions/runs/46255319265), 490 tests on both OS. The optional offline craft report is not integrated into production and has no listening validation. See [second literature review](docs/EXTERNAL_MUSIC_AGENT_RESEARCH.md#second-literature-review--2026-11-29) for Libretto, Mutelier, REFFLY, XAI-Lyricist, CoLyricist, multi-agent matched-root rap prototype, MUSE and prior MIRA context. Proposed order: evidence-linked intent rubric, independent symbolic diagnostic evaluation and rights-compatible pronunciation/stress pilot, scoped revision proposal before any approved render. Libretto code MIT but copyrighted MIDI-derived corpus and inconsistent published data-version descriptions prevent unreviewed import. No external code/data installed, models downloaded, training, provider calls or audio inference. R01/R02/R03/R13/R14 and other requirements remain open; no artistic acceptance.
 
+## Evidence-linked intent rubric pilot — 2026-11-29
+
+PR #175 merged at 2b9f061 after [exact-head CI](https://github.com/el-utama/yue2-music-director/actions/runs/46256102240). Candidate R01/R02/R03: caller-authored rubric via offline score-review --rubric, with must/prefer, planned decision, bounded supported section/adjacent checks and deferred domains. Fresh score/lyric/canonical rubric fingerprints and exact evidence paths; met/not_met/unknown per item. Existing hard violations and soft flags retained; unresolved must items not averaged away. No automatic intent extraction, thresholds calibrated by genre, audio evaluation, revisions or production policy change. Synthetic tests pending exact-head CI. No inference or external transfer. Next independent labeled score evaluation, pronunciation/stress and verified phrase-fitting before bounded revision proposal. R01–R14 remain open according to register.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
