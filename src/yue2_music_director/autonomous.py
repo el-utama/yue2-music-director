@@ -237,7 +237,27 @@ def finalize_result(root,report,row,decision):
            "revision_authorized":False}
     if "native_completion" in report:
         final["native_completion"]=report["native_completion"]
-    freeze(root/"result.json",final)
+    path=root/"result.json"
+    if report.get("status")=="technical_review_required":
+        # Historical completed results are immutable. If this exact legacy
+        # result already exists, warn explicitly instead of rewriting it.
+        if path.is_file() and nd.read(path)==final:
+            print("Historical result retained; draft technical review required.",flush=True)
+            print("Status: review_required (current diagnostic; historical receipt unchanged)",flush=True)
+            print("Result:",path,flush=True)
+            return 0
+        reasons=["native_draft_technical_review_required"]
+        if not report["headroom_pass"]:
+            reasons.append("headroom_screen")
+        if not report["duration_cap_screen_pass"]:
+            reasons.append("duration_cap_screen")
+        if report.get("audio_identity_recovery") is not None:
+            reasons.append("audio_identity_recovery_waveform_equivalence_unverified")
+        if "native_completion" in report and blocks_provisional(report["native_completion"]):
+            reasons.append("native_completion_review")
+        final.update(status="review_required",technical_review_reasons=reasons)
+        status=final["status"]
+    freeze(path,final)
     print("Status:",status,flush=True)
     print("Director:",decision["rationale"],flush=True)
     print("Result:",root/"result.json",flush=True)

@@ -85,6 +85,10 @@ Candidate implementation for R01–R03: new plain autonomous policy v6 carries p
 
 Candidate R01/R08/R09 changes: root `--job` accepts explicit exact audio hash only for existing completed reviewed-native jobs with retained creative and native receipts; forwards approval to the same native recovery guard. New ASR captures persist a hash-bound validated-response marker after response and audio checks, before final receipt. Resume can finish receipt offline; old raw-only or uncertain responses remain blocked. Synthetic tests cover approval routing, no provider replay, interruption and changed audio/response/language. CI and live acceptance pending. Early preflight, final review status and MCP identity remain open; no inference or rerender authorized.
 
+## Final review and MCP identity follow-up — 2026-11-29
+
+Candidate R01/R08/R09 integrity changes: draft technical-review status and reason codes propagate to new final results; completed exact historical receipts are preserved with an explicit current review warning. MCP RPC requires matching integer response IDs; identity errors stop negotiation rather than falling back. Offline regression tests added; CI and live validation pending. Early read-only preflight before hosted stages and creative corpus work remain open. No inference or changes to historical output.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
