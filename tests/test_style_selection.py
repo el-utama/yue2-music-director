@@ -10,6 +10,13 @@ from test_autonomous import Provider
 ROOT = Path(__file__).resolve().parents[1]
 
 class StyleSelectionTests(unittest.TestCase):
+    def setUp(self):
+        # These tests inject a synthetic provider/native workflow; preflight
+        # has its own independent read-only and failure-injection tests.
+        preflight=patch.object(au,"preflight_new_job")
+        preflight.start()
+        self.addCleanup(preflight.stop)
+
     def test_explicit_style_preview_and_frozen_resume(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(au.artist_run, "run") as native:
             repo = Path(temp)

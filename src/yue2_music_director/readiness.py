@@ -21,6 +21,16 @@ def _windows_host():
     return os.name=="nt"
 
 
+def native_preflight(url, *, client_factory=None):
+    """Read-only point-in-time native prerequisite check using a public fixture."""
+    if not all(shutil.which(name) for name in ("ffmpeg","ffprobe")):
+        raise ValueError("FFmpeg and ffprobe must be on PATH")
+    target=configured_endpoint(url)
+    with redirect_stdout(io.StringIO()),redirect_stderr(io.StringIO()):
+        client=(client_factory or Client)(target,timeout=10).connect()
+        artist_run._preflight(client,BRIEF,artist_run.plan_request(BRIEF,{"follow_lyrics":True}),wait=False)
+
+
 def inspect(repo,url,*,media_dir=None,client_factory=None,provider_factory=None):
     checks={}
     def set_check(name,status,detail):
@@ -55,11 +65,7 @@ def inspect(repo,url,*,media_dir=None,client_factory=None,provider_factory=None)
         set_check("native_reference","not_checked","Resolve local host, FFmpeg or lock blockers first.")
     else:
         try:
-            target=configured_endpoint(url)
-            # Existing checks print local model metadata; do not expose it in a shareable readiness report.
-            with redirect_stdout(io.StringIO()),redirect_stderr(io.StringIO()):
-                client=(client_factory or Client)(target,timeout=10).connect()
-                artist_run._preflight(client,BRIEF,artist_run.plan_request(BRIEF,{"follow_lyrics":True}),wait=False)
+            native_preflight(url,client_factory=client_factory)
             set_check("native_reference","pass","Native schemas, idle state, Whisper and stock reference checks passed.")
         except ERRORS:
             set_check("native_reference","blocked","Native read-only preflight failed. Check Studio is running, idle, Whisper ready and stock reference configuration.")

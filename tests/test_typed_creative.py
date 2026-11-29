@@ -39,6 +39,13 @@ class Provider(MusicProvider):
 
 
 class TypedCreativeTests(unittest.TestCase):
+    def setUp(self):
+        # These tests inject a synthetic provider/native workflow; preflight
+        # has its own independent read-only and failure-injection tests.
+        preflight=patch.object(au,"preflight_new_job")
+        preflight.start()
+        self.addCleanup(preflight.stop)
+
     def test_exact_operator_lyrics_and_supported_native_fields(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo=Path(tmp)
@@ -144,6 +151,13 @@ class TypedCreativeTests(unittest.TestCase):
 
 
 class ArtistProfileProductionTests(unittest.TestCase):
+    def setUp(self):
+        # These tests inject a synthetic provider/native workflow; preflight
+        # has its own independent read-only and failure-injection tests.
+        preflight=patch.object(au,"preflight_new_job")
+        preflight.start()
+        self.addCleanup(preflight.stop)
+
     def test_profile_selected_on_new_job_and_frozen_on_cli_resume(self):
         import sys
         from yue2_music_director import artist_memory as am

@@ -287,3 +287,7 @@ New recognition captures write a validated-response marker after response and au
 ## Technical review and native response identity
 
 A draft marked technical_review_required now remains review_required at finalization even when Director recommends retaining it and numerical screens pass. New results carry technical review reason codes; an exact historical completed result remains immutable with an explicit current diagnostic warning. Human acceptance remains separate. MCP calls fail closed on missing or mismatched integer response IDs; identity errors do not cause protocol fallback or replay. Live compatibility is not established by synthetic tests.
+
+## Early read-only prerequisite check
+
+A confirmed new autonomous job checks FFmpeg, independent local production locks, native tool schemas, idle state, local recognition readiness and stock configuration before hosted creative work. A failure stops without consuming a hosted completion or creating a job identity. The existing near-submission native preflight is retained; point-in-time checks do not guarantee hardware fit or later availability. Existing jobs and offline previews do not run the new early gate, so resume of already submitted work is not blocked by new-job readiness. Use the read-only readiness command to diagnose failures. No model or setting changes are performed.

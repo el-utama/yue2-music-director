@@ -89,6 +89,12 @@ Candidate R01/R08/R09 changes: root `--job` accepts explicit exact audio hash on
 
 Candidate R01/R08/R09 integrity changes: draft technical-review status and reason codes propagate to new final results; completed exact historical receipts are preserved with an explicit current review warning. MCP RPC requires matching integer response IDs; identity errors stop negotiation rather than falling back. Offline regression tests added; CI and live validation pending. Early read-only preflight before hosted stages and creative corpus work remain open. No inference or changes to historical output.
 
+## Early preflight and current stabilization checkpoint — 2026-11-29
+
+Exact-head CI passed on Windows/Linux Python 3.11 and changes merged: [#165 audit](https://github.com/el-utama/yue2-music-director/actions/runs/46248477455), [#166 chorus/phrase](https://github.com/el-utama/yue2-music-director/actions/runs/46249046456), [#167 audio/ASR recovery](https://github.com/el-utama/yue2-music-director/actions/runs/46249344765), [#168 final review/MCP](https://github.com/el-utama/yue2-music-director/actions/runs/46249430080). Earlier CI-pending entries above are historical. No new live validation; previous artistic findings remain open.
+
+Candidate early preflight change: for a confirmed new autonomous job only, verify other production locks, FFmpeg, read-only native schemas, idle state, ASR readiness and current stock configuration before provider initialization or hosted completions. Retained jobs bypass this early check and continue their existing recovery and submission guards; offline preview remains call-free. Actual native preflight stays at submission. Synthetic tests added; exact-head CI pending. Next major priority after stabilization: R02/R03/R13/R14 rights-reviewed corpus and evaluated retrieval, while maintaining all other requirements and native-first gates.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
