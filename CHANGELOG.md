@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — historical English corpus expansion
+
+- Bundle five 1794 Haydn/Anne Hunter canzonets with fifteen exact pinned OpenScore CC0 assets; inventory 12 works, seven English, 36 assets. Full external import expected 31, not measured. Existing index and consent contract unchanged. Build and retrieval regression tests updated; CI pending.
+
 ## Unreleased — early native prerequisite check
 
 - Confirmed new autonomous jobs run a bounded read-only Studio prerequisite check before hosted creative calls; other production locks stop first. Retained recovery and offline preview are unchanged; real submission rechecks current configuration. CI pending, no live validation.

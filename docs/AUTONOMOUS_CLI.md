@@ -51,7 +51,7 @@ The normal authorized song brief and generated lyrics still enter the existing
 text stages. A role with no matches receives empty observations. Operator
 supplied exact lyrics still bypass the Lyricist provider. No new calls or
 GPU/embedding operations are added by retrieval. The historical corpus is
-seven works, not a representative contemporary genre model.
+a small historical corpus, not a representative contemporary genre model.
 
 Resume an existing knowledge job with
 `music.cmd --job knowledge-song --confirm-run --confirm-knowledge-context`.
