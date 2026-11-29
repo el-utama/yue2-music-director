@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — experimental concept retrieval fallback
+
+- Add opt-in local English Lyricist concept fallback and lexical/candidate comparison on the original 17 cases and nine additional development probes. Composer and production policy remain unchanged. No neural model, dependencies or inference. CI pending.
+
 ## Unreleased — historical retrieval diagnostic
 
 - Add offline pinned 17-case top-three retrieval diagnostic with lexical/identity regressions, thematic and negative probes, and unscored Composer technique queries. No retrieval policy changes or inference; CI pending.

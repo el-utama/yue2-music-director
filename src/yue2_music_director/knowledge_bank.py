@@ -207,15 +207,23 @@ def main():
     group.add_argument("--search")
     group.add_argument("--benchmark", action="store_true", help="Measure the pinned twelve-work retrieval diagnostic")
     parser.add_argument("--role", choices=("lyricist", "composer"), default="lyricist")
+    parser.add_argument("--concept", action="store_true", help="Experimental local English lyric concept fallback or benchmark comparison")
     parser.add_argument("--source-dir", type=Path, help="Offline extracted pinned OpenScore checkout for full Winterreise")
     args = parser.parse_args()
     if args.source_dir is not None and not args.build:
         parser.error("--source-dir requires --build")
+    if args.concept and args.build:
+        parser.error("--concept requires --search or --benchmark")
     db = args.repo / "local" / "knowledge-bank.sqlite"
     try:
         if args.benchmark:
-            from .knowledge_benchmark import evaluate
-            result = evaluate(db, args.repo / "data/knowledge_bank/retrieval-benchmark-v1.json")
+            from .knowledge_benchmark import evaluate, compare
+            fixture = args.repo / "data/knowledge_bank/retrieval-benchmark-v1.json"
+            result = (compare(db, fixture, args.repo / "data/knowledge_bank/retrieval-probes-v1.json")
+                      if args.concept else evaluate(db, fixture))
+        elif args.concept:
+            from .concept_retrieval import retrieve as concept_retrieve
+            result = concept_retrieve(db, args.search, args.role)
         else:
             result = (build(args.repo / "data" / "knowledge_bank", db, external_root=args.source_dir) if args.build
                       else retrieve(db, args.search, args.role))

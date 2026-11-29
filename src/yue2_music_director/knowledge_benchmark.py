@@ -9,8 +9,9 @@ SCHEMA = "historical-retrieval-benchmark-v1"
 GROUPS = {"identity", "lexical", "paraphrase", "negative", "exploratory"}
 
 
-def evaluate(database, fixture):
+def evaluate(database, fixture, *, retriever=None):
     from . import knowledge_bank as kb
+    retrieve = kb.retrieve if retriever is None else retriever
     spec = json.loads(Path(fixture).read_text(encoding="utf-8"))
     if spec.get("schema") != SCHEMA:
         raise ValueError("Unknown retrieval benchmark")
@@ -40,7 +41,7 @@ def evaluate(database, fixture):
         group = case["group"]
         if bool(case["relevant_ids"]) != (group in ("identity", "lexical", "paraphrase")):
             raise ValueError("Inconsistent benchmark relevance labels")
-        hits = kb.retrieve(database, case["query"], case["role"], limit=3)
+        hits = retrieve(database, case["query"], case["role"], limit=3)
         ids = [h["work"]["work_id"] for h in hits]
         ranks = [i for i, key in enumerate(ids,1) if key in case["relevant_ids"]]
         success = (bool(ranks) if group in ("identity","lexical","paraphrase")
@@ -63,3 +64,15 @@ def evaluate(database, fixture):
             "cases":rows, "provider_calls":0, "studio_calls":0,
             "artistic_acceptance":False,
             "limits":"Developer-authored labels for a tiny historical corpus; not exhaustive, not independent human evaluation. Identity and lexical checks are separate from paraphrase; exploratory technique probes are unscored."}
+
+
+def compare(database, fixture, probes):
+    """Measure both policies with unchanged baseline and additional development probes."""
+    from . import concept_retrieval as cr
+    return {"schema":"historical-concept-comparison-v1", "candidate":cr.VERSION,
+            "baseline":evaluate(database,fixture),
+            "concept":evaluate(database,fixture,retriever=cr.retrieve),
+            "additional_baseline":evaluate(database,probes),
+            "additional_concept":evaluate(database,probes,retriever=cr.retrieve),
+            "artistic_acceptance":False, "production_policy_changed":False,
+            "limits":"Both fixtures are developer-labeled and visible during development; not independent held-out validation."}

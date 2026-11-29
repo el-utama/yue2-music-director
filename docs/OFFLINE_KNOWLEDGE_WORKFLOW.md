@@ -129,3 +129,5 @@ Observed references stay local. Historical context is opt-in. Use [`--knowledge-
 The historical index now uses v3 descriptive craft metrics; rebuild before a new historical query. Existing v1 context jobs resume from frozen receipts. See [craft analysis](KNOWLEDGE_BANK.md#descriptive-craft-analysis-v3) for limitations.
 
 The bundled historical index can be evaluated using the [retrieval diagnostic](KNOWLEDGE_BANK.md#retrieval-diagnostic-v1); this measures retrieval, not songwriting quality. It requires the exact twelve-work benchmark corpus.
+
+For an explicit local experiment, add `--concept` to historical search or benchmark. See [concept fallback](KNOWLEDGE_BANK.md#experimental-english-concept-fallback-v1). It is not used by creative production.
