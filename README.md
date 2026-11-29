@@ -160,7 +160,7 @@ To create audio later, review the manifest and use the separately confirmed `ab-
 
 ## Offline musical review (generation-first)
 
-See [Musical Review](docs/MUSICAL_REVIEW.md) for the new offline `score-review` command: native fixed-grid major/minor score descriptors, chorus comparison, hard/soft/unknown review and mandatory constraint screening. It does not render or edit scores; existing historical gates are unchanged.
+See [Musical Review](docs/MUSICAL_REVIEW.md) for the new offline `score-review` command: native fixed-grid major/minor score descriptors, chorus comparison, hard/soft/unknown review and mandatory constraint screening. It does not render or edit scores; existing historical gates are unchanged. Optional `--craft` adds experimental [composer craft evidence](docs/MUSICAL_REVIEW.md#experimental-composer-craft-evidence-v1) to the local report.
 
 ## Working with ABC, offline
 

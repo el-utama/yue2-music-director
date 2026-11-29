@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — composer craft evidence pilot
+
+- Optional offline `score-review --craft` reports relative motif-window/bar recurrence, adjacent section contrasts, notated silence and explicit chord-spelling descriptors. No production gates or provider calls changed; no artistic judgment. CI pending.
+
 ## Unreleased — lyric craft evidence
 
 - New plain policy v7 supplies line-indexed repeat, verse development and chorus recurrence evidence, plus English-only rough syllable, pronoun and spelling observations to existing Reviewer. No added calls or automatic quality judgment; previous policies and typed/text-only paths unchanged. CI pending.

@@ -31,3 +31,13 @@ Section lists use normalized occurrence IDs. Final/last chorus is normalized to 
 The opt-in native review profile reuses the existing parser; legacy audit, humanizer and historical generation-control gates remain unchanged. The native review is a bounded fixed-key/fixed-meter subset, not a complete port: inline or per-voice key/meter changes and other unsupported notation are unassessable, not proof the engine cannot render them. Native grammar is stricter than the legacy parser; local pass alone cannot replace live native MIDI. A reference's score deviation is not automatically a fault. No musical threshold is calibrated, no full-score rewriting or note perturbation, no automatic decision about hooks or artistic quality, no Studio calls or GPU work. The integrated reviewed-native route, intent schema and render authorization are future P2/P3 work.
 
 CI tests use original synthetic data, not private user assets. See the [architecture roadmap](MUSIC_DIRECTOR_ARCHITECTURE.md) and [retained evidence](GENERATION_CONTROL_STUDY.md).
+
+## Experimental composer craft evidence v1
+
+Add `--craft` to the existing offline command (use a new output path):
+
+```powershell
+py -3 -m yue2_music_director.cli score-review local/song.abc --lyrics local/lyrics.txt --out results/craft-review.json --craft
+```
+
+The opt-in wrapper retains the unchanged v1 review under `review` and adds `craft` with a matching score fingerprint. Per section and both native voices: tie-aware attack count/density, sounding fraction, pitch range and complete-attack mean, internal silent gaps, exact transposition-invariant bar shapes and four-attack windows (relative pitch, onset displacement and duration), and their repetition counts. Adjacent section comparisons report multiset overlap and signed density/range/mean/sounding changes. Short/empty phrases have no window comparison when neither contains a window; complete attacks crossing a section boundary are excluded from the window analysis. Harmony evidence counts explicit chord spellings and successive spelling changes, not inferred harmonic duration, progression function or cadences. No motif boundaries, acoustic instrumentation, breath adequacy or quality classification inferred. Bounds: 2048 bars, 128 contiguous section occurrences, 20,000 attacks. Unsupported/invalid score is explicit, no fabricated metrics. No change to production gates, score, existing receipts or provider payload; no Studio, GPU, calls or model downloads. Synthetic tests cover transposition, varied sections, ties, empty sections, variable grid and offline no-overwrite. Exact-head CI pending.
