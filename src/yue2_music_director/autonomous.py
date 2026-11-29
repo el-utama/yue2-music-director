@@ -19,8 +19,10 @@ from . import creative_direction as cd, typed_creative as tc
 from . import style_selection as ss, autonomous_knowledge as ak
 
 LEGACY_POLICY="reviewed-score-v1"
-POLICY="reviewed-score-v6-chorus"
-STRUCTURED_POLICIES=(cd.STRUCTURED_POLICY,POLICY)
+CHORUS_POLICY="reviewed-score-v6-chorus"
+POLICY="reviewed-score-v7-lyric-evidence"
+CHORUS_POLICIES=(CHORUS_POLICY,POLICY)
+STRUCTURED_POLICIES=(cd.STRUCTURED_POLICY,*CHORUS_POLICIES)
 DIRECTION_POLICIES=(cd.PREVIOUS_POLICY,cd.POLICY,*STRUCTURED_POLICIES)
 TIMING_POLICIES=(cd.POLICY,*STRUCTURED_POLICIES)
 POLICIES=(LEGACY_POLICY,*DIRECTION_POLICIES,tc.POLICY)
@@ -51,7 +53,7 @@ def make_inputs(result, identity):
           "concept":music["concept"],"emotional_arc":music["emotional_arc"],"performance":music["performance"],
           "section_purposes":purposes,"constraints":constraints,"retain_soft_flags":{},"follow_lyrics":True,
           "budget":{"score_jobs":1,"song_jobs":1,"recognition_calls":1}}
-    if identity.get("production_policy")==POLICY:
+    if identity.get("production_policy") in CHORUS_POLICIES:
         from .chorus_review import approval_flags
         intent["retain_soft_flags"]=approval_flags(result["review"],brief["lyrics"])
     if identity.get("production_policy")==tc.POLICY:
@@ -148,7 +150,8 @@ def launch(repo, job, request, language, duration, url, *, confirm=False,
                           direction_guidance=identity["production_policy"] in DIRECTION_POLICIES,
                           timing_guidance=identity["production_policy"] in TIMING_POLICIES,
                           structured_direction=identity["production_policy"] in STRUCTURED_POLICIES,
-                          scoped_chorus_review=identity["production_policy"]==POLICY,
+                          scoped_chorus_review=identity["production_policy"] in CHORUS_POLICIES,
+                          lyric_craft_review=identity["production_policy"]==POLICY,
                           typed_spec=identity.get("creative_spec"),style_recipe=identity.get("style_recipe"),
                           song_form=identity.get("song_form"), knowledge=ak.retained_snapshot(identity))
         freeze(root/"creative-result.json",result)
@@ -373,7 +376,8 @@ def continue_plan(repo,job,url,*,confirm=False,provider_factory=None,retry_role=
                           direction_guidance=identity["production_policy"] in DIRECTION_POLICIES,
                           timing_guidance=identity["production_policy"] in TIMING_POLICIES,
                           structured_direction=identity["production_policy"] in STRUCTURED_POLICIES,
-                          scoped_chorus_review=identity["production_policy"]==POLICY,
+                          scoped_chorus_review=identity["production_policy"] in CHORUS_POLICIES,
+                          lyric_craft_review=identity["production_policy"]==POLICY,
                           typed_spec=identity.get("creative_spec"),style_recipe=identity.get("style_recipe"),
                           song_form=identity.get("song_form"), knowledge=ak.retained_snapshot(identity))
         if nd.read(parent/"creative-result.json")!=result or result["review"]["decision"]!="retain":
