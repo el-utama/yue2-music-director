@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — creative-quality execution roadmap
+
+- Consolidate C1–C7 milestones and acceptance evidence following external research; record merged intent rubric CI and immediate offline diagnostic benchmark. Documentation only.
+
 ## Unreleased — score intent rubric pilot
 
 - Add optional local score-review --rubric, explicit caller-authored notation checks and deferred domains, hash-bound report and evidence pointers. No new production gates, provider calls, automatic revisions or artistic judgment. CI pending.
