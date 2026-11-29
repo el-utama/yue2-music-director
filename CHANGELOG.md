@@ -1,5 +1,10 @@
 # Changelog and research milestones
 
+## Unreleased — root audio and validated ASR receipt recovery
+
+- Permit explicit root-job audio hash approval only with completed retained creative/native evidence; reuse the native recovery guard without new synthesis.
+- Persist validated ASR response identity before the final receipt and recover it offline. Raw-only and ambiguous responses remain blocked. CI pending; no live inference.
+
 ## Unreleased — scoped chorus and first-line diagnostics
 
 - New plain autonomous v6 policy carries pair-specific editorial approval for identical vocal chorus melody without relaxing hard score gates or changing v5/typed job receipts. Unapproved repeats still stop.

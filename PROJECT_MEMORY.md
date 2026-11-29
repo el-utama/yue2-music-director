@@ -81,6 +81,10 @@ The [product maturity audit](docs/PRODUCT_MATURITY_AUDIT_2026-11-29.md) records 
 
 Candidate implementation for R01–R03: new plain autonomous policy v6 carries pair-specific editorial chorus approvals into existing soft-flag decisions; previous v5 and typed policies are unchanged. First-line comparison reports whole-section duration, attacks, rests and rough English syllables; severe overload on a new comparison stops without inference. Existing comparison contracts are unchanged. This is implementation with synthetic regression cases, not live or artistic acceptance; exact-head Windows/Linux CI pending. Remaining: root audio recovery, ASR receipt recovery, early preflight, final status, MCP identity, broader corpus and artistic validation. Preserve the reference and rejected comparison. No hosted/GPU calls.
 
+## Root audio and ASR recovery follow-up — 2026-11-29
+
+Candidate R01/R08/R09 changes: root `--job` accepts explicit exact audio hash only for existing completed reviewed-native jobs with retained creative and native receipts; forwards approval to the same native recovery guard. New ASR captures persist a hash-bound validated-response marker after response and audio checks, before final receipt. Resume can finish receipt offline; old raw-only or uncertain responses remain blocked. Synthetic tests cover approval routing, no provider replay, interruption and changed audio/response/language. CI and live acceptance pending. Early preflight, final review status and MCP identity remain open; no inference or rerender authorized.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |

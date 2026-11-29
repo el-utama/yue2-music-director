@@ -117,11 +117,46 @@ def capture(audio, out, url=None, *, confirm=False, language=None, pending_proce
             raise ValueError("Studio activity changed during preview recognition")
     if _sha(audio) != sha:
         raise ValueError("Audio changed during recognition; response retained but invalid")
-    _write(out/"receipt.json", {"state":"RESPONSE_RECEIVED",
-                              "audio_sha256":sha, "human_verified":False})
+    # Persist proof only after response, Studio preview guard and audio identity
+    # have all passed. The legacy raw response alone is not recoverable proof.
+    from .experiments import _write as atomic_write
+    record = {"schema":"validated-recognition-v1", "audio_sha256":sha,
+              "submission_sha256":_sha(out/"submission.json"),
+              "response_sha256":_sha(out/"recognition.json")}
+    atomic_write(out/"validated-response.json", record)
+    atomic_write(out/"receipt.json", {"state":"RESPONSE_RECEIVED",
+                                     "audio_sha256":sha, "human_verified":False})
     return {"report":str(out/"recognition.json"), "provider":"whisper",
             "human_verified":False, "audio_jobs_created":0,
             "recognition_calls":1}
+
+
+def recover_receipt(audio, out, language):
+    """Recover only a fully validated saved response; never call Studio."""
+    from .experiments import _write as atomic_write
+    audio, out = Path(audio), Path(out)
+    receipt = out / "receipt.json"
+    if receipt.exists():
+        return
+    marker = out / "validated-response.json"
+    if not marker.is_file():
+        raise ValueError("Recognition outcome unverified; never retry")
+    submission = json.loads((out / "submission.json").read_text(encoding="utf-8"))
+    raw_path = out / "recognition.json"
+    sha = _sha(audio)
+    expected = {"schema":"validated-recognition-v1", "audio_sha256":sha,
+                "submission_sha256":_sha(out/"submission.json"),
+                "response_sha256":_sha(raw_path)}
+    if (json.loads(marker.read_text(encoding="utf-8")) != expected
+            or submission.get("state") != "SUBMITTING"
+            or submission.get("audio_sha256") != sha
+            or submission.get("provider") != "whisper"
+            or submission.get("language_requested") != language):
+        raise ValueError("Validated recognition identity differs; never retry")
+    _recognition(json.loads(raw_path.read_text(encoding="utf-8")))
+    if _sha(audio) != sha:
+        raise ValueError("Audio changed during recognition recovery")
+    atomic_write(receipt, {"state":"RESPONSE_RECEIVED", "audio_sha256":sha, "human_verified":False})
 
 
 def review(lyrics, a, b):

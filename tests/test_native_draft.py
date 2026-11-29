@@ -102,7 +102,7 @@ class DraftTests(unittest.TestCase):
             capture.side_effect=fail
             with self.assertRaises(nd.MCPError):
                 nd.execute(self.brief,self.run,"http://127.0.0.1:8791/mcp")
-            with self.assertRaises(OSError):
+            with self.assertRaisesRegex(ValueError,"outcome unverified"):
                 nd.execute(self.brief,self.run,"http://127.0.0.1:8791/mcp")
             capture.assert_called_once()
 

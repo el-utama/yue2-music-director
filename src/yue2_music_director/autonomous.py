@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import json
+import re
 import sqlite3
 import subprocess
 import sys
@@ -59,7 +60,7 @@ def make_inputs(result, identity):
 
 def launch(repo, job, request, language, duration, url, *, confirm=False,
            provider_factory=None, retry_role=None, typed_spec=None, artist_profile=None, style_id=None,
-           knowledge_query=None, confirm_knowledge_context=False, knowledge_auto=False):
+           knowledge_query=None, confirm_knowledge_context=False, knowledge_auto=False, approve_audio_sha=None):
     if typed_spec is not None:
         typed_spec=tc.validate_spec(typed_spec)
     if artist_profile is not None:
@@ -81,6 +82,11 @@ def launch(repo, job, request, language, duration, url, *, confirm=False,
         raise ValueError("Knowledge transfer confirmation requires --confirm-run")
     jobs=repo/"results/autonomous"
     root=jobs/job
+    if approve_audio_sha is not None:
+        if (not confirm or retry_role is not None
+                or not re.fullmatch(r"[0-9a-f]{64}", approve_audio_sha)):
+            raise ValueError("Root audio recovery requires confirmation, exact lowercase SHA-256 and no text retry")
+        check_root_audio_recovery(root)
     if not confirm:
         knowledge=ak.resolve(repo,root,knowledge_query,confirmed=False,consent=False,auto=knowledge_auto,request=request)
         if knowledge is not None:
@@ -91,6 +97,8 @@ def launch(repo, job, request, language, duration, url, *, confirm=False,
         print("Plan only; zero provider or Studio calls.",flush=True)
         return 0
     with ld.lock(jobs/".active",context={"job":job,"root":root.relative_to(repo).as_posix(),"stage":"autonomous"}):
+        if approve_audio_sha is not None:
+            check_root_audio_recovery(root)
         selected=ss.resolve(repo,root,style_id)
         knowledge=ak.resolve(repo,root,knowledge_query,confirmed=True,consent=confirm_knowledge_context,auto=knowledge_auto,request=request)
         if knowledge is not None:
@@ -148,8 +156,30 @@ def launch(repo, job, request, language, duration, url, *, confirm=False,
         freeze(root/"brief.json",brief)
         freeze(root/"intent.json",intent)
         brief=nd.load_brief(root/"brief.json")
+        recovery = {"approve_audio_sha": approve_audio_sha} if approve_audio_sha is not None else {}
         return produce(repo,root,request,brief,intent,url,provider,retry_role=retry_role,
-                       strict_duration=identity.get("song_form") == COMPACT_FORM)
+                       strict_duration=identity.get("song_form") == COMPACT_FORM, **recovery)
+
+
+def check_root_audio_recovery(root):
+    """Do not turn explicit recovery into a fresh creative or native job."""
+    production = root / "production"
+    draft = production / "draft"
+    required = [root / name for name in ("job.json", "creative-result.json", "brief.json", "intent.json",
+                 "composer.json", "composer.attempt.json", "reviewer.json", "reviewer.attempt.json")]
+    required += [production / name for name in ("manifest.json", "journal_plan.json", "plan-result.json",
+                 "plan-receipt.json", "native-plan.abc", "plan-decision.json")]
+    required += [draft / name for name in ("journal_song.json", "acoustic.json", "request.json", "artist-policy.json")]
+    if not all(p.is_file() for p in required) or (root / "plan-stop.json").exists():
+        raise ValueError("Root audio recovery requires an existing completed reviewed-native draft")
+    identity = nd.read(root / "job.json")
+    spec = identity.get("creative_spec") or {}
+    lyric_files = ("operator-lyrics.json",) if spec.get("lyrics") is not None else ("lyricist.json", "lyricist.attempt.json")
+    if (not all((root / n).is_file() for n in lyric_files)
+            or nd.read(production / "journal_plan.json").get("state") != "COMPLETED"
+            or nd.read(draft / "journal_song.json").get("state") != "COMPLETED"
+            or nd.read(production / "plan-decision.json").get("decision") != "retain"):
+        raise ValueError("Root audio recovery requires completed retained creative, plan and song evidence")
 
 
 def produce(repo,root,request,brief,intent,url,provider,*,retry_role=None,fitted_abc=None,planner_configuration=None,approve_audio_sha=None,strict_duration=False):
@@ -160,7 +190,8 @@ def produce(repo,root,request,brief,intent,url,provider,*,retry_role=None,fitted
     with ld.lock(repo/"results/drafts/.active",context=owner_context), ld.lock(repo/"results/.critic-active",context=owner_context):
         print("Native production",flush=True)
         if fitted_abc is None:
-            report=artist_run.run(brief,intent,production,url)
+            recovery = {"approve_audio_sha": approve_audio_sha} if approve_audio_sha is not None else {}
+            report=artist_run.run(brief,intent,production,url,**recovery)
         else:
             report=nd.execute(brief,production/"draft",url,abc=fitted_abc,artist=intent,
                               expected_configuration=planner_configuration,approve_audio_sha=approve_audio_sha)
@@ -434,14 +465,18 @@ def main():
             if any(x is not None for x in (a.job,a.request,a.language,a.duration,a.creative_spec,a.artist_profile,a.profile_revision,a.style_id,a.knowledge_query)) or a.confirm_knowledge_context or a.knowledge_auto:
                 raise ValueError("Continuation does not allow job or brief overrides")
             return continue_plan(repo,a.continue_plan,a.url,confirm=a.confirm_run,retry_role=a.retry_text,approve_tempo=a.approve_tempo,approve_audio_sha=a.approve_audio_sha,approve_intro=a.approve_intro)
-        if a.approve_intro or a.approve_tempo is not None or a.approve_audio_sha is not None:
-            raise ValueError("Score/audio approval requires --continue-plan")
+        if a.approve_intro or a.approve_tempo is not None:
+            raise ValueError("Score approval requires --continue-plan")
+        if a.approve_audio_sha is not None and (not a.job or not a.confirm_run or a.retry_text):
+            raise ValueError("Root audio approval requires existing --job, --confirm-run and no text retry")
         if a.retry_text and not a.job:
             raise ValueError("Text recovery requires the existing --job ID")
         job=a.job or ("song-"+uuid.uuid4().hex[:12])
         # Validate path component before reading an existing job.
         cc.validate_job(job,"placeholder","en",195)
         saved=repo/"results/autonomous"/job/"job.json"
+        if a.approve_audio_sha is not None:
+            check_root_audio_recovery(saved.parent)
         typed_spec=None
         artist_profile=None
         if a.profile_revision is not None and a.artist_profile is None:
@@ -478,7 +513,8 @@ def main():
             if a.duration is None:
                 print("Song target: 3:00, with up to 10 seconds for a natural ending.", flush=True)
         return launch(repo,job,request,language,duration,a.url,confirm=a.confirm_run,retry_role=a.retry_text,typed_spec=typed_spec,artist_profile=artist_profile,style_id=a.style_id,
-                      knowledge_query=a.knowledge_query,confirm_knowledge_context=a.confirm_knowledge_context,knowledge_auto=a.knowledge_auto)
+                      knowledge_query=a.knowledge_query,confirm_knowledge_context=a.confirm_knowledge_context,knowledge_auto=a.knowledge_auto,
+                      **({"approve_audio_sha":a.approve_audio_sha} if a.approve_audio_sha is not None else {}))
     except (OSError,ValueError,KeyError,TypeError,MCPError,subprocess.SubprocessError,EOFError,sqlite3.Error) as e:
         print("ERROR:",e,file=sys.stderr,flush=True)
         print("Preserve job and receipts. Resume only the same job; no blind retry.",file=sys.stderr,flush=True)
