@@ -30,9 +30,8 @@ The lyric files are automatically extracted score text, not guaranteed original
 poem order or stanza boundaries. MusicXML descriptors are not acoustic evidence.
 No contemporary lyrics or private operator data are included.
 
-This is a limited source-specific pilot: seven unique works (five German, two English), seven score files,
-seven lyric files and seven automatic harmony files. The counts are bundled
-inventory; PR #119 verified five in CI; PR #120 verified seven in Windows/Linux CI. German art song is not a
+This is a limited source-specific pilot: 12 unique works (five German, seven English), 12 score files,
+12 lyric files and 12 automatic harmony files. The counts are bundled inventory; PR #120 verified the previous seven in Windows/Linux CI. The five-work English expansion is subject to exact-head CI. Historical art song is not a
 representative sample of modern multilingual songwriting. This is lexical
 retrieval, not semantic RAG. The text-only creative CLI now offers an opt-in versioned numeric context;
 historical numeric context remains opt-in in autonomous production; see [Autonomous CLI](AUTONOMOUS_CLI.md#historical-knowledge-in-autonomous-production-explicit-opt-in). PR #126 adds a separate explicit authored-style option.
@@ -50,7 +49,7 @@ music.cmd --knowledge --build --source-dir "D:\\OpenScore Lieder"
 ```
 
 All required files must match the manifest; partial or changed inputs fail
-without replacing the existing index. The full external import (24 German plus two bundled English works = 26 expected) is not yet verified; only the bundled subset and failure paths are tested. This does not import arbitrary
+without replacing the existing index. The full external import (24 German plus seven bundled English works = 31 expected) is not yet verified; only the bundled subset and failure paths are tested. This does not import arbitrary
 new corpus sources. V2 adds lexical type/token ratio (not rhyme or semantic
 quality), notated vocal rests, key signatures and consecutive pitch interval
 counts (not acoustic phrasing or a verified voice-separated polyphonic analysis).
@@ -61,8 +60,12 @@ Rebuild the disposable v1 index to use v2. No hosted transfer or creative calls 
 Haydn/Shakespeare's She never told her love (1795) and Bishop/Payne's
 Home, Sweet Home (1823) add historical English song. The underlying authors
 died more than 170 years ago; the pinned OpenScore transcriptions are CC0.
-The full external Winterreise import retains these two bundled English works
-(26 total expected if the full source is present). No modern genre coverage.
+The full external Winterreise import retains all seven bundled English works
+(31 total expected if the full source is present). No modern genre coverage.
+
+### English canzonet expansion — 2026-11-29
+
+Added five distinct songs from Haydn's 1794 first set: Despair, Fidelity, A Pastoral Song, The Mermaid's Song and Recollection (Hob. XXVIa:28, 30, 27, 25, 26). The [Wellcome catalogue](https://wellcomecollection.org/works/mqk6heyu) and [Morgan Library first edition](https://www.themorgan.org/music-manuscripts-and-printed-music/261676) establish the historical publication; the [Royal College of Surgeons](https://rcseng.ac.uk/library-and-publications/library/blog/anne-hunter-and-haydn/) attributes the first-set words to Anne Hunter (1742–1821). Haydn died in 1809. The same pinned OpenScore CC0 revision supplies all fifteen exact upstream assets. Selection requires original English text, a score, automatic harmony and matching Git blob hashes. No new recordings, modern arrangements or contemporary genre claims. The extracted sung text may repeat words and lose stanza boundaries. This is actual source ingestion, not generated training data. Rebuild the derived index after updating the checkout; existing frozen job contexts stay unchanged. Independent artistic usefulness remains open.
 
 From a checkout with an editable install, run the text-only CLI with
 `python -m yue2_music_director.creative_core --repo . --job sample --request "A quiet goodbye" --knowledge-query home`.
@@ -78,4 +81,4 @@ multilingual query translation is implemented.
 
 ## Descriptive craft analysis v3
 
-Rebuild with `music.cmd --knowledge --build` to upgrade a v2 derived index. The seven source works are unchanged. New features measure repeated three-word token sequences, punctuation-delimited group counts/length and repeated group fractions, relative notated melodic step/leap/repeat/ascending events, and conservatively recognized automatic RomanText chord-symbol counts and fractions. Ratios are descriptive, not targets. Empty denominators return null. Slash symbols are not a verified secondary-dominant count. Harmony annotations are machine estimates; no chord duration, cadence, or harmonic-function guarantee. Score-extracted text does not preserve reliable verse/line boundaries, so these are not rhyme, hook, storytelling, sentiment or prosody scores. New explicitly opted-in creative jobs use numeric payload v2; old v1 receipts reproduce the original fields and guidance without changing their saved snapshot or needing the old index. No new provider calls, GPU or live artistic evaluation.
+Rebuild with `music.cmd --knowledge --build` to upgrade a v2 derived index. The v3 feature contract is unchanged by the English expansion. New features measure repeated three-word token sequences, punctuation-delimited group counts/length and repeated group fractions, relative notated melodic step/leap/repeat/ascending events, and conservatively recognized automatic RomanText chord-symbol counts and fractions. Ratios are descriptive, not targets. Empty denominators return null. Slash symbols are not a verified secondary-dominant count. Harmony annotations are machine estimates; no chord duration, cadence, or harmonic-function guarantee. Score-extracted text does not preserve reliable verse/line boundaries, so these are not rhyme, hook, storytelling, sentiment or prosody scores. New explicitly opted-in creative jobs use numeric payload v2; old v1 receipts reproduce the original fields and guidance without changing their saved snapshot or needing the old index. No new provider calls, GPU or live artistic evaluation.

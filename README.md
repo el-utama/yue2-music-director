@@ -63,7 +63,7 @@ Use `music.cmd --artist-memory ARTIST` to inspect private versioned artist prefe
 Start with the [offline knowledge workflow](docs/OFFLINE_KNOWLEDGE_WORKFLOW.md)
 for setup, browsing, selected-style production, recovery and current counts.
 The repository contains 1,000 original recipes, 853 candidate reference IDs
-and seven historical lyric/score works, not 1,860 unique songs.
+and 12 historical lyric/score works (five German, seven English). These are distinct units, not a combined unique-song count.
 All three indexes use local SQLite/FTS5, without GPU or network.
 Build only the indexes you need:
 

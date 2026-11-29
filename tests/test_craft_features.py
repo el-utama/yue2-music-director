@@ -35,7 +35,7 @@ class CraftFeaturesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             repo = Path(temp)
             db = repo / "local/knowledge-bank.sqlite"
-            self.assertEqual(kb.build(ROOT / "data/knowledge_bank", db)["unique_works"], 7)
+            self.assertEqual(kb.build(ROOT / "data/knowledge_bank", db)["unique_works"], 12)
             rows = kb.retrieve(db, "Schubert", "composer")
             self.assertTrue(rows)
             for row in rows:

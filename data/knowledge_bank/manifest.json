@@ -6,7 +6,12 @@
     "license": "CC0-1.0",
     "rights_evidence": "https://www.themorgan.org/music-manuscripts-and-printed-music/115668",
     "license_url": "https://github.com/OpenScore/Lieder/blob/38c5db510224d9facdc4b08d741fc788cfb58ea8/LICENSE.txt",
-    "scope": "1827 Winterreise works by Franz Schubert (d. 1828) and Wilhelm Müller (d. 1827); original German text only; OpenScore CC0 transcriptions and automatic harmonic annotations; no recording rights claimed; additionally original English texts and scores of Haydn (d. 1809)/Shakespeare (d. 1616), and Bishop (d. 1855)/Payne (d. 1852), from the pinned OpenScore CC0 transcriptions."
+    "scope": "1827 Winterreise works by Franz Schubert (d. 1828) and Wilhelm Müller (d. 1827); original German text only; OpenScore CC0 transcriptions and automatic harmonic annotations; no recording rights claimed; additionally original English texts and scores of Haydn (d. 1809)/Shakespeare (d. 1616), and Bishop (d. 1855)/Payne (d. 1852), from the pinned OpenScore CC0 transcriptions. Also five 1794 English canzonets by Haydn (d. 1809) with texts attributed to Anne Hunter (d. 1821); original works only, not recordings.",
+    "english_batch_2_rights_evidence": [
+      "https://wellcomecollection.org/works/mqk6heyu",
+      "https://www.themorgan.org/music-manuscripts-and-printed-music/261676",
+      "https://rcseng.ac.uk/library-and-publications/library/blog/anne-hunter-and-haydn/"
+    ]
   },
   "works": [
     {
@@ -195,6 +200,141 @@
           "file": "5016466-lc5016466.mxl",
           "git_blob_sha": "703316810bcd5924fef30e78346c22e1c14110db",
           "source_path": "scores/Schubert,_Franz/Winterreise,_D.911/05_Der_Lindenbaum/lc5016466.mxl"
+        }
+      }
+    },
+    {
+      "work_id": "haydn-hob-xxvia28",
+      "title": "Despair",
+      "composer": "Joseph Haydn",
+      "lyricist": "Anne Hunter",
+      "published_year": 1794,
+      "genre": "Canzonet",
+      "language": "en",
+      "rights": "approved_public_domain_cc0",
+      "assets": {
+        "harmony": {
+          "file": "6454673-analysis_automatic.rntxt",
+          "git_blob_sha": "605959099676ad4be1255c73f72219349fcd9a79",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/01_Despair,_Hob.XXVIa28/analysis_automatic.rntxt"
+        },
+        "score": {
+          "file": "6454673-lc6454673.mxl",
+          "git_blob_sha": "77116db11a5c71eb1f043c5cd8b9519574984622",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/01_Despair,_Hob.XXVIa28/lc6454673.mxl"
+        },
+        "lyrics": {
+          "file": "6454673-lc6454673.txt",
+          "git_blob_sha": "223b15275f269b7ac617e01d53f224fc025bf714",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/01_Despair,_Hob.XXVIa28/lc6454673.txt"
+        }
+      }
+    },
+    {
+      "work_id": "haydn-hob-xxvia30",
+      "title": "Fidelity",
+      "composer": "Joseph Haydn",
+      "lyricist": "Anne Hunter",
+      "published_year": 1794,
+      "genre": "Canzonet",
+      "language": "en",
+      "rights": "approved_public_domain_cc0",
+      "assets": {
+        "harmony": {
+          "file": "6454809-analysis_automatic.rntxt",
+          "git_blob_sha": "aca738793cb0af45c1c9d3f638240cafe26bb123",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/02_Fidelity,_Hob.XXVIa30/analysis_automatic.rntxt"
+        },
+        "score": {
+          "file": "6454809-lc6454809.mxl",
+          "git_blob_sha": "d39388035d9b387e65ad361fc8554d38cf0eabab",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/02_Fidelity,_Hob.XXVIa30/lc6454809.mxl"
+        },
+        "lyrics": {
+          "file": "6454809-lc6454809.txt",
+          "git_blob_sha": "6eae5133061caf97f5715ca595089ae201012a26",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/02_Fidelity,_Hob.XXVIa30/lc6454809.txt"
+        }
+      }
+    },
+    {
+      "work_id": "haydn-hob-xxvia27",
+      "title": "A Pastoral Song",
+      "composer": "Joseph Haydn",
+      "lyricist": "Anne Hunter",
+      "published_year": 1794,
+      "genre": "Canzonet",
+      "language": "en",
+      "rights": "approved_public_domain_cc0",
+      "assets": {
+        "harmony": {
+          "file": "6465778-analysis_automatic.rntxt",
+          "git_blob_sha": "e9c57eb6bef4f85448864b8f4cb04592e50fe410",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/06_A_Pastoral_Song,_Hob.XXVIa27/analysis_automatic.rntxt"
+        },
+        "score": {
+          "file": "6465778-lc6465778.mxl",
+          "git_blob_sha": "465c3033e9c07772b77a00f5c12a1073328562a6",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/06_A_Pastoral_Song,_Hob.XXVIa27/lc6465778.mxl"
+        },
+        "lyrics": {
+          "file": "6465778-lc6465778.txt",
+          "git_blob_sha": "d7038cd9b4eb593fc5b130d9692ddcc5ce40d266",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/06_A_Pastoral_Song,_Hob.XXVIa27/lc6465778.txt"
+        }
+      }
+    },
+    {
+      "work_id": "haydn-hob-xxvia25",
+      "title": "The Mermaid's Song",
+      "composer": "Joseph Haydn",
+      "lyricist": "Anne Hunter",
+      "published_year": 1794,
+      "genre": "Canzonet",
+      "language": "en",
+      "rights": "approved_public_domain_cc0",
+      "assets": {
+        "harmony": {
+          "file": "6472842-analysis_automatic.rntxt",
+          "git_blob_sha": "7dcc4d01f49e13b203b1ac1458c3b38276f3b161",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/07_The_Mermaid’s_Song,_Hob.XXVIa25/analysis_automatic.rntxt"
+        },
+        "score": {
+          "file": "6472842-lc6472842.mxl",
+          "git_blob_sha": "bbc1829e7a1b05cce6eca0632fae01c0896d44d9",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/07_The_Mermaid’s_Song,_Hob.XXVIa25/lc6472842.mxl"
+        },
+        "lyrics": {
+          "file": "6472842-lc6472842.txt",
+          "git_blob_sha": "db43e424a92ba3a4eb7d0d2ea24c385e57ec1cd3",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/07_The_Mermaid’s_Song,_Hob.XXVIa25/lc6472842.txt"
+        }
+      }
+    },
+    {
+      "work_id": "haydn-hob-xxvia26",
+      "title": "Recollection",
+      "composer": "Joseph Haydn",
+      "lyricist": "Anne Hunter",
+      "published_year": 1794,
+      "genre": "Canzonet",
+      "language": "en",
+      "rights": "approved_public_domain_cc0",
+      "assets": {
+        "harmony": {
+          "file": "6474604-analysis_automatic.rntxt",
+          "git_blob_sha": "24b4cb9b9a217d34a2df82047f63899797bca73f",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/10_Recollection,_Hob.XXVIa26/analysis_automatic.rntxt"
+        },
+        "score": {
+          "file": "6474604-lc6474604.mxl",
+          "git_blob_sha": "160be465ae400f0a0ca6034b454b47f53a0d6ec0",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/10_Recollection,_Hob.XXVIa26/lc6474604.mxl"
+        },
+        "lyrics": {
+          "file": "6474604-lc6474604.txt",
+          "git_blob_sha": "9e0fd85fd1a770e58017dae6795cc0476ae1ed87",
+          "source_path": "scores/Haydn,_Joseph/10_Canzonets/10_Recollection,_Hob.XXVIa26/lc6474604.txt"
         }
       }
     }

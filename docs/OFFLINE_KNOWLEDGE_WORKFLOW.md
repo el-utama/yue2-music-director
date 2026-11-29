@@ -13,7 +13,7 @@ Use [PROJECT_MEMORY.md](../PROJECT_MEMORY.md) for the live acceptance register.
 |---|---|---|---|
 | Original style recipes | 1,000 unrendered recipes, 100 per category | `local/style-library.sqlite` | Selected recipe only, Composer, explicitly confirmed autonomous job |
 | Observed references | 853 candidate IDs across four source batches | `local/observed-style.sqlite` | Local browsing only; not approved for creative provider transfer |
-| Historical knowledge | 7 works (5 German, 2 English), 21 assets: lyrics, scores, automatic harmony | `local/knowledge-bank.sqlite` | Optional bounded numeric descriptors via autonomous or separate text-only CLI with explicit confirmation |
+| Historical knowledge | 12 works (5 German, 7 English), 36 assets: lyrics, scores, automatic harmony | `local/knowledge-bank.sqlite` | Optional bounded numeric descriptors via autonomous or separate text-only CLI with explicit confirmation |
 
 These numbers are different units and must not be summed as songs.
 The 853 candidates include 203 Incompetech track metadata records, 517
@@ -43,8 +43,8 @@ disclosed AI tracks; Trap is 26/100. R02/R03/R13/R14 remain open.
 See [source batches and rights](OBSERVED_STYLES.md), [MusicCaps attribution](../data/observed_styles/MUSICCAPS_LICENSE.md),
 [curated Lo-fi](CURATED_LOFI.md), [FMA candidates](FMA_ALBUM_CANDIDATES.md),
 and [historical knowledge bank](KNOWLEDGE_BANK.md).
-The complete 24-work Winterreise import plus two English works (26 expected)
-has not been verified. Seven works are the tested bundled inventory.
+The complete 24-work Winterreise import plus seven English works (31 expected)
+has not been verified. The bundled expansion adds five English works; exact-head CI pending.
 
 ## 2. First use on Windows
 
