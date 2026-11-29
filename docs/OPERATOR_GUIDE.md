@@ -11,6 +11,14 @@ already complete; do not repeat it merely to check installation.
 
 For a machine where Studio has just been installed and Music Director has never run, use the step-by-step [fresh Windows PC guide](FRESH_INSTALL.md). Existing-host evidence and private paths are not prerequisites.
 
+## What you can use today
+
+| Goal | Start here |
+| --- | --- |
+| Preview a song or browse styles | Use a [song preview](#3-produce-a-new-original-song-only-when-requested) or browse the [offline indexes](OFFLINE_KNOWLEDGE_WORKFLOW.md). Both can run before Studio or the text provider is configured. |
+| Export songs already in Studio | Use draft export for a song or collection. Windows samples passed for Single, EP, Album, and Playlist. After editing timings in Studio, use a new snapshot such as `--snapshot v2` to export the updated timing. Check subtitles in the intended player. [Draft export](RELEASE_EXPORT.md) |
+| Create a new song | Run `music.cmd --ready` on the Windows host, then preview the brief. Treat the rendered song as a draft and review the wording, repeated chorus, and ending by ear. Use the saved job ID if production is interrupted. [Production and recovery](#4-failures-and-safe-recovery) |
+
 ## 1. Install or adopt an existing checkout
 
 Requirements: Python 3.10+ (CI 3.11/3.13), Git, FFmpeg/ffprobe for audio

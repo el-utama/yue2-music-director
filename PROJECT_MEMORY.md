@@ -53,6 +53,18 @@ unpublished lyrics, audio, private paths or personal preferences here.
 - Installed restricted bridge previously verified music-server 5.0.0;
   not a production remote endpoint. See [bridge runbook](docs/RESTRICTED_AUDIT_BRIDGE.md).
 
+## Readiness audit — 2026-11-29
+
+The [readiness audit](docs/READINESS_AUDIT_2026-11-29.md) records the
+verified baseline at main `5ceedd1`, Windows/Linux CI, offline fault
+injection, and open revision targets. R01–R03 remain open for intentional
+chorus repetition and vocal phrase review. R04/R08/R09 remain open for
+early Studio preflight, root-job audio identity recovery, ASR receipt
+recovery, and final review status. R07 draft packaging sample acceptance
+stands. The retained Verse 1 candidate was rejected in listening, with
+the acoustic cause still open. Use the existing evidence before further
+rendering.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |

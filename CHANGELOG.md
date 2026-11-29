@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Readiness audit — 2026-11-29
+
+- Record the [readiness audit](docs/READINESS_AUDIT_2026-11-29.md) against main `5ceedd1`, including evidence and acceptance criteria for creative review, recovery, and operator workflow revisions.
+
 ## Unreleased — First-line comparison
 
 - Preview or run a separately approved same-score comparison that replaces only the first sung line of Verse 1 with two phrases.

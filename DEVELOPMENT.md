@@ -14,7 +14,12 @@ For a fresh machine, start with [first-run onboarding](docs/FRESH_INSTALL.md). D
 4. Make a coherent bounded change, with tests for normal, failure and resume paths. Use Windows/Linux Python 3.11 PR CI (two jobs); local mock tests are not live Studio/provider validation. Run the full Python 3.11/3.13 matrix manually before releases and when changing dependencies or Python compatibility. No extra inference unless explicitly authorized.
 5. Update the relevant user guide, README entry points when needed, changelog and PROJECT_MEMORY.md. Distinguish candidate metadata from approved references, implemented from tested, and technical from artistic acceptance.
 
-Current evidence: see [PROJECT_MEMORY.md](PROJECT_MEMORY.md). Draft Exporter sample acceptance passed live across PRs #146–148; next priority is creative quality. Fresh-host onboarding remains independently unverified. All deferred corpus, artistic evaluation, service and compatibility requirements remain tracked.
+Use the [readiness audit](docs/READINESS_AUDIT_2026-11-29.md) for verified
+findings, source references, and acceptance tests for the next revisions.
+Use [PROJECT_MEMORY.md](PROJECT_MEMORY.md) to track requirement status and
+later evidence. Draft Exporter sample acceptance passed live across PRs
+#146–148. Creative quality is the next priority. Fresh-host acceptance,
+corpus, artistic evaluation, service, and compatibility remain open.
 
 The offline documentation regression gate (`tests/test_documentation.py`) checks tracked Markdown inline relative file/directory links, heading fragments and the operator guide's primary launcher route table. Run from a Git checkout. It deliberately does not fetch external URLs, validate arbitrary Markdown syntax, or execute historical examples. Windows CI additionally builds/browses all three bundled indexes and previews a selected-style job with no provider or Studio calls.
 
