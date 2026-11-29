@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — written vocal rhythm reference pilot
+
+- Add read-only knowledge --reference-rhythm with explicit MusicXML duration, matched ties, rest-delimited runs and coverage/abstention reporting; preserve v3 index and v1 profile. Record PR #179 CI. No production changes or new dependencies. CI pending.
+
 ## Unreleased — historical reference profile pilot
 
 - Add offline knowledge --reference-profile, source-verified per-work and per-genre descriptive distributions, coverage and explicit cross-dialect limits; no database rebuild, production policy or dependencies. Record C1 exact-head results. CI pending.

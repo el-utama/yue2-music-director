@@ -45,7 +45,8 @@ def asset(root, item, *, external=False):
     return data
 
 
-def score_features(data):
+def score_xml(data):
+    """Read the same bounded partwise MXL subset used by the historical index."""
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         files = [x for x in archive.infolist() if x.filename.lower().endswith((".xml", ".musicxml"))
                  and not x.filename.startswith("META-INF/")]
@@ -59,6 +60,11 @@ def score_features(data):
         node.tag = node.tag.rsplit("}", 1)[-1]
     if root.tag != "score-partwise":
         raise ValueError("Expected partwise MusicXML")
+    return root
+
+
+def score_features(data):
+    root = score_xml(data)
     parts = root.findall("part")
     if not parts:
         raise ValueError("No score parts")
@@ -207,17 +213,21 @@ def main():
     group.add_argument("--search")
     group.add_argument("--benchmark", action="store_true", help="Measure the pinned twelve-work retrieval diagnostic")
     group.add_argument("--reference-profile", action="store_true", help="Describe checksum-verified bundled historical reference metrics")
+    group.add_argument("--reference-rhythm", action="store_true", help="Measure explicit written durations and tied attacks on supported reference vocal streams")
     parser.add_argument("--role", choices=("lyricist", "composer"), default="lyricist")
     parser.add_argument("--concept", action="store_true", help="Experimental local English lyric concept fallback or benchmark comparison")
     parser.add_argument("--source-dir", type=Path, help="Offline extracted pinned OpenScore checkout for full Winterreise")
     args = parser.parse_args()
     if args.source_dir is not None and not args.build:
         parser.error("--source-dir requires --build")
-    if args.concept and (args.build or args.reference_profile):
+    if args.concept and (args.build or args.reference_profile or args.reference_rhythm):
         parser.error("--concept requires --search or --benchmark")
     db = args.repo / "local" / "knowledge-bank.sqlite"
     try:
-        if args.reference_profile:
+        if args.reference_rhythm:
+            from .reference_rhythm import profile
+            result = profile(args.repo / "data" / "knowledge_bank")
+        elif args.reference_profile:
             from .reference_profile import profile
             result = profile(args.repo / "data" / "knowledge_bank")
         elif args.benchmark:
