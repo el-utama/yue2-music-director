@@ -17,9 +17,10 @@ from . import creative_direction as cd, typed_creative as tc
 from . import style_selection as ss, autonomous_knowledge as ak
 
 LEGACY_POLICY="reviewed-score-v1"
-POLICY=cd.STRUCTURED_POLICY
-DIRECTION_POLICIES=(cd.PREVIOUS_POLICY,cd.POLICY,POLICY)
-TIMING_POLICIES=(cd.POLICY,POLICY)
+POLICY="reviewed-score-v6-chorus"
+STRUCTURED_POLICIES=(cd.STRUCTURED_POLICY,POLICY)
+DIRECTION_POLICIES=(cd.PREVIOUS_POLICY,cd.POLICY,*STRUCTURED_POLICIES)
+TIMING_POLICIES=(cd.POLICY,*STRUCTURED_POLICIES)
 POLICIES=(LEGACY_POLICY,*DIRECTION_POLICIES,tc.POLICY)
 
 
@@ -48,6 +49,9 @@ def make_inputs(result, identity):
           "concept":music["concept"],"emotional_arc":music["emotional_arc"],"performance":music["performance"],
           "section_purposes":purposes,"constraints":constraints,"retain_soft_flags":{},"follow_lyrics":True,
           "budget":{"score_jobs":1,"song_jobs":1,"recognition_calls":1}}
+    if identity.get("production_policy")==POLICY:
+        from .chorus_review import approval_flags
+        intent["retain_soft_flags"]=approval_flags(result["review"],brief["lyrics"])
     if identity.get("production_policy")==tc.POLICY:
         intent.update(tc.intent_fields(music,identity["creative_spec"],brief["lyrics"]))
     return brief,artist_run.validate_intent(intent)
@@ -132,7 +136,8 @@ def launch(repo, job, request, language, duration, url, *, confirm=False,
         result=cc.prepare(root,provider,request,language,duration,retry_role=retry_role,duration_guidance=True,
                           direction_guidance=identity["production_policy"] in DIRECTION_POLICIES,
                           timing_guidance=identity["production_policy"] in TIMING_POLICIES,
-                          structured_direction=identity["production_policy"]==POLICY,
+                          structured_direction=identity["production_policy"] in STRUCTURED_POLICIES,
+                          scoped_chorus_review=identity["production_policy"]==POLICY,
                           typed_spec=identity.get("creative_spec"),style_recipe=identity.get("style_recipe"),
                           song_form=identity.get("song_form"), knowledge=ak.retained_snapshot(identity))
         freeze(root/"creative-result.json",result)
@@ -297,7 +302,8 @@ def continue_plan(repo,job,url,*,confirm=False,provider_factory=None,retry_role=
                           identity["duration_seconds"],duration_guidance=True,
                           direction_guidance=identity["production_policy"] in DIRECTION_POLICIES,
                           timing_guidance=identity["production_policy"] in TIMING_POLICIES,
-                          structured_direction=identity["production_policy"]==POLICY,
+                          structured_direction=identity["production_policy"] in STRUCTURED_POLICIES,
+                          scoped_chorus_review=identity["production_policy"]==POLICY,
                           typed_spec=identity.get("creative_spec"),style_recipe=identity.get("style_recipe"),
                           song_form=identity.get("song_form"), knowledge=ak.retained_snapshot(identity))
         if nd.read(parent/"creative-result.json")!=result or result["review"]["decision"]!="retain":
@@ -316,7 +322,7 @@ def continue_plan(repo,job,url,*,confirm=False,provider_factory=None,retry_role=
         fitted_abc=None
         if approve_tempo is not None:
             from . import duration_fit as df
-            if identity["production_policy"]!=POLICY or any(k in identity for k in ("creative_spec","artist_profile","style_recipe","knowledge_context")):
+            if identity["production_policy"] not in STRUCTURED_POLICIES or any(k in identity for k in ("creative_spec","artist_profile","style_recipe","knowledge_context")):
                 raise ValueError("Duration recovery currently requires a plain structured autonomous job")
             if [x.get("code") for x in old["score_review"]["hard_violations"]]!=["score_clock_exceeds_cap"] or old["score_review"]["soft_flags"]:
                 raise ValueError("Original stop is not duration-only")

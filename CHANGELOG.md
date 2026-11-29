@@ -1,5 +1,10 @@
 # Changelog and research milestones
 
+## Unreleased — scoped chorus and first-line diagnostics
+
+- New plain autonomous v6 policy carries pair-specific editorial approval for identical vocal chorus melody without relaxing hard score gates or changing v5/typed job receipts. Unapproved repeats still stop.
+- First-line comparison preview reports whole Verse 1 note attacks, rests, duration and rough English syllable density; blocks severe overload for new comparisons. Existing comparison recovery remains unchanged. No acoustic alignment claim or new inference; CI and live acceptance pending.
+
 ## Readiness audit — 2026-11-29
 
 - Record the [readiness audit](docs/READINESS_AUDIT_2026-11-29.md) against main `5ceedd1`, including evidence and acceptance criteria for creative review, recovery, and operator workflow revisions.

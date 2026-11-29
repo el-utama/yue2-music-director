@@ -50,7 +50,8 @@ def validate_intent(intent):
         raise ValueError("Constraints must be an object")
     validate_constraints(intent["constraints"])
     flags=intent["retain_soft_flags"]
-    if not isinstance(flags,dict) or not set(flags)<=ALLOWED_FLAGS or any(
+    from .chorus_review import is_scoped_key
+    if not isinstance(flags,dict) or any(k not in ALLOWED_FLAGS and not is_scoped_key(k) for k in flags) or any(
             not isinstance(v,str) or not v.strip() or len(v)>1000 for v in flags.values()):
         raise ValueError("Soft flag retention requires a named rationale")
     if type(intent["follow_lyrics"]) is not bool:
@@ -85,6 +86,9 @@ def evaluate_plan(abc,brief,intent):
     decisions=[]
     for flag in report["soft_flags"]:
         reason=intent["retain_soft_flags"].get(flag["code"])
+        if flag["code"]=="identical_repeated_chorus" and not reason:
+            from .chorus_review import scoped_key
+            reason=intent["retain_soft_flags"].get(scoped_key(flag["sections"]))
         decisions.append({"flag":flag,"decision":"retain" if reason else "stop",
                           "rationale":reason or "No predeclared musical justification"})
     retain=(report["status"] in ("local_review_ready","artistic_review_required")

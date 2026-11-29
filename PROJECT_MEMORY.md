@@ -77,6 +77,10 @@ For day-to-day use, follow the [Operator Guide](docs/OPERATOR_GUIDE.md#what-you-
 
 The [product maturity audit](docs/PRODUCT_MATURITY_AUDIT_2026-11-29.md) records the operator-requested assessment at main `80b0242`, a proposed delivery sequence and local single-song beta gate. It does not replace the readiness findings or R01–R14. First work remains chorus and phrase diagnostics, then recovery; corpus development remains parallel. No new live acceptance or inference.
 
+## Musical gate follow-up — 2026-11-29
+
+Candidate implementation for R01–R03: new plain autonomous policy v6 carries pair-specific editorial chorus approvals into existing soft-flag decisions; previous v5 and typed policies are unchanged. First-line comparison reports whole-section duration, attacks, rests and rough English syllables; severe overload on a new comparison stops without inference. Existing comparison contracts are unchanged. This is implementation with synthetic regression cases, not live or artistic acceptance; exact-head Windows/Linux CI pending. Remaining: root audio recovery, ASR receipt recovery, early preflight, final status, MCP identity, broader corpus and artistic validation. Preserve the reference and rejected comparison. No hosted/GPU calls.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |

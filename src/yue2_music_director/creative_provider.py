@@ -19,6 +19,11 @@ def role_schema(role, data=None):
     if role=="composer" and isinstance(data,dict) and data.get("direction_guidance",{}).get("version")=="opening-vocal-structured-v1":
         from .composer import Structured
         return Structured.SCHEMA
+    if role=="reviewer" and isinstance(data,dict) and any(
+            isinstance(row,dict) and "chorus_repeat_candidates" in row
+            for row in data.get("diagnostics", [])):
+        from .creative_reviewer import ScopedChorus
+        return ScopedChorus.SCHEMA
     if role=="cover_art":
         from .cover_art import SCHEMA
         return SCHEMA
