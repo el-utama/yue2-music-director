@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — lyric craft evidence
+
+- New plain policy v7 supplies line-indexed repeat, verse development and chorus recurrence evidence, plus English-only rough syllable, pronoun and spelling observations to existing Reviewer. No added calls or automatic quality judgment; previous policies and typed/text-only paths unchanged. CI pending.
+
 ## Unreleased — experimental concept retrieval fallback
 
 - Add opt-in local English Lyricist concept fallback and lexical/candidate comparison on the original 17 cases and nine additional development probes. Composer and production policy remain unchanged. No neural model, dependencies or inference. CI pending.

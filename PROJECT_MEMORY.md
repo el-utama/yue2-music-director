@@ -111,6 +111,12 @@ PR #170 merged after [exact-head CI](https://github.com/el-utama/yue2-music-dire
 
 Candidate concept fallback is an explicitly experimental local search, not a neural semantic model. Preserves lexical ranking; on English Lyricist misses uses general authored concept neighborhoods, minimum two shared concepts and coverage bound. Composer stays lexical. Nine additional development probes added; both fixture sets visible during development, no independent held-out claim. Existing jobs and production snapshots unchanged. Exact-head CI pending. No inference, model downloads, new corpus or raw transfer. R02/R03/R13/R14 open; actual composer technique relevance, independent retrieval labels, modern corpus and creative quality evaluation still needed.
 
+## Line-indexed lyric craft evidence — 2026-11-29
+
+PR #172 merged at 4eee22a after [Windows/Linux CI](https://github.com/el-utama/yue2-music-director/actions/runs/46252497640), 482 tests on each OS (one Linux skip). Internal concept fallback: paraphrase 0/4 to 3/4, additional 3/5 to 4/5, lexical/identity 8/8 and negative 7/7 preserved. No production retrieval change or independent evaluation.
+
+Candidate R02/R03 creative policy v7 adds bounded line-indexed observations to existing Reviewer input: normalized repetition, previous verse vocabulary/line overlap, chorus recurrence, English-only rough syllables, pronoun tokens and spelling tails. Editorial guidance requires human-like contextual review, not automatic quality scoring. No phonetic rhyme, stress, semantic narrative or actual alignment claim. Prior v6 chorus approval and frozen contracts preserved; typed and standalone text-only workflows unchanged. No additional provider/Studio calls; live artistic evidence remains open. Exact-head CI pending. Next: independent editorial cases and source-backed Composer technique evidence, then bounded revision loop. R02/R03/R13/R14 remain open.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |

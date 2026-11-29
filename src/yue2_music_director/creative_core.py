@@ -64,7 +64,7 @@ def stage(root, role, module, provider, data, *, retry=False, semantic_check=Non
     return result
 
 
-def prepare(root, provider, request, language, duration, *, retry_role=None, duration_guidance=False, direction_guidance=False, timing_guidance=False, structured_direction=False, typed_spec=None, knowledge=None, style_recipe=None, song_form=None, scoped_chorus_review=False):
+def prepare(root, provider, request, language, duration, *, retry_role=None, duration_guidance=False, direction_guidance=False, timing_guidance=False, structured_direction=False, typed_spec=None, knowledge=None, style_recipe=None, song_form=None, scoped_chorus_review=False, lyric_craft_review=False):
     data={"request":request,"language":language,"duration_seconds":duration}
     if song_form is not None:
         if song_form != lyricist.COMPACT_FORM:
@@ -73,6 +73,9 @@ def prepare(root, provider, request, language, duration, *, retry_role=None, dur
 
     def review_words(music, lyrics):
         diagnostics = lyricist.diagnostics(lyrics, language, compact_form=song_form is not None)
+        if lyric_craft_review:
+            from .lyric_craft import evidence
+            diagnostics.append({"lyric_craft":evidence(lyrics, language)})
         if scoped_chorus_review:
             from .chorus_review import candidate_pairs, approval_flags
             pairs = candidate_pairs(lyrics)
