@@ -62,7 +62,7 @@ def _ties(note):
     return set(values)
 
 
-def analyze(root):
+def analyze(root, *, ignore_untimed_grace=False):
     """Whole-part measurement only when exactly one serial vocal stream is supported."""
     blank={k:None for k in FIELDS}
     try:
@@ -80,6 +80,7 @@ def analyze(root):
         current=Fraction(0)
         gap=Fraction(0)
         continuations=0
+        ornaments=0
         written=0
         for measure in part.findall("measure"):
             for node in measure:
@@ -94,13 +95,27 @@ def analyze(root):
                     written+=1
                     if written>20000:
                         raise Unsupported("event_limit")
-                    if node.find("chord") is not None or node.find("grace") is not None or node.find("cue") is not None:
+                    if not ignore_untimed_grace and any(node.find(tag) is not None for tag in ("chord","grace","cue")):
                         raise Unsupported("chord_grace_or_cue")
+                    if node.find("chord") is not None:
+                        raise Unsupported("chord_event")
+                    if node.find("cue") is not None:
+                        raise Unsupported("cue_event")
                     v=node.findtext("voice","1")
                     s=node.findtext("staff","1")
                     if (voice is not None and v!=voice) or (staff is not None and s!=staff):
                         raise Unsupported("multiple_voice_or_staff")
                     voice,staff=v,s
+                    if node.find("grace") is not None:
+                        # MusicXML grace events have no written duration. Omit only
+                        # the narrow untimed, untexted, untied pitched subset from
+                        # measured duration, not from a hypothetical performance.
+                        if (node.find("duration") is not None or node.find("lyric") is not None
+                                or node.find("rest") is not None or _ties(node) or pending is not None):
+                            raise Unsupported("unsupported_grace_event")
+                        _pitch(node)
+                        ornaments+=1
+                        continue
                     if divisions is None:
                         raise Unsupported("missing_divisions")
                     duration=Fraction(_positive(node.findtext("duration"),"duration"),divisions)
@@ -152,7 +167,10 @@ def analyze(root):
             "longest_rest_delimited_run_quarters":float(max(runs)),
             "longest_explicit_rest_run_quarters":float(max(gaps,default=0)),
         }
-        return {"status":"measured","reason":None,"metrics":values}
+        result={"status":"measured","reason":None,"metrics":values}
+        if ignore_untimed_grace:
+            result["omitted_untimed_grace_events"]=ornaments
+        return result
     except Unsupported as exc:
         return {"status":"unassessable","reason":str(exc),"metrics":blank}
 
@@ -163,7 +181,7 @@ def _group(rows):
             "metrics":{k:_distribution(rows,k) for k in FIELDS}}
 
 
-def profile(root):
+def profile(root, *, ignore_untimed_grace=False):
     root=Path(root)
     manifest=root/"manifest.json"
     if manifest.stat().st_size>1_000_000:
@@ -174,14 +192,20 @@ def profile(root):
     rows=[]
     for meta, _lyrics, _harmony, _features in kb.records(root):
         item=meta["assets"]["score"]
-        result=analyze(kb.score_xml(kb.asset(root,item)))
+        xml=kb.score_xml(kb.asset(root,item))
+        result=analyze(xml,ignore_untimed_grace=ignore_untimed_grace)
+        if ignore_untimed_grace:
+            vocal=[p for p in xml.findall("part") if p.findall(".//lyric/text")]
+            result["notation_inventory"]={tag:sum(len(p.findall(".//note/"+tag)) for p in vocal)
+                                          for tag in ("grace","chord","cue")}
+            result["v1_status"]=analyze(xml)["status"]
         rows.append({"work_id":meta["work_id"],"genre":meta["genre"],
                      "composer":meta["composer"],"source_revision":meta["source_revision"],
                      "score_blob_sha":item["git_blob_sha"],**result})
     if manifest.read_bytes()!=raw:
         raise ValueError("Reference manifest changed during profiling")
     rows.sort(key=lambda r:r["work_id"])
-    return {"schema":SCHEMA,"manifest_sha256":hashlib.sha256(raw).hexdigest(),
+    report={"schema":SCHEMA,"manifest_sha256":hashlib.sha256(raw).hexdigest(),
             "score_dialect":"MusicXML written serial duration subset",
             "works":rows,"overall":_group(rows),
             "by_manifest_genre":{g:_group([r for r in rows if r["genre"]==g])
@@ -194,3 +218,11 @@ def profile(root):
                       "Rest-delimited runs are notation proxies, not verified phrases or breaths.",
                       "Whole-part abstention for unsupported constructs; no partial estimates.",
                       "Small historical population; no modern genre norms or phonetic alignment."]}
+    if ignore_untimed_grace:
+        report["schema"]="historical-reference-rhythm-v2-untimed-grace"
+        report["limits"].append("Untimed untexted untied pitched grace notes are counted separately and omitted from explicit-duration metrics; performance timing attributes are not realized.")
+        report["coverage_comparison"]={"v1_measured":sum(r["v1_status"]=="measured" for r in rows),
+                                       "v2_measured":report["overall"]["measured"],
+                                       "newly_measured_ids":[r["work_id"] for r in rows if r["v1_status"]!="measured" and r["status"]=="measured"],
+                                       "regressed_ids":[r["work_id"] for r in rows if r["v1_status"]=="measured" and r["status"]!="measured"]}
+    return report

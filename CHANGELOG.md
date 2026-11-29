@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — reference rhythm coverage audit
+
+- Add opt-in untimed-grace v2 report with explicit ornament counts, detailed unsupported reasons and v1 coverage comparison. Record #180 CI and CMUdict source/license decision for C3. No production changes or lexicon import. CI pending.
+
 ## Unreleased — written vocal rhythm reference pilot
 
 - Add read-only knowledge --reference-rhythm with explicit MusicXML duration, matched ties, rest-delimited runs and coverage/abstention reporting; preserve v3 index and v1 profile. Record PR #179 CI. No production changes or new dependencies. CI pending.

@@ -147,6 +147,10 @@ PR #178 merged at ca82353 after [exact-head CI](https://github.com/el-utama/yue2
 
 PR #179 merged at 7731f82 after [exact-head CI](https://github.com/el-utama/yue2-music-director/actions/runs/46266733329), 501 tests each OS; ten historical descriptor fields observed for all twelve works. Separate C2 [written rhythm pilot](docs/REFERENCE_RHYTHM.md) uses checksum-verified source MXL, one serial lyric-bearing voice, exact rational explicit durations and matched ties, rest-delimited runs and whole-stream abstention. No inference of measure padding, performed timing, actual phrases, acoustic quality or native thresholds. Existing v1 profile/index contracts unchanged. Real coverage pending CI; no Libretto code/data, new dependencies or inference. C1 independent real-score evidence and C2 modern genre calibration remain open. Next pronunciation/stress work can proceed independently following license and provenance review; native phrase-fitting requires separate verified timing evidence. All R01–R14 retained.
 
+## C2 coverage follow-up / C3 source decision — 2026-11-30
+
+PR #180 merged at 9d251f6 after [exact-head CI](https://github.com/el-utama/yue2-music-director/actions/runs/46270728047), 505 tests each OS. Two historical works measured; ten excluded by combined chord/grace/cue guard; not yet known which construct per work. Candidate opt-in v2 written-duration audit separates notation inventory and omits supported untimed pitched grace events from regular written duration only, retains counts and v1 comparison. Exact-head CI pending. No change to v1 default, production policy or native control. C3 source/license decision: pinned CMUdict revision and dictionary blob identity verified, permissive redistribution with notice retention; [source decision](docs/PRONUNCIATION_SOURCE.md). No actual lexicon import, pronunciation algorithm, model install or inference. Next implement pinned local dictionary reader and benchmark, preserve all variants and abstain on unknown or unsupported language. R01–R14 retained.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |

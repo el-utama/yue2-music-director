@@ -101,3 +101,5 @@ PR #172 exact-head [CI](https://github.com/el-utama/yue2-music-director/actions/
 Use `music.cmd --knowledge --reference-profile` for [descriptive reference profiles](REFERENCE_PROFILE.md) derived directly from checksum-verified bundled assets, without building a database. Dialect and sample limitations are explicit; no native calibration or production selection change.
 
 Use `music.cmd --knowledge --reference-rhythm` for the separate [written vocal rhythm profile](REFERENCE_RHYTHM.md), reporting unsupported-stream coverage rather than guessing.
+
+The [optional untimed-grace mode](REFERENCE_RHYTHM.md#optional-untimed-grace-written-duration-mode) audits unsupported notation and reports v1/v2 coverage separately.

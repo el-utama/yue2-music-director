@@ -135,3 +135,5 @@ For an explicit local experiment, add `--concept` to historical search or benchm
 For a read-only corpus description without a database build, see [historical reference profile](REFERENCE_PROFILE.md): `music.cmd --knowledge --reference-profile`.
 
 The separate [written vocal rhythm profile](REFERENCE_RHYTHM.md) operates directly on the source MXL dialect without a database build.
+
+For the separate untimed ornament analysis, use `music.cmd --knowledge --reference-rhythm --untimed-grace`; [scope and coverage](REFERENCE_RHYTHM.md#optional-untimed-grace-written-duration-mode).
