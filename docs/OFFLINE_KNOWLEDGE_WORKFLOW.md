@@ -133,3 +133,5 @@ The bundled historical index can be evaluated using the [retrieval diagnostic](K
 For an explicit local experiment, add `--concept` to historical search or benchmark. See [concept fallback](KNOWLEDGE_BANK.md#experimental-english-concept-fallback-v1). It is not used by creative production.
 
 For a read-only corpus description without a database build, see [historical reference profile](REFERENCE_PROFILE.md): `music.cmd --knowledge --reference-profile`.
+
+The separate [written vocal rhythm profile](REFERENCE_RHYTHM.md) operates directly on the source MXL dialect without a database build.

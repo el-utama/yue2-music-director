@@ -1,0 +1,9 @@
+# Written vocal rhythm reference pilot
+
+Use `music.cmd --knowledge --reference-rhythm` to profile the same checksum-verified historical source assets, without building the index or converting them to native ABC. The separate versioned report leaves the historical profile v1 and knowledge index v3 contracts unchanged.
+
+The conservative MusicXML reader requires one lyric-bearing part with a serial single voice/staff and explicit positive durations and divisions. It merges matched same-pitch tie chains, including across measures and division changes. It measures explicit written note and rest durations in quarter-note units, attack count/density, median attack duration, and consecutive sounding/rest runs delimited by explicit rests. The report contains per-work provenance and work-weighted min/median/max, observed counts and missing IDs by manifest genre. Unsupported polyphony, backup/forward, grace/cue/chord events, malformed or unmatched ties, multiple lyric-bearing parts and unsupported pitch/duration evidence exclude the whole stream; no partial or fabricated metrics. The real corpus coverage is printed in CI, not forced to pass an arbitrary coverage threshold.
+
+These are serialized explicit durations, not a complete meter timeline; no repeat unfolding, implicit measure padding, seconds, actual sung rhythm, breath or word-to-note alignment. Rest-delimited sounding runs are not verified musical phrases. No acoustic or aesthetic assessment, native score conversion, new model or dependency. Small historical population, no modern genre calibration. External Libretto code/data not used. C1 real-score independent-label gate, C2 cross-dialect calibration and broader rights-reviewed repertoire remain open.
+
+See [reference profile](REFERENCE_PROFILE.md) and [active roadmap](AUTONOMOUS_MUSIC_DIRECTOR_ROADMAP.md#active-creative-quality-execution-sequence--2026-11-29). Exact-head CI pending.
