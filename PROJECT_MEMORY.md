@@ -123,6 +123,10 @@ PR #173 initially failed both OS on retained source policy allowlist; corrected 
 
 Candidate R01/R03: opt-in offline `score-review --craft` preserves the base review and adds versioned notation-only evidence: exact relative bar and four-attack window recurrence, adjacent section overlap and density/range/mean/sounding contrasts, tie-aware attacks and gaps, explicit chord spellings. No inferred cadence, acoustic arrangement, breath, aesthetic or causal claim. No production gate or receipt mutation; no extra calls. Synthetic tests and CI pending. Existing native audit limits remain. Next: evaluate retained and independently labeled synthetic/reference scores without re-rendering, then design bounded creative revision against evidence. R01–R14 remain tracked; no new data or live approval.
 
+## Second external research checkpoint — 2026-11-29
+
+PR #174 merged at 3548f16 after [exact-head CI](https://github.com/el-utama/yue2-music-director/actions/runs/46255319265), 490 tests on both OS. The optional offline craft report is not integrated into production and has no listening validation. See [second literature review](docs/EXTERNAL_MUSIC_AGENT_RESEARCH.md#second-literature-review--2026-11-29) for Libretto, Mutelier, REFFLY, XAI-Lyricist, CoLyricist, multi-agent matched-root rap prototype, MUSE and prior MIRA context. Proposed order: evidence-linked intent rubric, independent symbolic diagnostic evaluation and rights-compatible pronunciation/stress pilot, scoped revision proposal before any approved render. Libretto code MIT but copyrighted MIDI-derived corpus and inconsistent published data-version descriptions prevent unreviewed import. No external code/data installed, models downloaded, training, provider calls or audio inference. R01/R02/R03/R13/R14 and other requirements remain open; no artistic acceptance.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |

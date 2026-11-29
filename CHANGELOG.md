@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — external research follow-up
+
+- Record additional 2024–2026 music agent research, external evidence limits and proposed next engineering sequence; no runtime or dependency change.
+
 ## Unreleased — composer craft evidence pilot
 
 - Optional offline `score-review --craft` reports relative motif-window/bar recurrence, adjacent section contrasts, notated silence and explicit chord-spelling descriptors. No production gates or provider calls changed; no artistic judgment. CI pending.
