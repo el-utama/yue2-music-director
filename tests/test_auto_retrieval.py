@@ -12,6 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class AutoRetrievalTests(unittest.TestCase):
+    def setUp(self):
+        # These tests inject a synthetic provider/native workflow; preflight
+        # has its own independent read-only and failure-injection tests.
+        preflight=patch.object(au,"preflight_new_job")
+        preflight.start()
+        self.addCleanup(preflight.stop)
+
     def test_lexical_query_is_bounded_and_filters_common_words(self):
         self.assertEqual(ak.brief_query("Buatkan lagu tentang Home and snow, home!"), "home snow")
         self.assertEqual(ak.brief_query("Buatkan lagu trap tanpa vokal"), "trap vokal")

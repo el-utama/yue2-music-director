@@ -26,6 +26,13 @@ class Provider:
 
 
 class AutonomousTests(unittest.TestCase):
+    def setUp(self):
+        # These tests inject a synthetic provider/native workflow; preflight
+        # has its own independent read-only and failure-injection tests.
+        preflight=patch.object(au,"preflight_new_job")
+        preflight.start()
+        self.addCleanup(preflight.stop)
+
     def test_new_song_form_and_duration_reach_all_text_roles(self):
         import sys
         from yue2_music_director import lyricist
@@ -238,6 +245,13 @@ class AutonomousTests(unittest.TestCase):
 
 
 class CreativeSemanticRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        # These tests inject a synthetic provider/native workflow; preflight
+        # has its own independent read-only and failure-injection tests.
+        preflight=patch.object(au,"preflight_new_job")
+        preflight.start()
+        self.addCleanup(preflight.stop)
+
     def test_composer_and_lyricist_rejections_recover_without_replay(self):
         for role in ("composer","lyricist"):
             with self.subTest(role=role), tempfile.TemporaryDirectory() as tmp:
@@ -341,6 +355,13 @@ class CreativeSemanticRecoveryTests(unittest.TestCase):
 
 
 class StructuredComposerTests(unittest.TestCase):
+    def setUp(self):
+        # These tests inject a synthetic provider/native workflow; preflight
+        # has its own independent read-only and failure-injection tests.
+        preflight=patch.object(au,"preflight_new_job")
+        preflight.start()
+        self.addCleanup(preflight.stop)
+
     def test_indonesian_brief_structured_response_and_resume(self):
         from yue2_music_director.creative_provider import role_schema
         from yue2_music_director import composer
@@ -406,6 +427,13 @@ class StructuredComposerTests(unittest.TestCase):
 
 
 class ApprovedDurationContinuationTests(unittest.TestCase):
+    def setUp(self):
+        # These tests inject a synthetic provider/native workflow; preflight
+        # has its own independent read-only and failure-injection tests.
+        preflight=patch.object(au,"preflight_new_job")
+        preflight.start()
+        self.addCleanup(preflight.stop)
+
     def test_approved_fit_retains_original_and_reuses_child(self):
         from test_duration_fit import ABC
         from yue2_music_director import retained_plan_review as rp, duration_fit as df
@@ -458,6 +486,13 @@ class ApprovedDurationContinuationTests(unittest.TestCase):
 
 
 class ApprovedIntroContinuationTests(unittest.TestCase):
+    def setUp(self):
+        # These tests inject a synthetic provider/native workflow; preflight
+        # has its own independent read-only and failure-injection tests.
+        preflight=patch.object(au,"preflight_new_job")
+        preflight.start()
+        self.addCleanup(preflight.stop)
+
     def test_approved_intro_reuses_text_and_retains_original_score(self):
         from test_musical_review import HEADER, group
         from yue2_music_director import retained_plan_review as rp, retained_source as rs
@@ -534,6 +569,13 @@ class ApprovedIntroContinuationTests(unittest.TestCase):
 
 
 class DefaultLyricLanguageTests(unittest.TestCase):
+    def setUp(self):
+        # These tests inject a synthetic provider/native workflow; preflight
+        # has its own independent read-only and failure-injection tests.
+        preflight=patch.object(au,"preflight_new_job")
+        preflight.start()
+        self.addCleanup(preflight.stop)
+
     def test_indonesian_idea_defaults_to_english_unless_explicit(self):
         with tempfile.TemporaryDirectory() as tmp:
             argv=["autonomous","--repo",tmp,"--url","http://127.0.0.1:8791/mcp",

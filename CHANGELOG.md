@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — early native prerequisite check
+
+- Confirmed new autonomous jobs run a bounded read-only Studio prerequisite check before hosted creative calls; other production locks stop first. Retained recovery and offline preview are unchanged; real submission rechecks current configuration. CI pending, no live validation.
+
 ## Unreleased — final review and MCP response identity
 
 - Preserve technical-review status and reasons in new final results; warn rather than rewrite exact historical results.

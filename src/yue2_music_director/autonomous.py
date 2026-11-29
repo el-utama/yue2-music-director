@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import json
+import os
 import re
 import sqlite3
 import subprocess
@@ -103,6 +104,8 @@ def launch(repo, job, request, language, duration, url, *, confirm=False,
         knowledge=ak.resolve(repo,root,knowledge_query,confirmed=True,consent=confirm_knowledge_context,auto=knowledge_auto,request=request)
         if knowledge is not None:
             print("Confirmed knowledge context:",knowledge.get("status","matched"),"; bounded numeric descriptors only if matched.",flush=True)
+        if not root.exists():
+            preflight_new_job(repo,url)
         provider=provider_factory() if provider_factory else TextProvider.for_repo(repo)
         if selected is not None:
             print("Selected style:",selected["id"],selected["style"],flush=True)
@@ -159,6 +162,22 @@ def launch(repo, job, request, language, duration, url, *, confirm=False,
         recovery = {"approve_audio_sha": approve_audio_sha} if approve_audio_sha is not None else {}
         return produce(repo,root,request,brief,intent,url,provider,retry_role=retry_role,
                        strict_duration=identity.get("song_form") == COMPACT_FORM, **recovery)
+
+
+def preflight_new_job(repo,url):
+    """Block known local prerequisites before spending any hosted completion."""
+    from . import readiness
+    from .lock_status import LOCKS
+    # The caller already owns the autonomous lock. Other production locks
+    # are independent; do not wait on, recover, or alter their owners.
+    if any(os.path.lexists(repo/LOCKS[name]) for name in ("drafts","critic")):
+        raise ValueError("Other local production lock present; inspect --locks before new production")
+    print("Read-only Studio prerequisites",flush=True)
+    try:
+        readiness.native_preflight(url)
+    except readiness.ERRORS:
+        raise ValueError("Studio preflight failed before hosted work; check --ready, FFmpeg, idle state, native schemas and stock configuration") from None
+    print("Studio prerequisites passed; actual plan and submission will be checked again.",flush=True)
 
 
 def check_root_audio_recovery(root):
