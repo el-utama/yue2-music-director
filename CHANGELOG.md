@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — composer intent diagnostic benchmark
+
+- Add 24 frozen synthetic diagnostic cases and offline composer-benchmark command, confusion/abstention and numeric error reporting; twelve historical MXL scores explicitly excluded until compatible mapping. No runtime dependency, production gate or artistic claim. CI pending.
+
 ## Unreleased — creative-quality execution roadmap
 
 - Consolidate C1–C7 milestones and acceptance evidence following external research; record merged intent rubric CI and immediate offline diagnostic benchmark. Documentation only.

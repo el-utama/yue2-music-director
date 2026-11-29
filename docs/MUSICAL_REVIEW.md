@@ -45,3 +45,5 @@ The opt-in wrapper retains the unchanged v1 review under `review` and adds `craf
 PR #174 passed [exact-head Windows/Linux CI](https://github.com/el-utama/yue2-music-director/actions/runs/46255319265), 490 tests per OS, and merged. No retained or live artistic evaluation.
 
 For caller-authored evidence-linked intent checks, see [explicit score intent rubric](INTENT_RUBRIC.md). The optional `--rubric` report includes the base review and craft evidence without changing any production gate.
+
+See [composer diagnostic benchmark](COMPOSER_BENCHMARK.md) for frozen C1 synthetic intent cases and measured coverage limits.

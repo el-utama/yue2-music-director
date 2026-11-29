@@ -135,6 +135,10 @@ PR #175 merged at 2b9f061 after [exact-head CI](https://github.com/el-utama/yue2
 
 PR #176 merged at e47ec2c; [exact-head Windows/Linux CI](https://github.com/el-utama/yue2-music-director/actions/runs/46256496917) passed 494 tests per OS, one Linux skip. The [active creative-quality execution sequence](docs/AUTONOMOUS_MUSIC_DIRECTOR_ROADMAP.md#active-creative-quality-execution-sequence--2026-11-29) consolidates C1–C7, evidence gates and scope. Next C1: frozen offline composer/intent diagnostic benchmark before tuning or production integration; distinguish developer labels from independent human relevance and report abstentions/failures. Follow with rights-compatible technique corpus calibration, pronunciation, fitting, bounded revisions, retained critic calibration and separately authorized A/B. No new inference or production changes. All requirements retained, no artistic acceptance.
 
+## C1 composer and intent benchmark candidate — 2026-11-29
+
+PR #177 merged at 49250ea after [both OS CI](https://github.com/el-utama/yue2-music-director/actions/runs/46257454786). C1 candidate [benchmark](docs/COMPOSER_BENCHMARK.md): 24 original frozen synthetic cases; developer labels hand-derived before benchmark execution, not independent expert/held-out data. Exact statuses, numeric values, selected overall states; per-category confusion, false positives/negatives, abstention and unsupported assertions reported. All 12 pinned historical score identities explicitly excluded (MXL, no verified native section mapping). Real-score count zero; C1 gate not fully closed, no calibration or live quality claim. CI pending; no production policy change, inference, upload or extra calls. Next: inspect actual results and obtain compatible reference representation before C2 calibration. All R01–R14 remain tracked.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
