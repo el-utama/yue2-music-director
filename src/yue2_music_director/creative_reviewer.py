@@ -16,3 +16,30 @@ def validate(value):
     if value["decision"] not in ("retain","stop"):
         raise ValueError("Unknown editorial decision")
     return value
+
+
+class ScopedChorus:
+    """Versioned editorial decision; exact native vocal repetition remains a score flag."""
+    PROMPT = (PROMPT + " For each pair in diagnostics.chorus_repeat_candidates, "
+              "approve an identical vocal melody only when deliberate and consistent with the "
+              "request, section purpose and musical direction. Never approve a pair when the "
+              "request calls for changed melody or unresolved contrast. Repeated words alone "
+              "do not imply approval. Add chorus_repeats: an array of objects with sections "
+              "(the exact two supplied chorus IDs) and rationale. Use an empty array for no "
+              "approvals, uncertainty or stop. Do not approve other flags.")
+    SCHEMA = {**SCHEMA, "properties": {**SCHEMA["properties"], "chorus_repeats": {
+        "type": "array", "items": {"type": "object", "properties": {
+            "sections": {"type": "array", "items": {"type": "string"}},
+            "rationale": {"type": "string"}},
+            "required": ["sections", "rationale"], "additionalProperties": False}}},
+        "required": [*SCHEMA["required"], "chorus_repeats"]}
+
+    @staticmethod
+    def validate(value):
+        # Legacy-shaped provider responses confer no scoped approvals.
+        if isinstance(value, dict) and "chorus_repeats" in value:
+            validate({k: v for k, v in value.items() if k != "chorus_repeats"})
+            if not isinstance(value["chorus_repeats"], list):
+                raise ValueError("Expected chorus repetition decisions")
+            return value
+        return validate(value)

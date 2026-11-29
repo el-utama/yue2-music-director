@@ -37,6 +37,11 @@ class FirstLineComparisonTests(unittest.TestCase):
                 self.assertEqual(compare.launch(*args), 0)
                 self.assertFalse(root.exists())
                 execute.assert_not_called()
+                overloaded = (repo, "one", (" ".join(["word"] * 18), " ".join(["word"] * 18)), args[-1])
+                self.assertEqual(compare.launch(*overloaded), 2)
+                self.assertEqual(compare.launch(*overloaded, confirm=True), 2)
+                self.assertFalse(root.exists())
+                execute.assert_not_called()
                 self.assertEqual(compare.launch(*args, confirm=True), 0)
                 brief = execute.call_args.args[0]
                 self.assertEqual(brief["lyrics"], "[Verse]\nNew phrase\nPause here")

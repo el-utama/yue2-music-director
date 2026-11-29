@@ -271,3 +271,9 @@ retain their saved language unless a conflicting override is rejected.
 Operator feedback on the completed Indonesian take rejected its lyrics on
 artistic grounds; pipeline completion and ASR agreement do not establish
 lyric quality. English-first craft evaluation remains required.
+
+## Scoped chorus and first-line phrase review
+
+New plain autonomous jobs use `reviewed-score-v6-chorus`. When lyrics contain successive sung chorus occurrences, the editorial Reviewer may approve the exact pair for identical vocal melody with a specific musical rationale. Generic retain, repeated words, unsupported pairs and absent approval do not clear the flag. Requests for variation must not receive repeat approval. Other flags and hard constraints still stop; v5 and typed jobs retain their previous contracts. This is advisory editorial evidence, not proof of artistic quality.
+
+First-line comparison reports estimated English syllables, the full Verse 1 duration, vocal attacks and notated rests before a new candidate is authorized. Severe overload (rough section average over eight syllables per second and over three per attack, or no attack) stops with exit 2. These are conservative heuristic screens, not universal singing limits; the entire verse is only an upper bound, no line-level alignment or audible breath is established. Non-English syllable density is unassessed. Existing retained comparison recovery keeps its original contract. No inference in preview. Human listening remains the acceptance step.

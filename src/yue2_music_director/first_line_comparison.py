@@ -7,7 +7,7 @@ import sys
 
 from . import artist_run, listening_director as ld, native_draft as nd, retained_source
 from .mcp import MCPError, configured_endpoint
-from .prosody import SECTION, parse_lyrics
+from .prosody import SECTION, parse_lyrics, estimate_syllables
 
 
 def revised_lyrics(lyrics, phrases):
@@ -53,19 +53,53 @@ def prepare(repo, job, phrases):
     return source, abc, contract
 
 
+def phrase_evidence(brief, score_review, phrases):
+    """Whole Verse 1 is an upper bound, not a word-to-note mapping."""
+    row = next((r for r in score_review["metrics"]["sections"] if r["section"] == "verse#1"), None)
+    if row is None:
+        raise ValueError("Verse 1 score evidence unavailable")
+    group = next(g for g in parse_lyrics(brief["lyrics"]) if g["name"] == "verse" and g["occurrence"] == 1)
+    english = brief["language"] == "en"
+    rough = [estimate_syllables(p) for p in phrases] if english else None
+    total = sum(estimate_syllables(line) for line in group["lines"]) if english else None
+    duration = row["duration_seconds"]
+    voice = row["vocal"]
+    attacks = voice["attacks"]
+    # Conservative screening heuristic for extreme English text overload, not
+    # a universal singing-speed limit. Use the entire section as denominator.
+    per_second = total / duration if total is not None else None
+    per_attack = total / attacks if total is not None and attacks else None
+    severe = (per_second is not None and per_second > 8
+              and (per_attack is None or per_attack > 3))
+    return {"schema": "first-line-phrase-evidence-v1",
+            "replacement_rough_english_syllables": rough,
+            "verse_rough_english_syllables": total, "verse_duration_seconds": duration,
+            "verse_vocal_attacks": attacks, "verse_notated_rest_spans": voice["rest_spans"],
+            "verse_longest_notated_rest_seconds": voice["longest_rest_seconds"],
+            "rough_verse_syllables_per_second": per_second,
+            "rough_verse_syllables_per_attack": per_attack,
+            "severe_density_mismatch": severe,
+            "limits": "Whole Verse 1 only; no word-to-note alignment or acoustic breath evidence. A lyric line break adds no notated rest."}
+
+
 def launch(repo, job, phrases, url, *, confirm=False, approve_audio_sha=None):
     if approve_audio_sha is not None and (not confirm or not re.fullmatch(r"[0-9a-f]{64}", approve_audio_sha)):
         raise ValueError("Audio approval requires confirmation and a full lowercase SHA-256")
     source, abc, contract = prepare(repo, job, phrases)
-    if not confirm:
-        print(json.dumps({"status": "preview_ready", "replacement": phrases,
+    root = source["root"] / "first-line-comparison"
+    evidence = phrase_evidence(contract["brief"], contract["score_review"]["score_review"], phrases)
+    # Preserve the historical comparison contract and recovery of submitted
+    # jobs; new work must pass the density screen before creating a journal.
+    blocked = evidence["severe_density_mismatch"] and not (root / "comparison.json").is_file()
+    if not confirm or blocked:
+        print(json.dumps({"status": "phrase_review_required" if blocked else "preview_ready",
+                          "replacement": phrases, "phrase_evidence": evidence,
                           "score_seconds": contract["score_review"]["score_review"]["metrics"]["score_seconds"],
                           "song_jobs": 0, "provider_calls": 0}, ensure_ascii=True, indent=2))
-        return 0
+        return 2 if blocked else 0
     url = configured_endpoint(url)
     if source["identity"]["studio_url"] != url:
         raise ValueError("Studio endpoint differs from the retained take")
-    root = source["root"] / "first-line-comparison"
     context = {"job": job, "root": root.relative_to(repo).as_posix(), "stage": "first_line_comparison"}
     with ld.lock(repo / "results/drafts/.active", context=context), ld.lock(repo / "results/.critic-active", context=context):
         if prepare(repo, job, phrases)[2] != contract:
@@ -75,6 +109,8 @@ def launch(repo, job, phrases, url, *, confirm=False, approve_audio_sha=None):
             if nd.read(path) != contract:
                 raise ValueError("Retained comparison differs. Resume with the same phrases")
         else:
+            if evidence["severe_density_mismatch"]:
+                raise ValueError("Severe phrase density mismatch; no synthesis")
             if approve_audio_sha is not None:
                 raise ValueError("Audio approval requires a completed comparison song")
             root.mkdir()

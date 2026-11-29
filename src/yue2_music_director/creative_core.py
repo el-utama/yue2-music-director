@@ -64,7 +64,7 @@ def stage(root, role, module, provider, data, *, retry=False, semantic_check=Non
     return result
 
 
-def prepare(root, provider, request, language, duration, *, retry_role=None, duration_guidance=False, direction_guidance=False, timing_guidance=False, structured_direction=False, typed_spec=None, knowledge=None, style_recipe=None, song_form=None):
+def prepare(root, provider, request, language, duration, *, retry_role=None, duration_guidance=False, direction_guidance=False, timing_guidance=False, structured_direction=False, typed_spec=None, knowledge=None, style_recipe=None, song_form=None, scoped_chorus_review=False):
     data={"request":request,"language":language,"duration_seconds":duration}
     if song_form is not None:
         if song_form != lyricist.COMPACT_FORM:
@@ -73,6 +73,15 @@ def prepare(root, provider, request, language, duration, *, retry_role=None, dur
 
     def review_words(music, lyrics):
         diagnostics = lyricist.diagnostics(lyrics, language, compact_form=song_form is not None)
+        if scoped_chorus_review:
+            from .chorus_review import candidate_pairs, approval_flags
+            pairs = candidate_pairs(lyrics)
+            if pairs:
+                diagnostics.append({"chorus_repeat_candidates": pairs})
+                return stage(root, "reviewer", creative_reviewer.ScopedChorus, provider,
+                             {**data, "composition": music, "lyrics": lyrics, "diagnostics": diagnostics},
+                             retry=retry_role == "reviewer",
+                             semantic_check=lambda value: approval_flags(value, lyrics))
         return stage(root, "reviewer", creative_reviewer, provider,
                      {**data, "composition": music, "lyrics": lyrics, "diagnostics": diagnostics},
                      retry=retry_role == "reviewer")
