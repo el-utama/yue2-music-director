@@ -65,6 +65,14 @@ stands. The retained Verse 1 candidate was rejected in listening, with
 the acoustic cause still open. Use the existing evidence before further
 rendering.
 
+To resume development, verify current main and open PRs against this
+historical baseline. Start with [intentional chorus
+repetition](docs/READINESS_AUDIT_2026-11-29.md#p1--intentional-chorus-repetition-blocks-synthesis)
+and [first-line phrase diagnostics](docs/READINESS_AUDIT_2026-11-29.md#p1--first-line-preview-misses-phrase-density-and-rests),
+then address root-job audio and ASR recovery. Use the acceptance checks in
+the audit and record each resolved finding with its PR and test evidence.
+For day-to-day use, follow the [Operator Guide](docs/OPERATOR_GUIDE.md#what-you-can-use-today).
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |

@@ -3,6 +3,7 @@
 ## Readiness audit — 2026-11-29
 
 - Record the [readiness audit](docs/READINESS_AUDIT_2026-11-29.md) against main `5ceedd1`, including evidence and acceptance criteria for creative review, recovery, and operator workflow revisions.
+- Link the development handoff from the repository agent instructions and document the after-pull operator workflow separately.
 
 ## Unreleased — First-line comparison
 

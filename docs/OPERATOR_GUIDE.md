@@ -38,22 +38,25 @@ py -3 -m pip install -e .
 
 For an existing checkout, inspect first:
 ```cmd
+git branch --show-current
 git status --short
 git rev-parse HEAD
 py -3 --version
 music.cmd --help
 ```
 
-Do not clone over an existing directory or replace local settings. If the
-working tree is clean and an update is wanted, `git pull --ff-only` updates
-the existing checked-out branch (verify it is main first). If there are local
-changes, a non-main branch, divergence, or an interrupted update, stop and
-review; never reset, clean, force-pull or delete local data. Keep private
-backups of `local/` and `results/`; preserve all journals and selected audio.
-The launcher sets PYTHONPATH to the checkout; the editable install is useful
-for direct Python module commands and tests. For development only,
-`py -3 -m unittest discover -s tests -v` runs the local test suite (audio
-fixtures require FFmpeg). No live generation is required.
+### After pulling an update
+
+On a clean `main` checkout, run `git pull --ff-only` and
+`music.cmd --help`. The launcher loads the code from that checkout
+and uses its existing local configuration and saved jobs. Keep private
+backups of `local/` and `results/`. If the branch differs, the working
+tree has edits, or Git reports divergence, inspect the checkout before updating.
+
+For offline preview or draft export, use the workflow table above. For
+a new song, run `music.cmd --ready` on the configured Windows Studio
+host, then preview the brief. For a prior job, use its saved ID and
+follow [safe recovery](#4-failures-and-safe-recovery).
 
 ## Song form and duration
 
