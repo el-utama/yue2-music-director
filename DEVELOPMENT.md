@@ -14,6 +14,8 @@ For a fresh machine, start with [first-run onboarding](docs/FRESH_INSTALL.md). D
 4. Make a coherent bounded change, with tests for normal, failure and resume paths. Use Windows/Linux Python 3.11 PR CI (two jobs); local mock tests are not live Studio/provider validation. Run the full Python 3.11/3.13 matrix manually before releases and when changing dependencies or Python compatibility. No extra inference unless explicitly authorized.
 5. Update the relevant user guide, README entry points when needed, changelog and PROJECT_MEMORY.md. Distinguish candidate metadata from approved references, implemented from tested, and technical from artistic acceptance.
 
+Use the [supplementary product maturity assessment](docs/PRODUCT_MATURITY_AUDIT_2026-11-29.md) for the proposed delivery sequence and beta gate. It does not supersede the active roadmap or requirements register.
+
 Use the [readiness audit](docs/READINESS_AUDIT_2026-11-29.md) for verified
 findings, source references, and acceptance tests for the next revisions.
 Use [PROJECT_MEMORY.md](PROJECT_MEMORY.md) to track requirement status and

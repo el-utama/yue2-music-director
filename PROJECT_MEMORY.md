@@ -73,6 +73,10 @@ then address root-job audio and ASR recovery. Use the acceptance checks in
 the audit and record each resolved finding with its PR and test evidence.
 For day-to-day use, follow the [Operator Guide](docs/OPERATOR_GUIDE.md#what-you-can-use-today).
 
+## Supplementary product maturity assessment
+
+The [product maturity audit](docs/PRODUCT_MATURITY_AUDIT_2026-11-29.md) records the operator-requested assessment at main `80b0242`, a proposed delivery sequence and local single-song beta gate. It does not replace the readiness findings or R01–R14. First work remains chorus and phrase diagnostics, then recovery; corpus development remains parallel. No new live acceptance or inference.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
