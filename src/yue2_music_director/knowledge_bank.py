@@ -205,6 +205,7 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--build", action="store_true")
     group.add_argument("--search")
+    group.add_argument("--benchmark", action="store_true", help="Measure the pinned twelve-work retrieval diagnostic")
     parser.add_argument("--role", choices=("lyricist", "composer"), default="lyricist")
     parser.add_argument("--source-dir", type=Path, help="Offline extracted pinned OpenScore checkout for full Winterreise")
     args = parser.parse_args()
@@ -212,8 +213,12 @@ def main():
         parser.error("--source-dir requires --build")
     db = args.repo / "local" / "knowledge-bank.sqlite"
     try:
-        result = (build(args.repo / "data" / "knowledge_bank", db, external_root=args.source_dir) if args.build
-                  else retrieve(db, args.search, args.role))
+        if args.benchmark:
+            from .knowledge_benchmark import evaluate
+            result = evaluate(db, args.repo / "data/knowledge_bank/retrieval-benchmark-v1.json")
+        else:
+            result = (build(args.repo / "data" / "knowledge_bank", db, external_root=args.source_dir) if args.build
+                      else retrieve(db, args.search, args.role))
         print(json.dumps(result, ensure_ascii=True, indent=2))
         return 0
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, ET.ParseError, zipfile.BadZipFile) as exc:

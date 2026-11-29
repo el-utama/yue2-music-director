@@ -71,6 +71,7 @@ music.cmd --references --genre trap --limit 100
 music.cmd --references --genre jazz --search piano
 music.cmd --knowledge --search "Schubert" --role composer
 music.cmd --knowledge --search "home" --role lyricist
+music.cmd --knowledge --benchmark
 ```
 
 The first two indexes use quoted lexical AND matching, the historical
@@ -126,3 +127,5 @@ Observed references stay local. Historical context is opt-in. Use [`--knowledge-
 - Remaining: 147 metadata slots; individual rights/genre/identity review; broader legitimate lyrics and deeper linguistic/musical features; live and artistic evaluation of explicit historical context, integration of approved observed data; independent artistic evaluation; live validation of the new preset option. No repeat of retained Unreachable, ASR, MOSS, cover or export.
 
 The historical index now uses v3 descriptive craft metrics; rebuild before a new historical query. Existing v1 context jobs resume from frozen receipts. See [craft analysis](KNOWLEDGE_BANK.md#descriptive-craft-analysis-v3) for limitations.
+
+The bundled historical index can be evaluated using the [retrieval diagnostic](KNOWLEDGE_BANK.md#retrieval-diagnostic-v1); this measures retrieval, not songwriting quality. It requires the exact twelve-work benchmark corpus.

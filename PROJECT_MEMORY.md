@@ -101,6 +101,10 @@ Stabilization PR #169 passed both [Windows/Linux Python 3.11 jobs](https://githu
 
 Added five 1794 English Haydn/Anne Hunter canzonets with fifteen byte-identical pinned CC0 assets. Original historical publication and lyric attribution corroborated in the [Knowledge Bank guide](docs/KNOWLEDGE_BANK.md#english-canzonet-expansion--2026-11-29); source and destination Git blob SHA match for all fifteen files. Bundled manifest now 12 works (5 German, 7 English), 36 assets; expected full external Winterreise plus English = 31, not measured. Build/retrieval regression tests updated, exact-head CI pending. No modern genre coverage or observed-candidate quota progress; 853 candidates and 147 missing slots unchanged. No provider, GPU or raw-lyric transfer. Next: independent retrieval quality benchmark and broader reviewed sources; existing numeric-only snapshot contract unchanged.
 
+## Historical retrieval diagnostic — 2026-11-29
+
+Candidate R02/R03/R13 benchmark v1: 17 developer-labeled cases with pinned twelve-work provenance, separate identity/lexical/paraphrase/negative groups and unscored Composer technique probes. Local read-only `--knowledge --benchmark` reports hit@3, reciprocal rank, abstention and actual returned IDs without provider/Studio calls. CI regression cases assert identity and lexical matches; thematic/technique weaknesses are measured, not hidden behind a forced pass threshold. Exact-head CI pending. This does not establish semantic retrieval, independent relevance, artistic quality or modern genre coverage. Next: use measured failure cases to design better role-specific ranking and evaluate with additional separately labeled queries and source-backed technique annotations.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
