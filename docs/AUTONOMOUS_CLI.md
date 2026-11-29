@@ -283,3 +283,7 @@ First-line comparison reports estimated English syllables, the full Verse 1 dura
 For a completed reviewed-native root draft stopped on changed audio identity, use `music.cmd --job JOB --approve-audio-sha SHA256 --confirm-run` with the exact current lowercase 64-character hash. Existing creative and native receipts are required; no text retry or fresh job. The native executor still verifies the original request, saved score, lyric conditioning and acoustic evidence; the original journal remains immutable. This is not a waveform-equivalence assertion. A previously stopped plan still uses its continuation route.
 
 New recognition captures write a validated-response marker after response and audio identity checks. If interrupted before final receipt, normal resume reconstructs the receipt from matching saved evidence without ASR replay. Legacy raw-only responses and missing/changed evidence remain blocked; do not manually fabricate a marker. Live acceptance is pending.
+
+## Technical review and native response identity
+
+A draft marked technical_review_required now remains review_required at finalization even when Director recommends retaining it and numerical screens pass. New results carry technical review reason codes; an exact historical completed result remains immutable with an explicit current diagnostic warning. Human acceptance remains separate. MCP calls fail closed on missing or mismatched integer response IDs; identity errors do not cause protocol fallback or replay. Live compatibility is not established by synthetic tests.

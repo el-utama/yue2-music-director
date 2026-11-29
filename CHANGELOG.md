@@ -1,5 +1,10 @@
 # Changelog and research milestones
 
+## Unreleased — final review and MCP response identity
+
+- Preserve technical-review status and reasons in new final results; warn rather than rewrite exact historical results.
+- Reject mismatched/missing/noninteger JSON-RPC response IDs, including negotiation. Identity errors do not trigger legacy fallback. CI pending.
+
 ## Unreleased — root audio and validated ASR receipt recovery
 
 - Permit explicit root-job audio hash approval only with completed retained creative/native evidence; reuse the native recovery guard without new synthesis.

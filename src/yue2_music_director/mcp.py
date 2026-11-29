@@ -18,6 +18,10 @@ class MCPError(RuntimeError):
     pass
 
 
+class MCPIdentityError(MCPError):
+    """Unexpected response identity; never treat this as negotiation fallback."""
+
+
 def endpoint(url: str) -> str:
     if not isinstance(url, str):
         raise ValueError('MCP URL must be a string')
@@ -107,6 +111,8 @@ class Client:
         result=self._post(request,method,name,include_version)
         if not isinstance(result,dict):
             raise MCPError('Missing MCP result')
+        if type(result.get('id')) is not int or result['id'] != request['id']:
+            raise MCPIdentityError('MCP response ID does not match request')
         if result.get('error'):
             raise MCPError('MCP RPC returned an error')
         if 'result' not in result:
@@ -123,6 +129,8 @@ class Client:
                 raise MCPError('Modern protocol unavailable')
             self.era='modern'
             return self
+        except MCPIdentityError:
+            raise
         except MCPError:
             self.version=LEGACY
             self.session=None
