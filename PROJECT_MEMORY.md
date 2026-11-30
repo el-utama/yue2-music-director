@@ -175,6 +175,10 @@ PR #186 merged at 0f1194c after [exact-head CI #1256](https://github.com/el-utam
 
 PR #187 merged at a810d29 after [exact-head CI #1257](https://github.com/el-utama/yue2-music-director/actions/runs/46334434758): 529 tests per OS (one Ubuntu skip), four new tests passed. C7 [controlled artistic validation](docs/CONTROLLED_ARTISTIC_VALIDATION.md) paired runner candidate reuses native draft with independent baseline/candidate roots, shared draft lock, exact preflight hash, separate candidate rationale and verified baseline completion/retained reference configuration. Completed arms reverify exact source and evidence, never replay; known incomplete stages use existing native recovery, no blind retry. Maximum one baseline, one optional candidate, one ASR per arm, zero new MOSS/hosted calls. Exact-head CI pending. Actual local test, blinded/level-matched human listening and C6 annotations remain unmeasured. No new inference or artistic acceptance; R01–R14 retained.
 
+## C7 paired runner verified / original demo candidate — 2026-11-30
+
+PR #188 merged at 2a1fed7 after [exact-head CI #1258](https://github.com/el-utama/yue2-music-director/actions/runs/46338113811): 534 tests per OS (one Ubuntu skip), all five new mocked tests passed. Original bundled research fixture Porch Light (English folk-soul, 32 bars, Dm, 80 BPM, 96-second score clock, seed 731) candidate uses the same C7 preflight and exact hash approval, without overwriting private local files. Test hypothesis: 31 to 32 verse-one attacks via one same-pitch subdivision, no word/note alignment or acoustic claim. Protected refrain/verse-two unchanged, exact style and lyrics retained. Fixture CI pending; no live rendering, actual listening or C6 calibration. After fixture CI, next gate is plan-only and separate explicit baseline authorization on Studio, then candidate only if warranted. R01–R14 retained; no inference or artistic acceptance.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
