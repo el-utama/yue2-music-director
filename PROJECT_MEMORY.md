@@ -151,6 +151,10 @@ PR #179 merged at 7731f82 after [exact-head CI](https://github.com/el-utama/yue2
 
 PR #180 merged at 9d251f6 after [exact-head CI](https://github.com/el-utama/yue2-music-director/actions/runs/46270728047), 505 tests each OS. Two historical works measured; ten excluded by combined chord/grace/cue guard; not yet known which construct per work. Candidate opt-in v2 written-duration audit separates notation inventory and omits supported untimed pitched grace events from regular written duration only, retains counts and v1 comparison. Exact-head CI pending. No change to v1 default, production policy or native control. C3 source/license decision: pinned CMUdict revision and dictionary blob identity verified, permissive redistribution with notice retention; [source decision](docs/PRONUNCIATION_SOURCE.md). No actual lexicon import, pronunciation algorithm, model install or inference. Next implement pinned local dictionary reader and benchmark, preserve all variants and abstain on unknown or unsupported language. R01–R14 retained.
 
+## C2 measured coverage / C3 pronunciation candidate — 2026-11-30
+
+PR #181 merged at 63ca254 after [exact-head CI](https://github.com/el-utama/yue2-music-director/actions/runs/46325909674), 507 tests reported on each OS, one Ubuntu skip. V2 measured 8/12 historical works versus v1 2/12, six added and none regressed; four still excluded (one chord, one cue, two nonserial timing). C3 separate [offline pronunciation candidate](docs/PRONUNCIATION_SOURCE.md) reads operator-provided pinned English CMUdict bytes, retains all variants, reports stress/vowel nuclei, rhyme-tail outcomes and abstention, with fixture diagnostic benchmark. Actual upstream blob inspected (135,166 entry labels / 126,052 base keys); no data bundled, no runtime fetch, no production changes or inference. Exact-head CI and real-dictionary Python execution pending; no C4 timing/phonetic alignment claim. R01–R14 retained.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
