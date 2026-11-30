@@ -99,9 +99,13 @@ def _immutable(path, value):
         nd.create_journal(path, value)
 
 
-def launch(repo, url, *, arm, confirm=False, approved_sha=None, reason=None):
+def launch(repo, url, *, arm, confirm=False, approved_sha=None, reason=None, demo=False):
     repo = Path(repo).resolve()
-    brief, intent, baseline, preflight, sha = inputs(repo)
+    if demo:
+        from .controlled_demo import inputs as demo_inputs
+        brief, intent, baseline, preflight, sha = demo_inputs(repo)
+    else:
+        brief, intent, baseline, preflight, sha = inputs(repo)
     if arm not in ("baseline", "candidate"):
         raise ValueError("Choose baseline or candidate")
     if not confirm:

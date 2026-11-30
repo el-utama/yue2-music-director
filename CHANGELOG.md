@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — original controlled artistic demo
+
+- Add repository-authored original English folk-soul fixture, fixed score-only intent and preflight hash, and opt-in demo route that preserves private local inputs. Record PR #188 CI. Fixture CI pending; no live synthesis or artistic result.
+
 ## Unreleased — controlled pair execution
 
 - Add explicit baseline/candidate launcher route with immutable preflight approvals, separate native draft transactions, shared lock, exact-source completion receipts and retained configuration equality; record PR #187 CI. No live execution or artistic verdict. CI pending.

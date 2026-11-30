@@ -1,0 +1,50 @@
+{
+  "schema": "artist-intent-v1",
+  "route": "explicit_score",
+  "concept": "A narrator leaves a familiar home and begins to accept a life of their own. Concrete images carry the story, not a generalized inspirational anthem.",
+  "emotional_arc": "Private resignation in verse one; restrained lift in the refrain; outward motion in verse two; a quiet but assured final refrain.",
+  "performance": "Close, conversational vocal. The first verse should articulate the opening image clearly; the refrain should rise and settle without belting. Preserve the hook, phrasing elsewhere, harmony and tempo.",
+  "section_purposes": {
+    "verse#1": "Set the scene and make the opening image intelligible.",
+    "chorus#1": "Introduce a singable rising hook.",
+    "verse#2": "Move from the interior to the street.",
+    "chorus#2": "Repeat the hook with an unhurried resolution."
+  },
+  "constraints": {
+    "key": {
+      "mode": "must",
+      "value": "Dm"
+    },
+    "tempo_bpm": {
+      "mode": "must",
+      "value": 80
+    },
+    "section_order": {
+      "mode": "must",
+      "value": [
+        "verse#1",
+        "chorus#1",
+        "verse#2",
+        "chorus#2"
+      ]
+    },
+    "sung_sections": {
+      "mode": "must",
+      "value": [
+        "verse#1",
+        "chorus#1",
+        "verse#2",
+        "chorus#2"
+      ]
+    }
+  },
+  "retain_soft_flags": {
+    "identical_repeated_chorus": "Repeat the melodic hook deliberately; the experiment protects it."
+  },
+  "follow_lyrics": false,
+  "budget": {
+    "score_jobs": 0,
+    "song_jobs": 1,
+    "recognition_calls": 1
+  }
+}
