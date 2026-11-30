@@ -171,6 +171,10 @@ PR #185 merged at a93800d after [exact-head CI #1255](https://github.com/el-utam
 
 PR #186 merged at 0f1194c after [exact-head CI #1256](https://github.com/el-utama/yue2-music-director/actions/runs/46332282478): 525 tests per OS (one Ubuntu skip), all five new tests passed. Real local excerpt annotations still required; no accuracy claim. C7 [controlled artistic validation](docs/CONTROLLED_ARTISTIC_VALIDATION.md) candidate preflight recomputes C5 with exact supplied baseline and brief lyrics, checks the same existing artistic review for both arms, and freezes request identities differing only in ABC. Existing artist launcher roots are brief-keyed and cannot accept both scores. Future separately authorized executor must use independent arm roots, shared lock, exact effective config match and durable native/ASR journals; budget maximum one fresh baseline and one candidate, two local ASR, no separate score jobs or extra MOSS/provider calls. CI pending. No new inference, no acoustic comparison, no artistic acceptance; R01–R14 retained.
 
+## C7 verified preflight / paired execution candidate — 2026-11-30
+
+PR #187 merged at a810d29 after [exact-head CI #1257](https://github.com/el-utama/yue2-music-director/actions/runs/46334434758): 529 tests per OS (one Ubuntu skip), four new tests passed. C7 [controlled artistic validation](docs/CONTROLLED_ARTISTIC_VALIDATION.md) paired runner candidate reuses native draft with independent baseline/candidate roots, shared draft lock, exact preflight hash, separate candidate rationale and verified baseline completion/retained reference configuration. Completed arms reverify exact source and evidence, never replay; known incomplete stages use existing native recovery, no blind retry. Maximum one baseline, one optional candidate, one ASR per arm, zero new MOSS/hosted calls. Exact-head CI pending. Actual local test, blinded/level-matched human listening and C6 annotations remain unmeasured. No new inference or artistic acceptance; R01–R14 retained.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |

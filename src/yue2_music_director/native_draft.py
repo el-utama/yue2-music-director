@@ -533,6 +533,9 @@ def main():
     choices.add_argument("--director-demo",action="store_true",help="Use the original research brief and precomposed score")
     choices.add_argument("--artist-demo",action="store_true",help="Original generation-first artistic study")
     choices.add_argument("--artist",action="store_true",help="Use local brief and artistic intent")
+    choices.add_argument("--controlled-pair",choices=("baseline","candidate"),help="One C7 arm using local frozen preflight")
+    parser.add_argument("--approve-preflight",help="Exact SHA-256 of the local C7 preflight")
+    parser.add_argument("--candidate-reason",help="Explicit baseline listening rationale for a candidate")
     parser.add_argument("--select-stock",action="store_true",help="Explicitly clear own-model override before a new draft")
     parser.add_argument("--inspect",action="store_true",help="Read existing artist-demo job status only")
     parser.add_argument("--recover-oom",action="store_true",help="One separate retry of the verified retained demo after model-loading OOM")
@@ -540,6 +543,14 @@ def main():
     args=parser.parse_args()
     try:
         repo=args.repo.resolve()
+        if args.controlled_pair:
+            if args.compare_native or args.recover_oom or args.inspect or args.select_stock:
+                raise ValueError("Controlled pair cannot be combined with other operations")
+            from .artistic_pair import launch
+            return launch(repo,args.url,arm=args.controlled_pair,confirm=args.confirm_run,
+                          approved_sha=args.approve_preflight,reason=args.candidate_reason)
+        if args.approve_preflight is not None or args.candidate_reason is not None:
+            raise ValueError("Pair approval flags require --controlled-pair")
         if args.compare_native and (not args.artist_demo or not args.confirm_run or args.inspect or args.select_stock or args.recover_oom):
             raise ValueError("--compare-native requires --artist-demo --confirm-run and no other operation")
         if args.recover_oom and (not args.artist_demo or not args.confirm_run or args.inspect or args.select_stock):

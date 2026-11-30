@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — controlled pair execution
+
+- Add explicit baseline/candidate launcher route with immutable preflight approvals, separate native draft transactions, shared lock, exact-source completion receipts and retained configuration equality; record PR #187 CI. No live execution or artistic verdict. CI pending.
+
 ## Unreleased — controlled artistic preflight
 
 - Add offline artistic-preflight to recompute one C5 revision, apply existing artistic score review to both arms and freeze matched requests differing only in ABC. Record PR #186 CI and paired-execution blocker. No rendering, native verification or artistic acceptance. CI pending.

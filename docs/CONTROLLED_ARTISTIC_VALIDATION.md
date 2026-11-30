@@ -7,16 +7,36 @@ The first C7 experiment is a proposed single score intervention, not a rerun of 
 Use a fresh, original, meaningful English song brief and native-format baseline score, not the retained reference or historical test songs. The brief and artistic intent follow [artistic runner](ARTISTIC_RUN.md); select explicit_score, no follow_lyrics, and the existing per-arm budget of zero score jobs, one song and one ASR. Prepare an explicit [C5 revision plan](INTENT_REVISION_PREVIEW.md) with matching score and lyric text hashes and a meaningful unmet target check. All inputs remain local. From the repository root:
 
 ```powershell
-py -3 -m yue2_music_director.cli artistic-preflight local/score.abc --brief local/brief.json --intent local/intent.json --plan local/revision-plan.json --out results/c7-preflight.json
+py -3 -m yue2_music_director.cli artistic-preflight local/score.abc --brief local/brief.json --intent local/intent.json --plan local/revision-plan.json --out local/c7-preflight.json
 ```
 
 The preflight recomputes C5 rather than trusting a report's candidate string. Both arms must pass the existing artistic score review under the identical brief and intent. It freezes brief/intent fingerprints, exact score/request hashes, and a common request hash without ABC. Only ABC may differ: lyrics, style, title, seed and LM seed, duration cap, route, adapters, companion and other explicit request fields are identical. A failed gate withholds the candidate. The result contains private score and intent evidence: keep it local and Git-ignored. Inputs are immutable; use an unused output path.
 
 A pair_proposed_offline status is neither authorization nor readiness for synthesis. Native MIDI, effective model/engine settings, actual host configuration, and a live pair execution contract are not verified. Existing artist launcher roots are keyed by brief hash and reject a different score under the same brief. Do not run that launcher twice with changed score, manipulate a historical root, or change the brief to bypass the collision.
 
-## Future authorized execution gate
+## Separately authorized execution gate
 
-Only after separate explicit operator approval of the exact preflight and budget, build/use a reviewed pair executor with independent immutable baseline and candidate roots, shared existing native lock, frozen per-arm requests, exact effective configuration equality checked before each new submission, native MIDI checks, saved conditioning verification and the existing durable song/ASR journals. Reuse the native draft transaction instead of building a second synthesis pipeline. Maximum proposed budget: zero new score jobs, one fresh baseline song plus at most one candidate, one local ASR per completed arm, zero new hosted/MOSS calls. A terminal failure or ambiguous submission stops; never delete journals, change seed or model, rerender an arm, or start an extra candidate. Candidate execution is optional and should stop if baseline evidence makes the intervention irrelevant. Existing private reference, audio, exports and approvals remain unchanged. The preflight does not implement or invoke this executor.
+The opt-in paired runner reuses the existing native draft transaction, with a brief-keyed pair root, independently journaled baseline/candidate subfolders, shared draft mutex, exact preflight file SHA-256 approval and per-arm immutable approval and completion receipts. It recomputes C7 preflight from local inputs before every invocation. Candidate requires a verified completed baseline, a separate explicit listening rationale and no baseline duration/completion block. Candidate uses the baseline's retained effective reference configuration, and native draft verifies equality before a new submission. No changes to settings, extra score jobs, MOSS or provider calls. Maximum one baseline and at most one candidate, one local ASR per arm. Never delete journals or change the preflight, brief, seed or rationale to bypass a stopped run. An ambiguous or terminal submission is not retried; the native transaction may resume a known incomplete job. Completed arms reverify frozen evidence without calling Studio.
+
+From the repository root (after generating the local preflight above), plan-only:
+
+```powershell
+.\draft.cmd --controlled-pair baseline
+```
+
+The command prints the exact preflight SHA-256, makes no Studio calls and writes no pair files (the launcher may write its TXT transcript). Only after approving that specific preflight and one native song plus one ASR:
+
+```powershell
+.\draft.cmd --controlled-pair baseline --approve-preflight SHA256 --confirm-run
+```
+
+Listen to the baseline before separately approving a candidate. Do not run a candidate if the change is no longer warranted.
+
+```powershell
+.\draft.cmd --controlled-pair candidate --approve-preflight SHA256 --candidate-reason "Actual listening rationale" --confirm-run
+```
+
+Use the identical approval command to resume a known incomplete arm, preserving all journals; changing the rationale is refused. Completion receipts under results/drafts/controlled-pair-BRIEF_HASH/ bind request, audio, configuration and native/ASR artifact hashes. Logs are results/draft-output.txt. Existing standard draft/artist roots for the brief are refused; this is a per-pair guard, not a global deduplication system across all historical workflows. Keep inputs and receipts private. Do not treat preflight or the test suite as live validation. The runner does not implement blind listening or automated loudness matching; use the protocol below.
 
 ## Listening and decision protocol
 
@@ -26,4 +46,4 @@ A neutral helper can assign randomized A/B labels, keep the mapping from the lis
 
 Prefer baseline on tie, uncertainty, unassessed required item or regression; only suggest candidate for human review if target and overall listening support it, no protected/mandatory regression, and technical/identity gates are satisfied. No automatic release decision or selection from model captions. Record disagreements and limitations, reveal labels after the ratings, and retain both originals. An inconclusive pair is a valid result. C6 item-level real calibration remains open until actual local annotations are collected; no claim from synthetic fixtures.
 
-Current status: preflight implementation and synthetic tests only, exact-head CI pending. No live native calls, audio creation, listening results or measured costs. Later execution and actual local listening require a separately authorized test; one pair is not a multi-genre benchmark.
+Current status: preflight PR #187 merged at a810d29 after [exact-head CI #1257](https://github.com/el-utama/yue2-music-director/actions/runs/46334434758): 529 tests per OS (one Ubuntu skip), all four new tests passed. Paired execution candidate uses existing native transaction; mocked tests and exact-head CI pending. No live native calls, audio creation, listening results or measured costs. Actual local execution and listening require separate explicit authorization; one pair is not a multi-genre benchmark.
