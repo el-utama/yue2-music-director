@@ -1,6 +1,7 @@
 """Bounded duration fit; explicit artistic approval is required before synthesis."""
 from fractions import Fraction
 import re
+import math
 from . import native_draft as nd, artist_run as ar
 from .music import parse_score
 
@@ -9,6 +10,24 @@ ENDING_RESERVE_SECONDS = 3
 FIT_SCHEMA="retained-duration-continuation-v1"
 # Only simple integer BPM descriptions are eligible for a deterministic edit.
 BPM=re.compile(r"(?<![\d.])(?:(?P<left>\d{1,3})(?P<suffix>\s*bpm\b)|(?P<prefix>\bbpm\s*[:=]?\s*)(?P<right>\d{1,3})(?![\d.]))",re.I)
+
+
+# Prospective C7 experiment policy, not calibrated acoustic timing.
+# Do not retrofit the legacy tempo-continuation reserve or frozen preflight.
+def controlled_pair_margin(score_seconds, cap_seconds):
+    """Planning-only screen; no automatic tempo, lyrics, score or cap edit."""
+    if (type(score_seconds) not in (int,float) or not math.isfinite(score_seconds)
+            or score_seconds <= 0 or type(cap_seconds) is not int
+            or not 30 <= cap_seconds <= 240):
+        raise ValueError("Controlled pair duration evidence unavailable or invalid")
+    reserve = max(15, math.ceil(score_seconds / 5))
+    suggested = math.ceil(score_seconds + reserve)
+    return {"schema":"controlled-pair-margin-v1", "score_seconds":score_seconds,
+            "cap_seconds":cap_seconds, "available_seconds":cap_seconds-score_seconds,
+            "planning_reserve_seconds":reserve, "minimum_cap_under_policy":suggested,
+            "minimum_cap_supported":suggested <= 240,
+            "status":"margin_met" if cap_seconds >= suggested else "margin_insufficient",
+            "completion_guaranteed":False, "render_authorized":False}
 
 
 def revised_inputs(brief,intent,new_tempo):
