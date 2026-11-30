@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — bounded intent revision preview
+
+- Add hash-bound caller-authored intent revision plan and one C4 candidate comparison, protected section identities, explicit evidence stages, conservative regression and mandatory gates. Record PR #184 CI. No automatic brief extraction, production changes or inference. CI pending.
+
 ## Unreleased — bounded lyric fitting preview
 
 - Add opt-in lyric-fit-preview: section-level dictionary syllable range, tie-aware attack count, one guarded local note subdivision candidate and frozen baseline fingerprints. No word-note map, automatic render or policy change. Record PR #182 CI. CI pending.
