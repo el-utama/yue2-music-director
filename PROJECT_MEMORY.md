@@ -620,3 +620,5 @@ evaluation. No settings change, inference, new model installation or
 production profile was introduced. Existing Windows acceptance stands.
 Fresh low-VRAM inventory, actual load and synthesis data, exact installed
 backend evidence and the opt-in production contract remain open.
+
+2026-11-30: [initial demo CI #1259](https://github.com/el-utama/yue2-music-director/actions/runs/46339677160) failed both OS with two demo preflight errors (536 tests, one Ubuntu skip). Source audit found the eight-bar paired voice groups violate the native local layout maximum of four. Split each group into two four-bar groups without repeating section labels or changing note/chord tokens, lyrics or intent. Added nested rejection diagnostics. Corrected exact-head CI pending; do not generate audio yet.
