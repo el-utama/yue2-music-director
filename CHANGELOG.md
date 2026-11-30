@@ -2,7 +2,7 @@
 
 ## Unreleased — post-import identity guard
 
-- Wait for stable native idle before freezing completed draft audio and bind recognition to the exact frozen SHA-256 before submission. Stop on later mutation, no historical identity rebase or new inference authorization. Record C7 baseline cut_short/identity mismatch; CI pending.
+- Wait for stable native idle before freezing completed draft audio and bind recognition to the exact frozen SHA-256 before submission. Stop on later mutation, no historical identity rebase or new inference authorization. Record C7 baseline cut_short/identity mismatch; add provisional prospective C7 margin screen before new submissions, with no preflight identity changes or automatic cap edits. Initial CI fixture failures corrected; exact-head CI pending.
 
 ## Unreleased — original controlled artistic demo
 
