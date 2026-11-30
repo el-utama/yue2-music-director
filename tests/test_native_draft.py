@@ -290,3 +290,44 @@ class DraftTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"existing completed"):
                 nd.execute(self.brief,self.run,"unused",approve_audio_sha="a"*64)
             client.assert_not_called()
+
+
+    def test_post_import_changes_before_frozen_identity(self):
+        def idle(client,stage):
+            if stage=="completed song audio identity":
+                self.audio.write_bytes(b"finalized cover metadata")
+            return {}
+        def measure(audio,*args):
+            return {"sha256":nd._sha(audio),"true_peak_dbtp":-1.2,
+                    "integrated_lufs":-17,"duration_seconds":30}
+        with patch.object(nd,"Client") as factory,patch.object(nd,"reference_configuration",return_value={}), \
+             patch.object(nd,"recognition_preflight"),patch.object(nd.shutil,"which",return_value="fixture"), \
+             patch.object(nd,"wait_for_idle",side_effect=idle),patch.object(nd,"_measure",side_effect=measure), \
+             patch.object(nd,"capture",side_effect=self.fake_capture) as capture:
+            self.setup_client(factory.return_value.connect.return_value)
+            report=nd.execute(self.brief,self.run,"unused")
+            self.assertEqual(report["audio_sha256"],nd._sha(self.audio))
+            self.assertEqual(nd.read(self.run/"journal_song.json")["audio_sha256"],report["audio_sha256"])
+            capture.assert_called_once()
+
+    def test_late_audio_change_after_acoustic_blocks_asr_and_resume(self):
+        def idle(client,stage):
+            if stage=="local lyric recognition":
+                self.audio.write_bytes(b"late native rewrite")
+            return {}
+        with patch.object(nd,"Client") as factory,patch.object(nd,"reference_configuration",return_value={}), \
+             patch.object(nd,"recognition_preflight"),patch.object(nd.shutil,"which",return_value="fixture"), \
+             patch.object(nd,"wait_for_idle",side_effect=idle), \
+             patch.object(nd,"_measure",return_value={"sha256":nd._sha(self.audio),
+                 "true_peak_dbtp":-1.2,"integrated_lufs":-17,"duration_seconds":30}), \
+             patch.object(nd,"capture") as capture:
+            client=factory.return_value.connect.return_value
+            self.setup_client(client)
+            with self.assertRaisesRegex(ValueError,"changed before recognition"):
+                nd.execute(self.brief,self.run,"unused")
+            journal=(self.run/"journal_song.json").read_bytes()
+            with self.assertRaisesRegex(ValueError,"Completed audio identity changed"):
+                nd.execute(self.brief,self.run,"unused")
+            self.assertEqual((self.run/"journal_song.json").read_bytes(),journal)
+            capture.assert_not_called()
+            self.assertEqual(sum(c.args[0]=="song_create" for c in client.call.call_args_list),1)
