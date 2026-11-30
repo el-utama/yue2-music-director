@@ -66,6 +66,12 @@ def main(argv=None) -> int:
     benchmark=sub.add_parser('composer-benchmark',help='Run frozen offline composer intent diagnostics')
     benchmark.add_argument('--fixture',required=True,type=Path)
     benchmark.add_argument('--out',required=True,type=Path)
+    revision=sub.add_parser('intent-revision-preview',help='Compare a bounded candidate against explicit score intent')
+    revision.add_argument('abc',type=Path)
+    revision.add_argument('--lyrics',required=True,type=Path)
+    revision.add_argument('--plan',required=True,type=Path)
+    revision.add_argument('--dictionary-dir',type=Path,default=Path('data/pronunciation/cmudict'))
+    revision.add_argument('--out',required=True,type=Path)
     fit=sub.add_parser('lyric-fit-preview',help='Offline bounded one-note lyric capacity proposal')
     fit.add_argument('abc',type=Path)
     fit.add_argument('--lyrics',required=True,type=Path)
@@ -310,6 +316,20 @@ def main(argv=None) -> int:
                 result['warnings']+=alignment(score,groups)
                 if not any(w.startswith('SECTION MISMATCH') for w in result['warnings']):
                     result['phrases']=phrase_diagnostics(score,groups)
+        elif args.command=='intent-revision-preview':
+            from .intent_revision import compare, validate_plan
+            from .phonetic_lyrics import load
+            for source,limit in ((args.abc,800_000),(args.lyrics,100_000),(args.plan,100_000)):
+                if source.stat().st_size>limit:
+                    raise ValueError('Revision input exceeds size limit')
+            abc=args.abc.read_bytes().decode('utf-8')
+            lyrics=args.lyrics.read_bytes().decode('utf-8-sig')
+            plan=validate_plan(json.loads(args.plan.read_text(encoding='utf-8-sig')))
+            result=compare(abc,lyrics,plan,load(args.dictionary_dir) if plan['language']=='en' else {})
+            args.out.parent.mkdir(parents=True,exist_ok=True)
+            with args.out.open('x',encoding='utf-8') as target:
+                json.dump(result,target,indent=2,ensure_ascii=False,allow_nan=False)
+                target.write('\n')
         elif args.command=='lyric-fit-preview':
             from .lyric_fit import preview
             from .phonetic_lyrics import load
