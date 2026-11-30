@@ -167,6 +167,10 @@ PR #184 merged at 7e47ab0 after [exact-head CI #1254](https://github.com/el-utam
 
 PR #185 merged at a93800d after [exact-head CI #1255](https://github.com/el-utama/yue2-music-director/actions/runs/46331386293): 520 tests per OS (one Ubuntu skip), all five new revision tests passed. C6 [retained audio critic calibration](docs/CRITIC_CALIBRATION.md) candidate reuses verified original audio, neutral packet, raw receipt lineage and exact-source human feedback ledger; explicit excerpt-level agree/disagree/uncertain annotations, model unknowns and unannotated fields remain separate. Whole-take feedback, Director advisory, ASR and technical screens are not substituted for excerpt labels. No new inference, upload, approval or automatic revision. Actual private local evidence not available via repo connector; no real calibration claim. Exact-head CI pending; C7 separately authorized, R01–R14 retained.
 
+## C6 verified / C7 offline preflight candidate — 2026-11-30
+
+PR #186 merged at 0f1194c after [exact-head CI #1256](https://github.com/el-utama/yue2-music-director/actions/runs/46332282478): 525 tests per OS (one Ubuntu skip), all five new tests passed. Real local excerpt annotations still required; no accuracy claim. C7 [controlled artistic validation](docs/CONTROLLED_ARTISTIC_VALIDATION.md) candidate preflight recomputes C5 with exact supplied baseline and brief lyrics, checks the same existing artistic review for both arms, and freezes request identities differing only in ABC. Existing artist launcher roots are brief-keyed and cannot accept both scores. Future separately authorized executor must use independent arm roots, shared lock, exact effective config match and durable native/ASR journals; budget maximum one fresh baseline and one candidate, two local ASR, no separate score jobs or extra MOSS/provider calls. CI pending. No new inference, no acoustic comparison, no artistic acceptance; R01–R14 retained.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
