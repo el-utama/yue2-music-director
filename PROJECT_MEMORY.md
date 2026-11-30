@@ -155,6 +155,10 @@ PR #180 merged at 9d251f6 after [exact-head CI](https://github.com/el-utama/yue2
 
 PR #181 merged at 63ca254 after [exact-head CI](https://github.com/el-utama/yue2-music-director/actions/runs/46325909674), 507 tests each, one Linux skip; rhythm coverage 2/12 -> 8/12, zero regressions, chord/cue/nonserial timing 1/1/2 exclusions. C3 candidate [phonetic lyric evidence](docs/PHONETIC_LYRICS.md): bundled pinned CMUdict and full license exact upstream blob hashes verified, 135166 source pronunciation lines, 126052 distinct spellings observed during source inspection. Local variant preservation, vowel-nucleus ranges, lexical stress, exact tail pair diagnostics and unknown handling; no non-English guess, word-note alignment, acoustic or artistic verdict. Real dictionary benchmark and CLI tests pending CI; existing production and receipts unchanged. Next C4 audit actual retained phrase/note timing evidence, then bounded fitting proposal; C2 remaining unsupported notation and modern corpus still open. No GPU or hosted calls. R01–R14 retained.
 
+## C3 verified / C4 bounded fitting candidate — 2026-11-30
+
+PR #182 merged at 3b98ac6 after [exact-head CI #1253](https://github.com/el-utama/yue2-music-director/actions/runs/46329899471): 511 tests per OS, one Ubuntu skip, actual 126,052-word dictionary and 12 frozen lexical checks verified. Windows checksum failure fixed by preserving upstream file bytes at checkout; duplicate alternative #183 closed unmerged. C4 native audit: soft section-start scheduling only, no word/note mapping. [Bounded local preview](docs/LYRIC_FIT_PREVIEW.md) candidate uses a section-wide explicit one-attack-per-syllable hypothesis, proposes at most one same-pitch note subdivision with exact other-event preservation, and keeps all inputs untouched. No native or hosted calls, no automatic production gate, no stress alignment or artistic acceptance. Exact-head CI pending; broader C4 evidence and C5–C7 remain open. R01–R14 retained.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
