@@ -185,6 +185,14 @@ PR #189 corrected fixture merged at 590bfad after [CI #1263](https://github.com/
 
 R01/R03/R08/R09: candidate preventive fix waits for stable native idle after song completion and before first frozen audio identity; verifies the existing identity after the pre-ASR idle barrier, and binds capture to that expected hash, rechecking before submission. A late change stops instead of spending the ASR budget on different bytes. Existing completed identities are not rebased, and no new recovery authority is granted. Mocked regression tests, exact-head CI pending; not a live race-free guarantee. Native completion length, explicit score-clock/cap margin planning and reliable offline inspection of the stopped baseline remain separate follow-up issues. Do not change the frozen brief or authorize another render to bypass the failed experiment. C6 actual item calibration and R01–R14 product acceptance remain open.
 
+### Prospective C7 duration screen (candidate)
+
+The first live baseline exhausted its 105-second cap with a 96-second written score (9 seconds available). The existing duration-fit continuation only handles a duration-only **score-clock overrun**, with a legacy three-second reserve and bounded tempo edit. It cannot establish acoustic completion for a score already below its cap.
+
+For new C7 submissions only, require a conservative planning reserve of max(15 seconds, ceil(20% of the written score clock)). Both arms must satisfy it. The plan-only launcher displays the score clock, actual available margin, policy reserve, minimum cap under this policy and whether that cap is within the supported 30–240-second brief range. For the original study this gives 96 + 20 = 116 seconds; 105 is insufficient. This is a deliberately provisional engineering policy, not a calibrated prediction, guarantee of completion, or authorization to raise the cap. One observed failure does not determine a universal reserve. No automatic tempo, structure, lyrics, seed or cap edits. Existing frozen preflights/manifests and legacy tempo-fit continuation unchanged. Known journal recovery remains subject to original identity gates; do not resume the stopped C7 baseline or create a candidate from it. A later fresh experiment requires separate preregistration and authorization, with a meaningful arrangement and sufficient duration. If a requested cap is fixed, reconsider the form or negotiate it rather than force a tempo change.
+
+Initial preventive-fix CI [#1264](https://github.com/el-utama/yue2-music-director/actions/runs/46345536397) failed on both OS: three fixture failures (missing new expected_audio_sha argument in an integration mock and non-loopback test endpoint in two new tests). Corrected fixtures; added prospective margin regression checks. Exact-head CI pending. No new native or ASR calls. 
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |
