@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — bounded lyric fitting preview
+
+- Add opt-in lyric-fit-preview: section-level dictionary syllable range, tie-aware attack count, one guarded local note subdivision candidate and frozen baseline fingerprints. No word-note map, automatic render or policy change. Record PR #182 CI. CI pending.
+
 ## Unreleased — English phonetic lyric evidence
 
 - Bundle byte-identical pinned CMUdict with full license; add opt-in offline phonetic-lyrics review of variants, lexical stress, syllable bounds and rhyme tails. Preserve unknowns, no production gate or acoustic alignment. Record #181 CI. CI pending.

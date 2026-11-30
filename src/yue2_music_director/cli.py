@@ -66,6 +66,13 @@ def main(argv=None) -> int:
     benchmark=sub.add_parser('composer-benchmark',help='Run frozen offline composer intent diagnostics')
     benchmark.add_argument('--fixture',required=True,type=Path)
     benchmark.add_argument('--out',required=True,type=Path)
+    fit=sub.add_parser('lyric-fit-preview',help='Offline bounded one-note lyric capacity proposal')
+    fit.add_argument('abc',type=Path)
+    fit.add_argument('--lyrics',required=True,type=Path)
+    fit.add_argument('--language',required=True)
+    fit.add_argument('--section',required=True)
+    fit.add_argument('--dictionary-dir',type=Path,default=Path('data/pronunciation/cmudict'))
+    fit.add_argument('--out',required=True,type=Path)
     phonetic=sub.add_parser('phonetic-lyrics',help='Offline English dictionary stress and rhyme evidence')
     phonetic.add_argument('--lyrics',required=True,type=Path)
     phonetic.add_argument('--language',required=True)
@@ -303,6 +310,19 @@ def main(argv=None) -> int:
                 result['warnings']+=alignment(score,groups)
                 if not any(w.startswith('SECTION MISMATCH') for w in result['warnings']):
                     result['phrases']=phrase_diagnostics(score,groups)
+        elif args.command=='lyric-fit-preview':
+            from .lyric_fit import preview
+            from .phonetic_lyrics import load
+            if args.abc.stat().st_size>800_000 or args.lyrics.stat().st_size>100_000:
+                raise ValueError('Score or lyric input exceeds size limit')
+            abc=args.abc.read_bytes().decode('utf-8')
+            lyrics=args.lyrics.read_bytes().decode('utf-8-sig')
+            result=preview(abc,lyrics,args.language,args.section,
+                           load(args.dictionary_dir) if args.language=='en' else {})
+            args.out.parent.mkdir(parents=True,exist_ok=True)
+            with args.out.open('x',encoding='utf-8') as target:
+                json.dump(result,target,indent=2,ensure_ascii=False,allow_nan=False)
+                target.write('\n')
         elif args.command=='phonetic-lyrics':
             from .phonetic_lyrics import analyze, load
             if args.lyrics.stat().st_size>100_000:
