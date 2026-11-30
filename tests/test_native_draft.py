@@ -305,7 +305,7 @@ class DraftTests(unittest.TestCase):
              patch.object(nd,"wait_for_idle",side_effect=idle),patch.object(nd,"_measure",side_effect=measure), \
              patch.object(nd,"capture",side_effect=self.fake_capture) as capture:
             self.setup_client(factory.return_value.connect.return_value)
-            report=nd.execute(self.brief,self.run,"unused")
+            report=nd.execute(self.brief,self.run,"http://127.0.0.1:8791/mcp")
             self.assertEqual(report["audio_sha256"],nd._sha(self.audio))
             self.assertEqual(nd.read(self.run/"journal_song.json")["audio_sha256"],report["audio_sha256"])
             capture.assert_called_once()
@@ -324,10 +324,10 @@ class DraftTests(unittest.TestCase):
             client=factory.return_value.connect.return_value
             self.setup_client(client)
             with self.assertRaisesRegex(ValueError,"changed before recognition"):
-                nd.execute(self.brief,self.run,"unused")
+                nd.execute(self.brief,self.run,"http://127.0.0.1:8791/mcp")
             journal=(self.run/"journal_song.json").read_bytes()
             with self.assertRaisesRegex(ValueError,"Completed audio identity changed"):
-                nd.execute(self.brief,self.run,"unused")
+                nd.execute(self.brief,self.run,"http://127.0.0.1:8791/mcp")
             self.assertEqual((self.run/"journal_song.json").read_bytes(),journal)
             capture.assert_not_called()
             self.assertEqual(sum(c.args[0]=="song_create" for c in client.call.call_args_list),1)
