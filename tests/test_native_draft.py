@@ -40,8 +40,9 @@ class DraftTests(unittest.TestCase):
             raise AssertionError(name)
         client.call.side_effect=call
 
-    def fake_capture(self,audio,out,url,*,confirm,language):
+    def fake_capture(self,audio,out,url,*,confirm,language,expected_audio_sha=None):
         self.assertTrue(confirm)
+        self.assertEqual(expected_audio_sha,nd._sha(audio))
         out.mkdir()
         nd.atomic_write(out/"submission.json",{"audio_sha256":nd._sha(audio),"provider":"whisper","language_requested":language})
         nd.atomic_write(out/"receipt.json",{"state":"RESPONSE_RECEIVED","audio_sha256":nd._sha(audio)})
