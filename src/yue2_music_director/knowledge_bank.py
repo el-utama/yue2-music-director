@@ -214,10 +214,13 @@ def main():
     group.add_argument("--benchmark", action="store_true", help="Measure the pinned twelve-work retrieval diagnostic")
     group.add_argument("--reference-profile", action="store_true", help="Describe checksum-verified bundled historical reference metrics")
     group.add_argument("--reference-rhythm", action="store_true", help="Measure explicit written durations and tied attacks on supported reference vocal streams")
+    parser.add_argument("--untimed-grace", action="store_true", help="Opt into v2 written rhythm analysis that counts but omits supported untimed grace notes")
     parser.add_argument("--role", choices=("lyricist", "composer"), default="lyricist")
     parser.add_argument("--concept", action="store_true", help="Experimental local English lyric concept fallback or benchmark comparison")
     parser.add_argument("--source-dir", type=Path, help="Offline extracted pinned OpenScore checkout for full Winterreise")
     args = parser.parse_args()
+    if args.untimed_grace and not args.reference_rhythm:
+        parser.error("--untimed-grace requires --reference-rhythm")
     if args.source_dir is not None and not args.build:
         parser.error("--source-dir requires --build")
     if args.concept and (args.build or args.reference_profile or args.reference_rhythm):
@@ -226,7 +229,7 @@ def main():
     try:
         if args.reference_rhythm:
             from .reference_rhythm import profile
-            result = profile(args.repo / "data" / "knowledge_bank")
+            result = profile(args.repo / "data" / "knowledge_bank",ignore_untimed_grace=args.untimed_grace)
         elif args.reference_profile:
             from .reference_profile import profile
             result = profile(args.repo / "data" / "knowledge_bank")
