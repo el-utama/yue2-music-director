@@ -267,4 +267,4 @@ acceptance command uses existing recordings only; see the [export guide](docs/RE
 
 For already completed autonomous takes, the opt-in [retained audio critic calibration](docs/CRITIC_CALIBRATION.md) compares frozen model observations with explicitly supplied human excerpt annotations, without rerunning inference.
 
-For a proposed single score-intervention A/B, [controlled artistic validation](docs/CONTROLLED_ARTISTIC_VALIDATION.md) provides an offline C7 preflight only. The separate opt-in paired runner uses the existing draft launcher; preflight does not authorize either arm. See the guide for exact approvals and the local listening gate.
+For a proposed single score-intervention A/B, [controlled artistic validation](docs/CONTROLLED_ARTISTIC_VALIDATION.md) provides an offline C7 preflight only. The separate opt-in paired runner uses the existing draft launcher; preflight does not authorize either arm. See the guide for exact approvals, the bundled original demo plan-only route and the local listening gate.
