@@ -39,6 +39,13 @@ def inputs(repo):
             ]}}
     report = ap.prepare(brief, intent, abc, plan, load(repo/"data/pronunciation/cmudict"))
     if report["status"] != "pair_proposed_offline":
-        raise ValueError("Bundled demo preflight stopped: " + str(report["reasons"]))
+        revision = report.get("revision") or {}
+        review = (revision.get("baseline") or {}).get("review") or {}
+        proposal = revision.get("proposal") or {}
+        raise ValueError("Bundled demo preflight stopped: " + str({
+            "preflight": report["reasons"], "revision": revision.get("reasons"),
+            "hard_violations": review.get("hard_violations"),
+            "fitting": proposal.get("reason"),
+            "transitions": revision.get("transitions")}))
     # The approval binds the canonical serialized preflight, not mutable private files.
     return brief, intent, abc, report, nd.digest(nd._canonical(report))
