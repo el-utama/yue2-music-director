@@ -2,6 +2,30 @@
 
 The first C7 experiment is a proposed single score intervention, not a rerun of the previous reviewed/direct-native comparison (which retained the same composition). It tests whether one C4/C5 justified, same-pitch note subdivision improves an intended phrase without harming the rest of the song. It does not test the complete autonomous workflow, all C1–C6 changes, or general musical superiority. A one-note change may be inaudible or undesirable. Do not choose an artificial edit just to run an experiment.
 
+## Bundled original experiment — Porch Light
+
+The repository-authored public research fixture is in examples/controlled-artistic-demo. It is not a private operator song. English acoustic folk-soul, D minor, 80 BPM, 32 bars, 96-second score clock, 105-second generation cap, seed 731. Verse/chorus/verse/chorus. The proposed single intervention is A16 to A8A8 at the end of the first bar, under the section-aggregate one-attack-per-syllable hypothesis (31 to 32 attacks in verse one). This does not establish which word the note carries or that the split sounds better. Other sections, exact lyrics, meter, chords, instrumentation notes and style stay unchanged; the repeated chorus is deliberate. Both arms pass the same offline rubric before any render.
+
+Plan-only, without replacing any local private files:
+
+```powershell
+.\draft.cmd --controlled-pair baseline --pair-demo
+```
+
+This recomputes the bundled preflight and prints its canonical JSON SHA-256 (unlike the private-file route, which hashes the exact preflight file bytes). No Studio calls or pair writes. Only after the operator approves the exact demo hash and budget:
+
+```powershell
+.\draft.cmd --controlled-pair baseline --pair-demo --approve-preflight SHA256 --confirm-run
+```
+
+Listen to the baseline first; only if a concrete concern justifies testing the candidate, separately approve it with:
+
+```powershell
+.\draft.cmd --controlled-pair candidate --pair-demo --approve-preflight SHA256 --candidate-reason "Actual listening rationale" --confirm-run
+```
+
+These are proposed commands pending CI on the bundled fixture. No live render or listening authorized or performed. The demo is a narrow controlled score study, not a natural-language-to-song quality benchmark.
+
 ## Offline preregistration
 
 Use a fresh, original, meaningful English song brief and native-format baseline score, not the retained reference or historical test songs. The brief and artistic intent follow [artistic runner](ARTISTIC_RUN.md); select explicit_score, no follow_lyrics, and the existing per-arm budget of zero score jobs, one song and one ASR. Prepare an explicit [C5 revision plan](INTENT_REVISION_PREVIEW.md) with matching score and lyric text hashes and a meaningful unmet target check. All inputs remain local. From the repository root:
@@ -46,4 +70,4 @@ A neutral helper can assign randomized A/B labels, keep the mapping from the lis
 
 Prefer baseline on tie, uncertainty, unassessed required item or regression; only suggest candidate for human review if target and overall listening support it, no protected/mandatory regression, and technical/identity gates are satisfied. No automatic release decision or selection from model captions. Record disagreements and limitations, reveal labels after the ratings, and retain both originals. An inconclusive pair is a valid result. C6 item-level real calibration remains open until actual local annotations are collected; no claim from synthetic fixtures.
 
-Current status: preflight PR #187 merged at a810d29 after [exact-head CI #1257](https://github.com/el-utama/yue2-music-director/actions/runs/46334434758): 529 tests per OS (one Ubuntu skip), all four new tests passed. Paired execution candidate uses existing native transaction; mocked tests and exact-head CI pending. No live native calls, audio creation, listening results or measured costs. Actual local execution and listening require separate explicit authorization; one pair is not a multi-genre benchmark.
+Current status: preflight PR #187 merged at a810d29 after [exact-head CI #1257](https://github.com/el-utama/yue2-music-director/actions/runs/46334434758): 529 tests per OS (one Ubuntu skip), all four new tests passed. Paired execution PR #188 merged at 2a1fed7 after [exact-head CI #1258](https://github.com/el-utama/yue2-music-director/actions/runs/46338113811): 534 tests per OS (one Ubuntu skip), all five new mocked tests passed. Bundled demo candidate and actual fixture checks pending CI. No live native calls, audio creation, listening results or measured costs. Actual local execution and listening require separate explicit authorization; one pair is not a multi-genre benchmark.
