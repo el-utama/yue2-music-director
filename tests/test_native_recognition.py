@@ -170,3 +170,36 @@ class NativeRecognitionTests(unittest.TestCase):
                 _busy_keys({**status,"processing":{**run,**change}},run)
         with self.assertRaises(ValueError):
             _busy_keys({**status,"processing":None},run)
+
+
+    def test_frozen_audio_identity_before_native_recognition(self):
+        from yue2_music_director import native_recognition as nr
+        with TemporaryDirectory() as d:
+            audio=Path(d)/"a.flac"
+            audio.write_bytes(b"fixture")
+            out=Path(d)/"result"
+            sha=nr._sha(audio)
+            with patch.object(nr,"Client") as factory:
+                with self.assertRaisesRegex(ValueError,"identity differs"):
+                    nr.capture(audio,out,"http://localhost:1234/mcp",confirm=True,
+                               expected_audio_sha="a"*64)
+                factory.assert_not_called()
+                c=factory.return_value.connect.return_value
+                c.tools.return_value=[{"name":x} for x in
+                    ("karaoke_settings_get","studio_status","lyrics_recognise")]
+                settings={"provider":"whisper","enabled":True,"ready":True,"download":None,
+                          "models":[{"id":"crisperwhisper-turbo","installed":True}]}
+                def call(name,args):
+                    if name=="karaoke_settings_get":
+                        return {"structuredContent":settings}
+                    if name=="studio_status":
+                        audio.write_bytes(b"changed during readiness")
+                        return {"structuredContent":{k:None for k in BUSY_KEYS}}
+                    raise AssertionError("Unexpected recognition call")
+                c.call.side_effect=call
+                with self.assertRaisesRegex(ValueError,"changed during recognition readiness"):
+                    nr.capture(audio,out,"http://localhost:1234/mcp",confirm=True,
+                               expected_audio_sha=sha)
+                self.assertFalse(out.exists())
+                self.assertEqual([x.args[0] for x in c.call.call_args_list],
+                                 ["karaoke_settings_get","studio_status"])

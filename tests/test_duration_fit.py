@@ -51,3 +51,20 @@ class DurationFitTests(unittest.TestCase):
         self.assertIsNone(propose(ABC,brief,intent,request="keep 70 BPM")[1])
         self.assertIsNone(propose(ABC,{**brief,"style":"folk, 70–75 BPM"},intent)[1])
         self.assertIsNone(propose(ABC,{**brief,"style":"folk, 72 BPM"},intent)[1])
+
+
+    def test_controlled_pair_duration_margin_is_prospective_not_acoustic(self):
+        from yue2_music_director.duration_fit import controlled_pair_margin
+        failed=controlled_pair_margin(96,105)
+        self.assertEqual(failed["status"],"margin_insufficient")
+        self.assertEqual(failed["available_seconds"],9)
+        self.assertEqual(failed["planning_reserve_seconds"],20)
+        self.assertEqual(failed["minimum_cap_under_policy"],116)
+        self.assertEqual(controlled_pair_margin(96,115)["status"],"margin_insufficient")
+        self.assertEqual(controlled_pair_margin(96,116)["status"],"margin_met")
+        self.assertFalse(controlled_pair_margin(230,240)["minimum_cap_supported"])
+        self.assertFalse(failed["completion_guaranteed"])
+        self.assertFalse(failed["render_authorized"])
+        for duration,cap in ((float("nan"),105),(0,105),(True,105),(96,105.0)):
+            with self.assertRaises(ValueError):
+                controlled_pair_margin(duration,cap)

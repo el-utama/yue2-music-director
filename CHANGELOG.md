@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — post-import identity guard
+
+- Wait for stable native idle before freezing completed draft audio and bind recognition to the exact frozen SHA-256 before submission. Stop on later mutation, no historical identity rebase or new inference authorization. Record C7 baseline cut_short/identity mismatch; add provisional prospective C7 margin screen before new submissions, with no preflight identity changes or automatic cap edits. Initial CI fixture failures corrected; exact-head CI pending.
+
 ## Unreleased — original controlled artistic demo
 
 - Add repository-authored original English folk-soul fixture, fixed score-only intent and preflight hash, and opt-in demo route that preserves private local inputs. Record PR #188 CI. Fixture CI pending; no live synthesis or artistic result.
@@ -375,3 +379,5 @@ Native Naturalize continuation succeeded on real audio: -0.60 dB fixed attenuati
 - Optional offline AudioBox evaluator path uses the official predictor, pinned verified safetensors, CPU-only local scoring and separate CE/CU/PC/PQ evidence. No automatic acceptance. SongEval/MuQ and SongBench usage restrictions documented. Actual checkpoint inference remains unverified.
 
 - Retained review, AudioBox inference and native HTTP partial timing succeeded on Windows. No artistic winner or phonetic verification. Optional independent phone observation is research only. Added native single-brief draft workflow with one authorized generation and recognition, durable journal and technical QA; actual combined production validation pending.
+
+2026-11-30: CI #1270 on ab89fd1 passed Ubuntu (541 tests, one skip); Windows setup failed twice before tests because Chocolatey package metadata returned HTTP 504. To avoid repeated feed failures, Windows CI now downloads the pinned Gyan 9.1 essentials ZIP directly (same release/build as successful CI #1263), verifies the publisher's SHA-256 before extraction, and requires both FFmpeg and ffprobe version checks. Actual audio tests remain mandatory. CI-only provisioning change; no change to the operator's installed runtime or model. Latest exact-head CI pending; no merge until both OS pass.

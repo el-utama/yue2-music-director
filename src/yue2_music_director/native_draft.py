@@ -384,6 +384,9 @@ def execute(brief,root,url,*,max_waits=20,restore_stock=False,abc=None,artist=No
             or not isinstance(songs[0].get("id"),str) or not songs[0]["id"]):
         raise ValueError("Expected exactly one completed library song")
     song_id=songs[0]["id"]
+    # A completed song job can still have native cover/karaoke import work.
+    # Freeze the audio identity only after that work reaches stable idle.
+    wait_for_idle(client,"completed song audio identity")
     files=unpack(client.call("library_song_files",{"song_id":song_id}))
     if not isinstance(files,dict) or not isinstance(files.get("audio"),str):
         raise ValueError("Completed song audio unavailable")
@@ -467,8 +470,10 @@ def execute(brief,root,url,*,max_waits=20,restore_stock=False,abc=None,artist=No
     recognition=root/"recognition"
     if not recognition.exists():
         wait_for_idle(client,"local lyric recognition")
+        if _sha(audio)!=audio_sha:
+            raise ValueError("Audio changed before recognition; preserve evidence, never resubmit")
         print("Running one authorized local lyric recognition...",flush=True)
-        capture(audio,recognition,url,confirm=True,language=brief["language"])
+        capture(audio,recognition,url,confirm=True,language=brief["language"],expected_audio_sha=audio_sha)
     if not (recognition/"receipt.json").is_file():
         recover_receipt(audio,recognition,brief["language"])
     receipt=read(recognition/"receipt.json")

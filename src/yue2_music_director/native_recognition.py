@@ -84,7 +84,7 @@ def recognition_preflight(client):
     return s
 
 
-def capture(audio, out, url=None, *, confirm=False, language=None, pending_processing=None):
+def capture(audio, out, url=None, *, confirm=False, language=None, pending_processing=None, expected_audio_sha=None):
     """Explicit single inference; fresh output and immutable submission marker."""
     if not confirm:
         raise ValueError("Explicit --confirm-recognition required")
@@ -94,12 +94,16 @@ def capture(audio, out, url=None, *, confirm=False, language=None, pending_proce
     if out.exists():
         raise ValueError("Recognition output already exists; never retry blindly")
     sha = _sha(audio)
+    if expected_audio_sha is not None and sha != expected_audio_sha:
+        raise ValueError("Audio identity differs before recognition; no inference submitted")
     client = Client(configured_endpoint(url), timeout=600).connect()
     s = recognition_preflight(client)
     status = unpack(client.call("studio_status", {}))
     busy = _busy_keys(status, pending_processing)
     if busy:
         raise ValueError("Studio is not idle: " + ", ".join(busy))
+    if _sha(audio) != sha:
+        raise ValueError("Audio changed during recognition readiness; no inference submitted")
     out.mkdir(parents=True, exist_ok=False)
     _write(out/"submission.json", {"state":"SUBMITTING", "audio_sha256":sha,
           "provider":"whisper", "runtime_configured":s.get("runtime"),
@@ -108,6 +112,8 @@ def capture(audio, out, url=None, *, confirm=False, language=None, pending_proce
     if language:
         args["language"] = language
     # No retry, no global settings change. User must keep Studio idle.
+    if _sha(audio) != sha:
+        raise ValueError("Audio changed after recognition marker; preserve marker, never retry")
     raw = unpack(client.call("lyrics_recognise", args))
     _write(out/"recognition.json", raw)
     _recognition(raw)

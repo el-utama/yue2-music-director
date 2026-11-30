@@ -174,7 +174,7 @@ class IntegratedDraftTests(unittest.TestCase):
                     if name=="library_song_files": return {"audio":str(audio)}
                     return {}
                 client.call.side_effect=call
-                def complete(audio,out,url,*,confirm,language):
+                def complete(audio,out,url,*,confirm,language,expected_audio_sha=None):
                     out.mkdir()
                     nd.atomic_write(out/"submission.json",{"audio_sha256":nd._sha(audio),"provider":"whisper",
                                                            "language_requested":language})

@@ -5,6 +5,7 @@ from pathlib import Path
 from . import artistic_preflight as ap, native_draft as nd
 from .operation_lock import lock
 from .phonetic_lyrics import load
+from .duration_fit import controlled_pair_margin
 
 SCHEMA = "controlled-artistic-pair-v1"
 EVIDENCE = ("brief.json", "request.json", "artist-policy.json", "journal_song.json",
@@ -108,10 +109,15 @@ def launch(repo, url, *, arm, confirm=False, approved_sha=None, reason=None, dem
         brief, intent, baseline, preflight, sha = inputs(repo)
     if arm not in ("baseline", "candidate"):
         raise ValueError("Choose baseline or candidate")
+    margins = {name: controlled_pair_margin(
+        evidence["production_review"]["score_review"]["metrics"]["score_seconds"],
+        brief["duration_seconds"]) for name, evidence in preflight["arms"].items()}
     if not confirm:
         if approved_sha is not None or reason is not None:
             raise ValueError("Approval requires --confirm-run")
         print("Pair preflight SHA-256:", sha)
+        for name, margin in margins.items():
+            print("Duration margin:", name, json.dumps(margin, sort_keys=True))
         print("Plan only:", arm, "| no Studio calls or writes")
         return 0
     if approved_sha != sha:
@@ -130,6 +136,13 @@ def launch(repo, url, *, arm, confirm=False, approved_sha=None, reason=None, dem
         for p in (root, root/"baseline", root/"candidate"):
             if p.is_symlink():
                 raise ValueError("Unexpected pair symlink")
+        # Do not retroactively change frozen manifests or known native journals.
+        # Refuse a fresh submission on insufficient planning reserve, even if the
+        # old score-only preflight passes. No automatic cap/tempo edit.
+        if (not (root/arm/"draft/journal_song.json").is_file()
+                and any(m["status"] != "margin_met" for m in margins.values())):
+            raise ValueError("Controlled pair duration margin insufficient; no new song authorized. "
+                             "Review a separately preregistered plan; do not replay a stopped experiment.")
         manifest = {"schema": SCHEMA, "preflight_sha256": sha,
                     "brief_sha256": key, "intent_sha256": preflight["intent_sha256"],
                     "arms": preflight["arms"], "budget": preflight["proposed_budget"]}

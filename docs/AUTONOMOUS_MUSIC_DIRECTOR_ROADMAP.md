@@ -18,6 +18,10 @@ This is the next-work decision following the operator-requested [second literatu
 - PR #175: external research and license/evidence caveats recorded.
 - PR #176: [explicit intent rubric](INTENT_RUBRIC.md) merged at e47ec2c after [Windows/Linux CI](https://github.com/el-utama/yue2-music-director/actions/runs/46256496917): 494 tests each, one Linux skip. Caller-authored score tests, unknown and mandatory status, evidence pointers; no automatic natural-language rubric extraction, no render authority, no acoustic or artistic verdict.
 
+### Latest C7 live outcome — 2026-11-30
+
+First original baseline generated but native completion was cut_short (length); ASR response received on different file bytes than the completed generation journal. See [controlled validation incident](CONTROLLED_ARTISTIC_VALIDATION.md#first-live-c7-baseline--stopped-2026-11-30). Stop the pair, preserve all evidence, no candidate or replay. Preventive idle/identity guard and prospective C7 duration margin screen candidate CI pending. Margin policy is provisional (max 15 seconds or 20% of score clock, rounded up); no automatic cap or tempo edits. Original/current waveform equivalence and empirical duration calibration remain open. No artistic outcome established.
+
 ### Ordered delivery gates
 
 | Phase | Deliverable | Exit evidence before advancing |

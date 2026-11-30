@@ -34,10 +34,28 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          choco install ffmpeg --no-progress -y
+          # Same Gyan essentials release as the last successful Chocolatey job.
+          # Pin the archive and publisher SHA-256; fail closed before extraction.
+          $ErrorActionPreference = 'Stop'
+          $version = '9.1'
+          $sha = 'b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd'
+          $archive = Join-Path $env:RUNNER_TEMP "ffmpeg-$version.zip"
+          $dest = Join-Path $env:RUNNER_TEMP "ffmpeg-$version"
+          $url = "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-$version-essentials_build.zip"
+          curl.exe --fail --location --retry 3 --retry-delay 5 --connect-timeout 20 --max-time 180 --output $archive $url
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $env:Path += ";$env:ChocolateyInstall\bin"
-          "$env:ChocolateyInstall\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash -ne $sha) {
+            throw 'FFmpeg archive SHA-256 mismatch'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $dest
+          $bin = Join-Path $dest "ffmpeg-$version-essentials_build\bin"
+          foreach ($exe in @('ffmpeg.exe','ffprobe.exe')) {
+            if (-not (Test-Path -LiteralPath (Join-Path $bin $exe) -PathType Leaf)) {
+              throw "Missing required executable $exe"
+            }
+          }
+          $env:Path = "$bin;$env:Path"
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           ffmpeg -version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ffprobe -version
