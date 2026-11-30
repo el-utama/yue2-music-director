@@ -638,3 +638,15 @@ backend evidence and the opt-in production contract remain open.
 2026-11-30: [initial demo CI #1259](https://github.com/el-utama/yue2-music-director/actions/runs/46339677160) failed both OS with two demo preflight errors (536 tests, one Ubuntu skip). Source audit found the eight-bar paired voice groups violate the native local layout maximum of four. Split each group into two four-bar groups without repeating section labels or changing note/chord tokens, lyrics or intent. Added nested rejection diagnostics. Corrected exact-head CI pending; do not generate audio yet.
 
 2026-11-30: CI #1270 on ab89fd1 passed Ubuntu (541 tests, one skip); Windows setup failed twice before tests because Chocolatey package metadata returned HTTP 504. To avoid repeated feed failures, Windows CI now downloads the pinned Gyan 9.1 essentials ZIP directly (same release/build as successful CI #1263), verifies the publisher's SHA-256 before extraction, and requires both FFmpeg and ffprobe version checks. Actual audio tests remain mandatory. CI-only provisioning change; no change to the operator's installed runtime or model. Latest exact-head CI pending; no merge until both OS pass.
+
+### Retained baseline incident inspection (candidate)
+
+PR #190 merged at 58283b3 after [exact-head CI #1272](https://github.com/el-utama/yue2-music-director/actions/runs/46348773280), Windows 541/541 and Ubuntu 540 passed/1 skip; five new regression tests passed. Pinned FFmpeg setup passed. This verifies the preventive guards in CI only; no new live validation.
+
+A read-only diagnostic now locates exactly one existing C7 baseline by the previously approved preflight hash, without recomputing historical preflight or accessing Studio:
+
+```powershell
+.\draft.cmd --inspect-pair SHA256
+```
+
+Replace SHA256 with the exact original approval hash. The output (including the launcher's normal results/draft-output.txt transcript) separates journal/acoustic identity and validated saved ASR receipt identity. English text disagreement counts are available only if the saved submission, receipt and validated-response marker agree and response bytes match the marker. Counts refer to the ASR's recorded file identity, not a verified sung transcript or the original journal waveform. No audio bytes rehashed, no receipt recovery, no historical report replacement, no new inference. Missing native completion report stays unknown in the diagnostic even if the operator transcript separately recorded cut_short. A completed job is not proof of musical completion. No lyrics or local audio paths emitted by the diagnostic. This command cannot authorize a candidate. Exact-head CI pending, then one existing-host offline inspection is required for the stopped study. Do not rerender or repeat ASR. R01/R03/R08/R09 remain open for live quality validation.
