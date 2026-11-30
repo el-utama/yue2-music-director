@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — post-import identity guard
+
+- Wait for stable native idle before freezing completed draft audio and bind recognition to the exact frozen SHA-256 before submission. Stop on later mutation, no historical identity rebase or new inference authorization. Record C7 baseline cut_short/identity mismatch; CI pending.
+
 ## Unreleased — original controlled artistic demo
 
 - Add repository-authored original English folk-soul fixture, fixed score-only intent and preflight hash, and opt-in demo route that preserves private local inputs. Record PR #188 CI. Fixture CI pending; no live synthesis or artistic result.
