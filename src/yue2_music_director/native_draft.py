@@ -538,6 +538,7 @@ def main():
     choices.add_argument("--director-demo",action="store_true",help="Use the original research brief and precomposed score")
     choices.add_argument("--artist-demo",action="store_true",help="Original generation-first artistic study")
     choices.add_argument("--artist",action="store_true",help="Use local brief and artistic intent")
+    choices.add_argument("--inspect-pair",metavar="SHA256",help="Read retained C7 baseline incident evidence without Studio")
     choices.add_argument("--controlled-pair",choices=("baseline","candidate"),help="One C7 arm using local frozen preflight")
     parser.add_argument("--pair-demo",action="store_true",help="Use bundled original C7 fixture, not local private inputs")
     parser.add_argument("--approve-preflight",help="Exact SHA-256 of the local C7 preflight")
@@ -549,6 +550,13 @@ def main():
     args=parser.parse_args()
     try:
         repo=args.repo.resolve()
+        if args.inspect_pair is not None:
+            if (args.confirm_run or args.select_stock or args.inspect or args.recover_oom or args.compare_native
+                    or args.pair_demo or args.approve_preflight is not None or args.candidate_reason is not None):
+                raise ValueError("Pair incident inspection is read-only and cannot combine operations")
+            from .pair_incident import inspect
+            print(json.dumps(inspect(repo,args.inspect_pair),ensure_ascii=True,indent=2,allow_nan=False))
+            return 0
         if args.controlled_pair:
             if args.compare_native or args.recover_oom or args.inspect or args.select_stock:
                 raise ValueError("Controlled pair cannot be combined with other operations")
