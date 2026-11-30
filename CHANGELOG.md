@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — retained audio critic calibration
+
+- Add read-only exact-source critic-calibration inventory and optional item-level human annotation comparison, with unknowns and separate ASR, technical, whole-take and advisory evidence. Record PR #185 CI. No new inference or quality threshold. CI pending.
+
 ## Unreleased — bounded intent revision preview
 
 - Add hash-bound caller-authored intent revision plan and one C4 candidate comparison, protected section identities, explicit evidence stages, conservative regression and mandatory gates. Record PR #184 CI. No automatic brief extraction, production changes or inference. CI pending.
