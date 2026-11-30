@@ -1,6 +1,5 @@
 """Explicitly authorized, sequential C7 arms; reuse the native draft transaction."""
 import json
-import math
 from pathlib import Path
 
 from . import artistic_preflight as ap, native_draft as nd
@@ -29,7 +28,7 @@ def inputs(repo):
     raw = files["preflight"].read_bytes()
     preflight = ap.prepare(brief, intent, abc, plan,
                            load(repo/"data/pronunciation/cmudict") if plan["language"] == "en" else {})
-    if preflight["status"] != "pair_proposed_offline" or json.loads(raw) != preflight:
+    if preflight["status"] != "pair_proposed_offline" or nd._canonical(json.loads(raw)) != nd._canonical(preflight):
         raise ValueError("Preflight is stale, changed or lacks a justified candidate")
     return brief, intent, abc, preflight, nd.digest(raw)
 
@@ -94,7 +93,7 @@ def _snapshot(draft, brief, intent, abc, expected, config=None):
 
 def _immutable(path, value):
     if path.exists():
-        if nd.read(path) != value:
+        if nd._canonical(nd.read(path)) != nd._canonical(value):
             raise ValueError("Frozen pair evidence differs: " + path.name)
     else:
         nd.create_journal(path, value)
@@ -131,7 +130,7 @@ def launch(repo, url, *, arm, confirm=False, approved_sha=None, reason=None):
                     "brief_sha256": key, "intent_sha256": preflight["intent_sha256"],
                     "arms": preflight["arms"], "budget": preflight["proposed_budget"]}
         if root.exists():
-            if nd.read(root/"manifest.json") != manifest:
+            if nd._canonical(nd.read(root/"manifest.json")) != nd._canonical(manifest):
                 raise ValueError("Existing pair differs; never start another pair with this brief")
         else:
             if arm != "baseline":
