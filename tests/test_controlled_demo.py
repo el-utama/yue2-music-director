@@ -26,3 +26,15 @@ class ControlledDemoTests(unittest.TestCase):
             self.assertEqual(pair.launch(ROOT, "unused", arm="baseline", demo=True), 0)
             with self.assertRaisesRegex(ValueError, "approval"):
                 pair.launch(ROOT, "unused", arm="baseline", demo=True, confirm=True, approved_sha="wrong")
+
+
+    def test_original_failed_margin_blocks_fresh_submission_without_changing_identity(self):
+        _, _, _, _, sha=demo.inputs(ROOT)
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(demo,"inputs",return_value=demo.inputs(ROOT)), \
+             patch.object(nd,"execute",side_effect=AssertionError("native execution")):
+            root=Path(tmp)
+            with self.assertRaisesRegex(ValueError,"duration margin insufficient"):
+                pair.launch(root,"unused",arm="baseline",demo=True,confirm=True,approved_sha=sha)
+            self.assertFalse(list((root/"results/drafts").glob("controlled-pair-*")))
+            self.assertEqual(pair.launch(root,"unused",arm="baseline",demo=True),0)
