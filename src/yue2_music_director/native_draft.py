@@ -430,6 +430,18 @@ def execute(brief,root,url,*,max_waits=20,restore_stock=False,abc=None,artist=No
         if artist is not None:
             from .native_completion import inspect_completion
             completion=inspect_completion(saved,song_id,job_id)
+            # Retain native job evidence before downstream acoustic or ASR failure.
+            # This is not a waveform identity or an acceptance receipt.
+            completion_path=root/"native-completion.json"
+            completion_record={"schema":"native-completion-evidence-v1",
+                               "job_id":job_id,"song_id":song_id,
+                               "brief_sha256":brief_sha,"request_sha256":request_sha,
+                               "native_completion":completion}
+            if completion_path.exists() or completion_path.is_symlink():
+                if completion_path.is_symlink() or read(completion_path)!=completion_record:
+                    raise ValueError("Retained native completion evidence differs")
+            else:
+                create_journal(completion_path,completion_record)
             from .native_lyric_schedule import inspect_schedule
             schedule_evidence=inspect_schedule(saved.get("generation_settings"))
             print("Native completion:",completion["status"],completion["cut_short"],flush=True)

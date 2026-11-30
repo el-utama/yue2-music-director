@@ -209,8 +209,15 @@ class IntegratedDraftTests(unittest.TestCase):
                 nd.atomic_write(receipt_path,receipt)
                 with self.assertRaisesRegex(ValueError,"Studio busy"):
                     nd.execute(BRIEF,run,URL,abc=ABC,artist=chosen,expected_configuration=config)
+                evidence=nd.read(run/"native-completion.json")
+                self.assertEqual(evidence["job_id"],"job")
+                self.assertEqual(evidence["native_completion"]["status"],"not_flagged")
+                self.assertFalse((run/"report.json").exists())
+                frozen=(run/"native-completion.json").read_bytes()
                 capture.side_effect=complete
                 result=nd.execute(BRIEF,run,URL,abc=ABC,artist=chosen,expected_configuration=config)
+                self.assertEqual((run/"native-completion.json").read_bytes(),frozen)
+                self.assertEqual(evidence["native_completion"],result["native_completion"])
                 self.assertTrue(result["saved_score_verified"])
                 self.assertEqual(result["generation_path"],"reviewed_native")
                 self.assertEqual(result["native_completion"]["status"],"not_flagged")

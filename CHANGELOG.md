@@ -385,3 +385,5 @@ Native Naturalize continuation succeeded on real audio: -0.60 dB fixed attenuati
 - Add read-only retained C7 incident inspection by exact approved preflight SHA; separate journal/acoustic and validated ASR identities without replay or acceptance. PR #190 CI #1272 passed, merged at 58283b3. New inspector CI pending.
 
 - CI #1273 passed all four retained-inspector tests (545 tests per OS, one Ubuntu skip). Record frozen Porch Light composition observations and prospective phrase/ending design gate; no acoustic claim or new inference.
+
+- PR #191 merged after CI #1275; existing Windows read-only incident acceptance passed. Persist native completion evidence before downstream QA failures for new artistic drafts; read it in the inspector without reconstructing historical evidence. CI pending.

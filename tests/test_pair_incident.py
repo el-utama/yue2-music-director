@@ -102,3 +102,24 @@ class PairIncidentTests(unittest.TestCase):
              contextlib.redirect_stderr(io.StringIO()),patch.object(pi,"inspect") as inspect:
             self.assertEqual(nd.main(),2)
             inspect.assert_not_called()
+
+
+    def test_completion_evidence_survives_missing_report(self):
+        journal=nd.read(self.draft/"journal_song.json")
+        completion={"source":"library_song_get","status":"cut_short","cut_short":"length",
+                    "engine_truncated":True,"musical_completion_verified":False}
+        record={"schema":"native-completion-evidence-v1",
+                **{k:journal[k] for k in ("brief_sha256","request_sha256","job_id","song_id")},
+                "native_completion":completion}
+        path=self.draft/"native-completion.json"
+        nd.atomic_write(path,record)
+        before=self.snapshot()
+        result=pi.inspect(self.repo,self.sha)
+        self.assertEqual(result["native_completion"],completion)
+        self.assertIn("native_completion_unresolved",result["reasons"])
+        self.assertNotIn("native_completion_not_persisted_in_report",result["reasons"])
+        self.assertFalse(result["candidate_authorized"])
+        self.assertEqual(before,self.snapshot())
+        nd.atomic_write(path,{**record,"song_id":"wrong"})
+        with self.assertRaisesRegex(ValueError,"native completion evidence differs"):
+            pi.inspect(self.repo,self.sha)
