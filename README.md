@@ -266,3 +266,5 @@ Select an existing native song with `--song-name` or a collection with
 acceptance command uses existing recordings only; see the [export guide](docs/RELEASE_EXPORT.md#consolidated-local-acceptance).
 
 For already completed autonomous takes, the opt-in [retained audio critic calibration](docs/CRITIC_CALIBRATION.md) compares frozen model observations with explicitly supplied human excerpt annotations, without rerunning inference.
+
+For a proposed single score-intervention A/B, [controlled artistic validation](docs/CONTROLLED_ARTISTIC_VALIDATION.md) provides an offline C7 preflight only. Live paired execution is not implemented or authorized by this command.

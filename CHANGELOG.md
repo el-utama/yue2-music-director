@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — controlled artistic preflight
+
+- Add offline artistic-preflight to recompute one C5 revision, apply existing artistic score review to both arms and freeze matched requests differing only in ABC. Record PR #186 CI and paired-execution blocker. No rendering, native verification or artistic acceptance. CI pending.
+
 ## Unreleased — retained audio critic calibration
 
 - Add read-only exact-source critic-calibration inventory and optional item-level human annotation comparison, with unknowns and separate ASR, technical, whole-take and advisory evidence. Record PR #185 CI. No new inference or quality threshold. CI pending.

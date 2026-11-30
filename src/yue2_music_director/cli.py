@@ -66,6 +66,13 @@ def main(argv=None) -> int:
     benchmark=sub.add_parser('composer-benchmark',help='Run frozen offline composer intent diagnostics')
     benchmark.add_argument('--fixture',required=True,type=Path)
     benchmark.add_argument('--out',required=True,type=Path)
+    artistic=sub.add_parser('artistic-preflight',help='Offline preregistration of a controlled score intervention')
+    artistic.add_argument('abc',type=Path)
+    artistic.add_argument('--brief',required=True,type=Path)
+    artistic.add_argument('--intent',required=True,type=Path)
+    artistic.add_argument('--plan',required=True,type=Path)
+    artistic.add_argument('--dictionary-dir',type=Path,default=Path('data/pronunciation/cmudict'))
+    artistic.add_argument('--out',required=True,type=Path)
     calibration=sub.add_parser('critic-calibration',help='Compare retained neutral audio claims and explicit human observations offline')
     calibration.add_argument('--repo',type=Path,default=Path('.'))
     calibration.add_argument('--job',required=True)
@@ -321,6 +328,23 @@ def main(argv=None) -> int:
                 result['warnings']+=alignment(score,groups)
                 if not any(w.startswith('SECTION MISMATCH') for w in result['warnings']):
                     result['phrases']=phrase_diagnostics(score,groups)
+        elif args.command=='artistic-preflight':
+            from .artistic_preflight import prepare
+            from .native_draft import load_brief
+            from .intent_revision import validate_plan
+            from .phonetic_lyrics import load
+            for source,limit in ((args.abc,800_000),(args.brief,100_000),(args.intent,100_000),(args.plan,100_000)):
+                if source.stat().st_size>limit:
+                    raise ValueError('Artistic preflight input exceeds size limit')
+            brief=load_brief(args.brief)
+            intent=json.loads(args.intent.read_text(encoding='utf-8-sig'))
+            plan=validate_plan(json.loads(args.plan.read_text(encoding='utf-8-sig')))
+            abc=args.abc.read_bytes().decode('utf-8')
+            result=prepare(brief,intent,abc,plan,load(args.dictionary_dir) if plan['language']=='en' else {})
+            args.out.parent.mkdir(parents=True,exist_ok=True)
+            with args.out.open('x',encoding='utf-8') as target:
+                json.dump(result,target,indent=2,ensure_ascii=False,allow_nan=False)
+                target.write('\n')
         elif args.command=='critic-calibration':
             from .critic_calibration import inspect
             if args.annotations is not None and args.annotations.stat().st_size>100_000:
