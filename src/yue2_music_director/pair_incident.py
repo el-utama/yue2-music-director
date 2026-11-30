@@ -91,6 +91,20 @@ def inspect(repo, preflight_sha):
                ("brief_sha256","request_sha256","job_id","song_id","audio_sha256")):
             raise ValueError("Retained report identity differs")
         result["native_completion"] = report.get("native_completion")
+    native = _read(draft/"native-completion.json", optional=True)
+    if native is not None:
+        if (native.get("schema") != "native-completion-evidence-v1"
+                or journal.get("state") != "COMPLETED"
+                or any(not isinstance(journal.get(k), str) or not journal[k]
+                       or native.get(k) != journal[k]
+                       for k in ("brief_sha256","request_sha256","job_id","song_id"))
+                or not isinstance(native.get("native_completion"), dict)
+                or native["native_completion"].get("status") not in
+                   ("not_flagged","cut_short","truncated_reason_unknown","unknown")
+                or native["native_completion"].get("musical_completion_verified") is not False
+                or report is not None and result["native_completion"] != native["native_completion"]):
+            raise ValueError("Retained native completion evidence differs")
+        result["native_completion"] = native["native_completion"]
     if result["native_completion"] is None:
         reasons.append("native_completion_not_persisted_in_report")
     elif result["native_completion"].get("status") != "not_flagged":
