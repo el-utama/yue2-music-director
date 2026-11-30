@@ -1,5 +1,9 @@
 # Changelog and research milestones
 
+## Unreleased — English phonetic lyric evidence
+
+- Bundle byte-identical pinned CMUdict with full license; add opt-in offline phonetic-lyrics review of variants, lexical stress, syllable bounds and rhyme tails. Preserve unknowns, no production gate or acoustic alignment. Record #181 CI. CI pending.
+
 ## Unreleased — reference rhythm coverage audit
 
 - Add opt-in untimed-grace v2 report with explicit ornament counts, detailed unsupported reasons and v1 coverage comparison. Record #180 CI and CMUdict source/license decision for C3. No production changes or lexicon import. CI pending.

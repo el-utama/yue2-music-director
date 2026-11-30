@@ -66,6 +66,11 @@ def main(argv=None) -> int:
     benchmark=sub.add_parser('composer-benchmark',help='Run frozen offline composer intent diagnostics')
     benchmark.add_argument('--fixture',required=True,type=Path)
     benchmark.add_argument('--out',required=True,type=Path)
+    phonetic=sub.add_parser('phonetic-lyrics',help='Offline English dictionary stress and rhyme evidence')
+    phonetic.add_argument('--lyrics',required=True,type=Path)
+    phonetic.add_argument('--language',required=True)
+    phonetic.add_argument('--dictionary-dir',type=Path,default=Path('data/pronunciation/cmudict'))
+    phonetic.add_argument('--out',required=True,type=Path)
     variation=sub.add_parser('humanize',help='Produce a new ABC with chord-aware phrase variation')
     variation.add_argument('abc',type=Path)
     variation.add_argument('--lyrics',type=Path,required=True)
@@ -298,6 +303,16 @@ def main(argv=None) -> int:
                 result['warnings']+=alignment(score,groups)
                 if not any(w.startswith('SECTION MISMATCH') for w in result['warnings']):
                     result['phrases']=phrase_diagnostics(score,groups)
+        elif args.command=='phonetic-lyrics':
+            from .phonetic_lyrics import analyze, load
+            if args.lyrics.stat().st_size>100_000:
+                raise ValueError('Lyric input exceeds size limit')
+            lyrics=args.lyrics.read_text(encoding='utf-8-sig')
+            result=analyze(lyrics,args.language,load(args.dictionary_dir) if args.language=='en' else {})
+            args.out.parent.mkdir(parents=True,exist_ok=True)
+            with args.out.open('x',encoding='utf-8') as target:
+                json.dump(result,target,indent=2,ensure_ascii=False,allow_nan=False)
+                target.write('\n')
         elif args.command=='composer-benchmark':
             from .composer_benchmark import run
             result=run(args.fixture)
