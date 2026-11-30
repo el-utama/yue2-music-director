@@ -383,3 +383,5 @@ Native Naturalize continuation succeeded on real audio: -0.60 dB fixed attenuati
 2026-11-30: CI #1270 on ab89fd1 passed Ubuntu (541 tests, one skip); Windows setup failed twice before tests because Chocolatey package metadata returned HTTP 504. To avoid repeated feed failures, Windows CI now downloads the pinned Gyan 9.1 essentials ZIP directly (same release/build as successful CI #1263), verifies the publisher's SHA-256 before extraction, and requires both FFmpeg and ffprobe version checks. Actual audio tests remain mandatory. CI-only provisioning change; no change to the operator's installed runtime or model. Latest exact-head CI pending; no merge until both OS pass.
 
 - Add read-only retained C7 incident inspection by exact approved preflight SHA; separate journal/acoustic and validated ASR identities without replay or acceptance. PR #190 CI #1272 passed, merged at 58283b3. New inspector CI pending.
+
+- CI #1273 passed all four retained-inspector tests (545 tests per OS, one Ubuntu skip). Record frozen Porch Light composition observations and prospective phrase/ending design gate; no acoustic claim or new inference.
