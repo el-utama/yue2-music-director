@@ -1,0 +1,4 @@
+# Preserve exact upstream byte identities for checksum-pinned CMUdict assets.
+# Windows checkout must not translate LF to CRLF for these two files.
+/data/pronunciation/cmudict/cmudict.dict -text
+/data/pronunciation/cmudict/LICENSE -text
