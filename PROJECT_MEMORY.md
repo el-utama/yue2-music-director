@@ -163,6 +163,10 @@ PR #182 merged at 3b98ac6 after [exact-head CI #1253](https://github.com/el-utam
 
 PR #184 merged at 7e47ab0 after [exact-head CI #1254](https://github.com/el-utama/yue2-music-director/actions/runs/46330595643): 515 tests per OS (one Ubuntu skip), all four new fitting tests passed. Native schedule and retained timing evidence do not establish word-to-note or stress alignment; do not revive old forced alignment or rerender. C5 [bounded intent revision preview](docs/INTENT_REVISION_PREVIEW.md) candidate uses explicit caller-authored rubric/constraints, parent score and lyric fingerprints, one named section, protected IDs and one existing C4 proposal. Re-evaluates the same rubric, preserves baseline on mandatory unknown/failure, status regression, new soft flags, blocked score or no resolved target. No automatic brief extraction, production policy, extra calls or artistic acceptance. Exact-head CI pending. Broader C4/C5, C6–C7 and all R01–R14 outstanding acceptance work remain tracked.
 
+## C5 verified / C6 retained critic calibration candidate — 2026-11-30
+
+PR #185 merged at a93800d after [exact-head CI #1255](https://github.com/el-utama/yue2-music-director/actions/runs/46331386293): 520 tests per OS (one Ubuntu skip), all five new revision tests passed. C6 [retained audio critic calibration](docs/CRITIC_CALIBRATION.md) candidate reuses verified original audio, neutral packet, raw receipt lineage and exact-source human feedback ledger; explicit excerpt-level agree/disagree/uncertain annotations, model unknowns and unannotated fields remain separate. Whole-take feedback, Director advisory, ASR and technical screens are not substituted for excerpt labels. No new inference, upload, approval or automatic revision. Actual private local evidence not available via repo connector; no real calibration claim. Exact-head CI pending; C7 separately authorized, R01–R14 retained.
+
 ## Product acceptance register
 
 | ID | Requirement / deliverable | Current verified state | Remaining acceptance work |

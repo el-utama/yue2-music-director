@@ -66,6 +66,11 @@ def main(argv=None) -> int:
     benchmark=sub.add_parser('composer-benchmark',help='Run frozen offline composer intent diagnostics')
     benchmark.add_argument('--fixture',required=True,type=Path)
     benchmark.add_argument('--out',required=True,type=Path)
+    calibration=sub.add_parser('critic-calibration',help='Compare retained neutral audio claims and explicit human observations offline')
+    calibration.add_argument('--repo',type=Path,default=Path('.'))
+    calibration.add_argument('--job',required=True)
+    calibration.add_argument('--annotations',type=Path)
+    calibration.add_argument('--out',required=True,type=Path)
     revision=sub.add_parser('intent-revision-preview',help='Compare a bounded candidate against explicit score intent')
     revision.add_argument('abc',type=Path)
     revision.add_argument('--lyrics',required=True,type=Path)
@@ -316,6 +321,16 @@ def main(argv=None) -> int:
                 result['warnings']+=alignment(score,groups)
                 if not any(w.startswith('SECTION MISMATCH') for w in result['warnings']):
                     result['phrases']=phrase_diagnostics(score,groups)
+        elif args.command=='critic-calibration':
+            from .critic_calibration import inspect
+            if args.annotations is not None and args.annotations.stat().st_size>100_000:
+                raise ValueError('Annotation input exceeds size limit')
+            annotations=json.loads(args.annotations.read_text(encoding='utf-8-sig')) if args.annotations else None
+            result=inspect(args.repo.resolve(),args.job,annotations)
+            args.out.parent.mkdir(parents=True,exist_ok=True)
+            with args.out.open('x',encoding='utf-8') as target:
+                json.dump(result,target,indent=2,ensure_ascii=False,allow_nan=False)
+                target.write('\n')
         elif args.command=='intent-revision-preview':
             from .intent_revision import compare, validate_plan
             from .phonetic_lyrics import load
