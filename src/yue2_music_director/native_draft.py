@@ -534,6 +534,7 @@ def main():
     choices.add_argument("--artist-demo",action="store_true",help="Original generation-first artistic study")
     choices.add_argument("--artist",action="store_true",help="Use local brief and artistic intent")
     choices.add_argument("--controlled-pair",choices=("baseline","candidate"),help="One C7 arm using local frozen preflight")
+    parser.add_argument("--pair-demo",action="store_true",help="Use bundled original C7 fixture, not local private inputs")
     parser.add_argument("--approve-preflight",help="Exact SHA-256 of the local C7 preflight")
     parser.add_argument("--candidate-reason",help="Explicit baseline listening rationale for a candidate")
     parser.add_argument("--select-stock",action="store_true",help="Explicitly clear own-model override before a new draft")
@@ -548,8 +549,8 @@ def main():
                 raise ValueError("Controlled pair cannot be combined with other operations")
             from .artistic_pair import launch
             return launch(repo,args.url,arm=args.controlled_pair,confirm=args.confirm_run,
-                          approved_sha=args.approve_preflight,reason=args.candidate_reason)
-        if args.approve_preflight is not None or args.candidate_reason is not None:
+                          approved_sha=args.approve_preflight,reason=args.candidate_reason,demo=args.pair_demo)
+        if args.approve_preflight is not None or args.candidate_reason is not None or args.pair_demo:
             raise ValueError("Pair approval flags require --controlled-pair")
         if args.compare_native and (not args.artist_demo or not args.confirm_run or args.inspect or args.select_stock or args.recover_oom):
             raise ValueError("--compare-native requires --artist-demo --confirm-run and no other operation")
